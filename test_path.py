@@ -5,6 +5,6 @@ for path in sys.path:
 
 try:
     import odoo
-    print(f"Ubicación: {odoo.__file__}")
+    print(f"Location: {odoo.__file__}")
 except ImportError as e:
-    print(f"\n Error en la importación de odoo")
+    print(f"\n Error during Odoo import")

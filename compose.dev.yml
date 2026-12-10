@@ -4,22 +4,21 @@ services:
       context: .
       dockerfile: Dockerfile.dev
       args:
-        IMAGE_TAG: ${IMAGE_TAG}
+        ODOO_VERSION: ${ODOO_VERSION:-20.0}
         UNAME: ${USER:-developer}
         UID: ${UID:-1000}
         GID: ${GID:-1000}
-    container_name: odoo-${CONTAINER_NAME}
+    container_name: odoo-${CONTAINER_NAME:-opermix}-${ODOO_VERSION:-20.0}
     depends_on:
       - db
     environment:
       # PostgreSQL
       - HOST=db
       - PORT=5432
-      - USER=${CONTAINER_USER}
-      - PASSWORD=${CONTAINER_PASSWORD}
+      - USER=${ODOO_DB_USER:-odoo}
+      - PASSWORD=${ODOO_DB_PASSWORD:-odoo}
       # Debugger
-      # - DEBUGPY_ENABLE=true
-      # - DEBUGPY_PORT=5678
+      - DEBUGPY_ENABLE=false
     volumes:
       - odoo-data:/var/lib/odoo
       - ./config:/etc/odoo
@@ -33,35 +32,35 @@ services:
     tty: true
 
   db:
-    image: postgres-backup:${IMAGE_TAG}
-    container_name: db-${CONTAINER_NAME}
+    image: postgres:${POSTGRES_VERSION:-19}
+    container_name: db-${CONTAINER_NAME:-opermix}-${ODOO_VERSION:-20.0}
     environment:
       - POSTGRES_DB=postgres
-      - POSTGRES_USER=${CONTAINER_USER}
-      - POSTGRES_PASSWORD=${CONTAINER_PASSWORD}
+      - POSTGRES_USER=${ODOO_DB_USER:-odoo}
+      - POSTGRES_PASSWORD=${ODOO_DB_PASSWORD:-odoo}
       - PGDATA=/var/lib/postgresql/data/pgdata
     volumes:
       - postgres-odoo-data:/var/lib/postgresql/data
 
   pgadmin:
-    image: pgadmin4:15
-    container_name: pg-${CONTAINER_NAME}
+    image: dpage/pgadmin4:${PGADMIN_VERSION:-9.20}
+    container_name: pg-${CONTAINER_NAME:-opermix}-${ODOO_VERSION:-20.0}
     depends_on:
       - db
     ports:
       - "5050:80"
     environment:
-      - PGADMIN_DEFAULT_EMAIL=${PGADMIN_DEFAULT_EMAIL}
-      - PGADMIN_DEFAULT_PASSWORD=${CONTAINER_PASSWORD}
+      - PGADMIN_DEFAULT_EMAIL=${PGADMIN_DEFAULT_EMAIL:-pgadmin@example.com}
+      - PGADMIN_DEFAULT_PASSWORD=${PGADMIN_DEFAULT_PASSWORD:-pgadmin}
     volumes:
       - pgadmin-odoo-data:/var/lib/pgadmin
 
 volumes:
   odoo-data:
-    name: odoo-data-${VOLUME_NAME}
+    name: odoo-data-${VOLUME_NAME:-opermix}-${ODOO_VERSION:-20.0}
     external: true
   postgres-odoo-data:
-    name: postgres-odoo-data-${VOLUME_NAME}
+    name: postgres-odoo-data-${VOLUME_NAME:-opermix}-${ODOO_VERSION:-20.0}
     external: true
   pgadmin-odoo-data:
-    name: pgadmin-odoo-data-${VOLUME_NAME}
+    name: pgadmin-odoo-data-${VOLUME_NAME:-opermix}-${ODOO_VERSION:-20.0}

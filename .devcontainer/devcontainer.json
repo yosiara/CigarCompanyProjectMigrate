@@ -8,14 +8,6 @@
     "remoteUser": "${localEnv:USER:-developer}",
     "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
     "shutdownAction": "stopCompose",
-    // "overrideCommand": false,
-    // "mounts": [
-    //     // 1. Configuraciones personales
-    //     "source=${localEnv:HOME}/.ssh,target=${localEnv:HOME}/.ssh,type=bind,readonly",
-    //     "source=${localEnv:HOME}/.gitconfig,target=${localEnv:HOME}/.gitconfig,type=bind,readonly"
-    //     "source=${localEnv:HOME}/.zshrc,target=/home/vscode/.zshrc,type=bind,readonly",
-    //     "source=${localEnv:HOME}/.oh-my-zsh,target=/home/vscode/.oh-my-zsh,type=bind"
-    // ]
     "customizations": {
         "vscode": {
             "extensions": [
@@ -34,8 +26,7 @@
                 "python.analysis.stubPath": "/workspaces/${localWorkspaceFolderBasename}/odoo-stubs",
                 "python.analysis.extraPaths": [
                     "/usr/lib/python3/dist-packages/odoo",
-                    "/workspaces/${localWorkspaceFolderBasename}/extra-addons",
-                    "/workspaces/${localWorkspaceFolderBasename}/enterprise-addons"
+                    "/workspaces/${localWorkspaceFolderBasename}/extra-addons"
                 ],
                 "remote.autoForwardPorts": false,
                 "files.exclude": {

@@ -1,6 +1,8 @@
-# Dockerfile.debug
+ARG ODOO_VERSION=20.0
 ARG IMAGE_TAG=20260123_130651
-FROM odoo-backup:${IMAGE_TAG}
+
+FROM odoo:${ODOO_VERSION}
+# FROM odoo-backup:${IMAGE_TAG}
 
 ARG UNAME=developer
 ARG UID=1000

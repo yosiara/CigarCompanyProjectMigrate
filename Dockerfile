@@ -1,4 +1,5 @@
-FROM odoo:18
+ARG ODOO_VERSION=20.0
+FROM odoo:${ODOO_VERSION}
 
 USER root
 

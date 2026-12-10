@@ -10,3 +10,8 @@ community-addons/
 # VSCode
 .vscode/
 !.vscode/launch.json
+
+# ENV
+.env
+*.env
+!.env.example
