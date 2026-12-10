@@ -6,7 +6,7 @@ class CalendarEvent(models.Model):
     _inherit = 'calendar.event'
 
     group_task = fields.Boolean(string='Group Task', default=False)
-    organizational_groups_ids = fields.Many2many('calendar_turei.organizational_groups')
+    organizational_group_ids = fields.Many2many('calendar_turei.organizational_group')
     short_name = fields.Char(string='Short Name *', size=30, required=True, default='')
     task_type = fields.Selection(
         selection=[
@@ -30,15 +30,15 @@ class CalendarEvent(models.Model):
     # ============================================================
     # ONCHANGE METHODS
     # ============================================================
-    @api.onchange('group_task', 'organizational_groups_ids')
-    def _onchange_organizational_groups_ids(self):
+    @api.onchange('group_task', 'organizational_group_ids')
+    def _onchange_organizational_group_ids(self):
         """ Autocompletar asistentes desde los grupos organizativos """
         if not self.group_task:
             self.partner_ids = self.env.user.partner_id
             return
         partners = self.env.company.partner_id
-        if self.organizational_groups_ids:
-            partners |= self.organizational_groups_ids.members_groups_ids.employee_id.work_contact_id
+        if self.organizational_group_ids:
+            partners |= self.organizational_group_ids.group_member_ids.employee_id.work_contact_id
         self.partner_ids = partners
 
     # ============================================================

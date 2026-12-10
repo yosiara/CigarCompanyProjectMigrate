@@ -1,8 +1,8 @@
 from odoo import api, fields, models
 
-class Periods(models.Model):
-    _name = 'calendar_turei.periods'
-    _description = 'Periods'
+class Period(models.Model):
+    _name = 'calendar_turei.period'
+    _description = 'Period'
 
     name = fields.Char(string='Name *', required=True)
     start_date = fields.Date(string='Start Date *', required=True)

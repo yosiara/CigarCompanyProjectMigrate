@@ -19,11 +19,11 @@ Customizing the calendar module for the Lázaro Peña Cigar Company. Holguín, C
     'data': [
         # Security
         'security/calendar_turei_security.xml',
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         # Views
         'views/calendar_views.xml',
-        'views/organizational_groups_views.xml',
-        'views/periods_views.xml',
+        'views/organizational_group_views.xml',
+        'views/period_views.xml',
         # Reports
         'reports/individual_plan_report.xml',
         # Wizard

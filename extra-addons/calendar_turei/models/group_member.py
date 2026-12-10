@@ -1,8 +1,8 @@
 from odoo import api, fields, models
 
-class MembersGroups(models.Model):
-    _name = 'calendar_turei.members_groups'
-    _description = 'Members Groups'
+class GroupMember(models.Model):
+    _name = 'calendar_turei.group_member'
+    _description = 'Group Member'
 
     name = fields.Char(string='Name', related='employee_id.name', store=True)
     employee_id = fields.Many2one(
@@ -21,7 +21,7 @@ class MembersGroups(models.Model):
         string='Membership Type *', 
         required=True, 
     )
-    organizational_groups_id = fields.Many2one(
-        comodel_name='calendar_turei.organizational_groups',
+    organizational_group_id = fields.Many2one(
+        comodel_name='calendar_turei.organizational_group',
         string='Organizational Group',
     )

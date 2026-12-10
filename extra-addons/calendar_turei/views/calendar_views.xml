@@ -9,7 +9,7 @@
         <field name="arch" type="xml">
             <field name="start_date" position="before">
                 <field name="group_task"/>
-                <field name="organizational_groups_ids" invisible="group_task == False" required="group_task == True" widget="many2many_tags"/>
+                <field name="organizational_group_ids" invisible="group_task == False" required="group_task == True" widget="many2many_tags"/>
             </field>
             <field name="name" position="after">
                 <label for="short_name">Short Name</label>
@@ -24,7 +24,7 @@
             </field>
             <xpath expr="//field[@name='partner_ids']" position="attributes">
                 <attribute name="required">1</attribute>
-                <attribute name="domain">[('type', '!=', 'private'), '|', ('employee_ids', '!=', False), ('is_company', '=', True)]</attribute>
+                <!-- <attribute name="domain">[('type', '!=', 'private'), '|', ('employee_ids', '!=', False), ('is_company', '=', True)]</attribute> -->
             </xpath>
         </field>
     </record>
@@ -38,12 +38,15 @@
             <xpath expr="//field[@name='name']" position="after">
                 <field name="short_name" placeholder="Short Name"/>
             </xpath>
-            <xpath expr="//label[@for='videocall_location']" position="before">
+            <field name="location" position="attributes">
+                <attribute name="required">1</attribute>
+            </field>
+            <!-- <xpath expr="//label[@for='videocall_location']" position="before">
                 <field name="location" placeholder="Meeting room" required="1"/>
-            </xpath>
+            </xpath> -->
             <xpath expr="//field[@name='partner_ids']" position="attributes">
                 <attribute name="required">1</attribute>
-                <attribute name="domain">[('type', '!=', 'private'), '|', ('employee_ids', '!=', False), ('is_company', '=', True)]</attribute>
+                <!-- <attribute name="domain">[('type', '!=', 'private'), '|', ('employee_ids', '!=', False), ('is_company', '=', True)]</attribute> -->
             </xpath>
         </field>
     </record>
@@ -72,11 +75,11 @@
 
     <!-- MENUS ADD GROUPS ACCESS -->
     <record id="calendar.calendar_menu_config" model="ir.ui.menu">
-        <field name="groups_id" eval="[Command.link(ref('calendar_turei.group_calendar_turei_manager'))]"/>
+        <field name="group_ids" eval="[Command.link(ref('calendar_turei.group_calendar_turei_manager'))]"/>
     </record>
     
         <record id="calendar.calendar_submenu_reminders" model="ir.ui.menu">
-            <field name="groups_id" eval="[Command.link(ref('calendar_turei.group_calendar_turei_manager'))]"/>
+            <field name="group_ids" eval="[Command.link(ref('calendar_turei.group_calendar_turei_manager'))]"/>
         </record>
     
 </odoo>

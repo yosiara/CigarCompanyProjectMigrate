@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <record id="view_calendar_turei_organizational_groups_list" model="ir.ui.view">
+    <record id="view_calendar_turei_organizational_group_list" model="ir.ui.view">
         <field name="name">calendar.turei.organizational.groups.list</field>
-        <field name="model">calendar_turei.organizational_groups</field>
+        <field name="model">calendar_turei.organizational_group</field>
         <field name="arch" type="xml">
-            <list string="Organizational Groups" sample="1">
+            <list string="Organizational Group" sample="1">
                 <field name="name"/>
-                <field name="members_groups_ids"/>
+                <field name="group_member_ids"/>
             </list>
         </field>
     </record>
     
-    <record id="view_calendar_turei_organizational_groups_form" model="ir.ui.view">
+    <record id="view_calendar_turei_organizational_group_form" model="ir.ui.view">
         <field name="name">calendar.turei.organizational.groups.form</field>
-        <field name="model">calendar_turei.organizational_groups</field>
+        <field name="model">calendar_turei.organizational_group</field>
         <field name="arch" type="xml">
-            <form string="Organizational Groups">
+            <form string="Organizational Group">
                 <sheet>
                     <div class="oe_title">
                         <h1>
@@ -27,8 +27,8 @@
                     <separator string=" "/>
 
                     <notebook>
-                        <page string="Members" name="members_groups">
-                            <field name="members_groups_ids">
+                        <page string="Members" name="group_member">
+                            <field name="group_member_ids">
                                 <list editable="bottom">
                                     <field name="employee_id"/>
                                     <field name="job_id"/>
@@ -42,18 +42,18 @@
         </field>
     </record>
     
-    <record id="action_calendar_organizational_groups" model="ir.actions.act_window">
-        <field name="name">Organizational Groups</field>
-        <field name="res_model">calendar_turei.organizational_groups</field>
+    <record id="action_calendar_organizational_group" model="ir.actions.act_window">
+        <field name="name">Organizational Group</field>
+        <field name="res_model">calendar_turei.organizational_group</field>
         <field name="view_mode">list,form</field>
-        <field name="view_id" ref="view_calendar_turei_organizational_groups_list"/>
+        <field name="view_id" ref="view_calendar_turei_organizational_group_list"/>
     </record>
     
     <menuitem
-        id="calendar_organizational_groups_menu"
+        id="calendar_organizational_group_menu"
         parent="calendar.calendar_menu_config"
         sequence="55"
-        action="action_calendar_organizational_groups"
+        action="action_calendar_organizational_group"
         groups="calendar_turei.group_calendar_turei_manager"/>
 
 </odoo>

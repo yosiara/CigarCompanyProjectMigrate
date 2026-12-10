@@ -27,14 +27,14 @@ class PrintIndividualPlan(models.TransientModel):
 
     def _default_period_id(self):
         first_prev, last_prev = self._previous_month_range()
-        return self.env['calendar_turei.periods'].search([
+        return self.env['calendar_turei.period'].search([
             ('anual', '=', False),
             ('start_date', '<=', fields.Date.to_string(first_prev)),
             ('end_date',   '>=', fields.Date.to_string(last_prev)),
         ], limit=1, order='start_date desc')
 
     period_id = fields.Many2one(
-        'calendar_turei.periods', string='Period *', 
+        'calendar_turei.period', string='Period *', 
         required=True, default=_default_period_id, 
     )
     start_date = fields.Date(related='period_id.start_date', store=True, readonly=True)

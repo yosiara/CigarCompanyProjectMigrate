@@ -20,7 +20,6 @@
             <field name="model">report.calendar_turei.report_individual_plan</field>
             <field name="report_type">qweb-pdf</field>
             <field name="report_name">calendar_turei.report_individual_plan</field>
-            <field name="report_file">calendar_turei.report_individual_plan</field>
             <field name="paperformat_id" ref="calendar_turei.paperformat_letter_landscape_calendar"/>
             <field name="print_report_name">'Individual Plan'</field>
             <field name="binding_type">report</field>

@@ -59,28 +59,28 @@ msgid "Company Work Plan"
 msgstr "Plan de trabajo de la empresa"
 
 #. module: calendar_turei
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_members_groups__create_uid
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_group_member__create_uid
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_membership_type__create_uid
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_organizational_groups__create_uid
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_periods__create_uid
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_organizational_group__create_uid
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_period__create_uid
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_print_individual_plan__create_uid
 msgid "Created by"
 msgstr "Creado por"
 
 #. module: calendar_turei
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_members_groups__create_date
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_group_member__create_date
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_membership_type__create_date
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_organizational_groups__create_date
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_periods__create_date
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_organizational_group__create_date
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_period__create_date
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_print_individual_plan__create_date
 msgid "Created on"
 msgstr "Creado el"
 
 #. module: calendar_turei
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_members_groups__display_name
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_group_member__display_name
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_membership_type__display_name
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_organizational_groups__display_name
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_periods__display_name
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_organizational_group__display_name
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_period__display_name
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_print_individual_plan__display_name
 msgid "Display Name"
 msgstr "Nombre para mostrar"
@@ -91,12 +91,12 @@ msgid "Employee"
 msgstr "Empleado"
 
 #. module: calendar_turei
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_members_groups__employee_id
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_group_member__employee_id
 msgid "Employee *"
 msgstr "Empleado *"
 
 #. module: calendar_turei
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_periods__end_date
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_period__end_date
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_print_individual_plan__end_date
 msgid "End Date *"
 msgstr "Fecha de fin *"
@@ -118,7 +118,7 @@ msgid "Group Task"
 msgstr "Tarea grupal"
 
 #. module: calendar_turei
-#: model_terms:ir.ui.view,arch_db:calendar_turei.view_calendar_turei_organizational_groups_form
+#: model_terms:ir.ui.view,arch_db:calendar_turei.view_calendar_turei_organizational_group_form
 msgid "Group name..."
 msgstr "Nombre del grupo..."
 
@@ -128,10 +128,10 @@ msgid "High"
 msgstr "Alta"
 
 #. module: calendar_turei
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_members_groups__id
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_group_member__id
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_membership_type__id
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_organizational_groups__id
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_periods__id
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_organizational_group__id
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_period__id
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_print_individual_plan__id
 msgid "ID"
 msgstr "ID"
@@ -148,24 +148,24 @@ msgid "Individual Work Plan"
 msgstr "Plan de trabajo individual"
 
 #. module: calendar_turei
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_members_groups__job_id
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_group_member__job_id
 msgid "Job Position"
 msgstr "Puesto de trabajo"
 
 #. module: calendar_turei
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_members_groups__write_uid
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_group_member__write_uid
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_membership_type__write_uid
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_organizational_groups__write_uid
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_periods__write_uid
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_organizational_group__write_uid
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_period__write_uid
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_print_individual_plan__write_uid
 msgid "Last Updated by"
 msgstr "Última actualización por"
 
 #. module: calendar_turei
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_members_groups__write_date
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_group_member__write_date
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_membership_type__write_date
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_organizational_groups__write_date
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_periods__write_date
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_organizational_group__write_date
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_period__write_date
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_print_individual_plan__write_date
 msgid "Last Updated on"
 msgstr "Última actualización el"
@@ -191,19 +191,19 @@ msgid "Meeting room"
 msgstr "Sala de reuniones"
 
 #. module: calendar_turei
-#: model_terms:ir.ui.view,arch_db:calendar_turei.view_calendar_turei_organizational_groups_form
+#: model_terms:ir.ui.view,arch_db:calendar_turei.view_calendar_turei_organizational_group_form
 msgid "Members"
 msgstr "Miembros"
 
 #. module: calendar_turei
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_organizational_groups__members_groups_ids
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_organizational_group__group_member_ids
 msgid "Members *"
 msgstr "Miembros *"
 
 #. module: calendar_turei
-#: model:ir.model,name:calendar_turei.model_calendar_turei_members_groups
-msgid "Members Groups"
-msgstr "Grupos de miembros"
+#: model:ir.model,name:calendar_turei.model_calendar_turei_group_member
+msgid "Group Member"
+msgstr "Miembro de grupo"
 
 #. module: calendar_turei
 #: model:ir.model,name:calendar_turei.model_calendar_turei_membership_type
@@ -211,7 +211,7 @@ msgid "Membership Type"
 msgstr "Tipo de membresía"
 
 #. module: calendar_turei
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_members_groups__membership_type_id
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_group_member__membership_type_id
 msgid "Membership Type *"
 msgstr "Tipo de membresía *"
 
@@ -222,14 +222,14 @@ msgid "Mon"
 msgstr "Lun"
 
 #. module: calendar_turei
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_members_groups__name
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_group_member__name
 msgid "Name"
 msgstr "Nombre"
 
 #. module: calendar_turei
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_membership_type__name
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_organizational_groups__name
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_periods__name
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_organizational_group__name
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_period__name
 msgid "Name *"
 msgstr "Nombre *"
 
@@ -245,19 +245,19 @@ msgid "Normal"
 msgstr "Normal"
 
 #. module: calendar_turei
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_members_groups__organizational_groups_id
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_group_member__organizational_group_id
 msgid "Organizational Group"
-msgstr "Grupo organizacional"
+msgstr "Grupo organizativo"
 
 #. module: calendar_turei
-#: model:ir.actions.act_window,name:calendar_turei.action_calendar_organizational_groups
-#: model:ir.model,name:calendar_turei.model_calendar_turei_organizational_groups
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_event__organizational_groups_ids
-#: model:ir.ui.menu,name:calendar_turei.calendar_organizational_groups_menu
-#: model_terms:ir.ui.view,arch_db:calendar_turei.view_calendar_turei_organizational_groups_form
-#: model_terms:ir.ui.view,arch_db:calendar_turei.view_calendar_turei_organizational_groups_list
-msgid "Organizational Groups"
-msgstr "Grupos organizacionales"
+#: model:ir.actions.act_window,name:calendar_turei.action_calendar_organizational_group
+#: model:ir.model,name:calendar_turei.model_calendar_turei_organizational_group
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_event__organizational_group_ids
+#: model:ir.ui.menu,name:calendar_turei.calendar_organizational_group_menu
+#: model_terms:ir.ui.view,arch_db:calendar_turei.view_calendar_turei_organizational_group_form
+#: model_terms:ir.ui.view,arch_db:calendar_turei.view_calendar_turei_organizational_group_list
+msgid "Organizational Group"
+msgstr "Grupo organizativo"
 
 #. module: calendar_turei
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_print_individual_plan__period_id
@@ -265,13 +265,13 @@ msgid "Period *"
 msgstr "Período *"
 
 #. module: calendar_turei
-#: model:ir.actions.act_window,name:calendar_turei.action_calendar_periods
-#: model:ir.model,name:calendar_turei.model_calendar_turei_periods
+#: model:ir.actions.act_window,name:calendar_turei.action_calendar_period
+#: model:ir.model,name:calendar_turei.model_calendar_turei_period
 #: model:ir.ui.menu,name:calendar_turei.calendar_periodos_menu
 #: model_terms:ir.ui.view,arch_db:calendar_turei.view_calendar_periodos_form
 #: model_terms:ir.ui.view,arch_db:calendar_turei.view_calendar_periodos_list
-msgid "Periods"
-msgstr "Períodos"
+msgid "Period"
+msgstr "Período"
 
 #. module: calendar_turei
 #: model:ir.model.fields.selection,name:calendar_turei.selection__calendar_event__task_type__plan
@@ -309,7 +309,7 @@ msgid "Reports"
 msgstr "Reportes"
 
 #. module: calendar_turei
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_periods__anual
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_period__anual
 msgid "Represents a Year"
 msgstr "Representa un año"
 
@@ -337,7 +337,7 @@ msgid "Short Name *"
 msgstr "Nombre corto *"
 
 #. module: calendar_turei
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_periods__start_date
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_period__start_date
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_print_individual_plan__start_date
 msgid "Start Date *"
 msgstr "Fecha de inicio *"
