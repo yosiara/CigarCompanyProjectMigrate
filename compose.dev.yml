@@ -23,7 +23,6 @@ services:
       - odoo-data:/var/lib/odoo
       - ./config:/etc/odoo
       - ./extra-addons:/mnt/extra-addons
-      - ./enterprise-addons:/mnt/enterprise-addons
     ports:
       - "8069:8069"  # Odoo web
       - "5678:5678"  # Debugger

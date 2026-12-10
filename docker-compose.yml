@@ -4,8 +4,8 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        ODOO_VERSION: ${ODOO_VERSION:-20.0}
-    container_name: odoo-${CONTAINER_NAME:-opermix}-${ODOO_VERSION:-20.0}
+        ODOO_VERSION: ${ODOO_VERSION:?"Please set the ODOO_VERSION environment variable"}
+    container_name: odoo-${CONTAINER_NAME:-opermix}-${ODOO_VERSION:?"Please set the ODOO_VERSION environment variable"}
     depends_on:
       - postgres
     environment:
@@ -17,14 +17,14 @@ services:
       - "8072:8072"  # Web socket
     volumes:
       - odoo-data:/var/lib/odoo
-      - /etc/odoo:/etc/odoo
-      - /mnt/extra-addons:/mnt/extra-addons
+      - /etc/odoo/opermix20.conf:/etc/odoo/odoo.conf
+      - /mnt/extra-addons/opermix20:/mnt/extra-addons
     command: --dev=reload
     restart: unless-stopped
 
   postgres:
     image: postgres:${POSTGRES_VERSION:-19}
-    container_name: postgres-${CONTAINER_NAME:-opermix}-${ODOO_VERSION:-20.0}
+    container_name: postgres-${CONTAINER_NAME:-opermix}-${ODOO_VERSION:?"Please set the ODOO_VERSION environment variable"}
     environment:
       - POSTGRES_DB=postgres
       - POSTGRES_USER=${ODOO_DB_USER:?"Please set the ODOO_DB_USER environment variable"}
@@ -36,6 +36,6 @@ services:
 
 volumes:
   odoo-data:
-    name: odoo-data-${VOLUME_NAME:-opermix}-${ODOO_VERSION:-20.0}
+    name: odoo-data-${VOLUME_NAME:-opermix}-${ODOO_VERSION:?"Please set the ODOO_VERSION environment variable"}
   postgres-odoo-data:
-    name: postgres-odoo-data-${VOLUME_NAME:-opermix}-${ODOO_VERSION:-20.0}
+    name: postgres-odoo-data-${VOLUME_NAME:-opermix}-${ODOO_VERSION:?"Please set the ODOO_VERSION environment variable"}
