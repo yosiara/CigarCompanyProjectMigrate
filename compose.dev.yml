@@ -21,13 +21,11 @@ services:
       - DEBUGPY_ENABLE=false
     volumes:
       - odoo-data:/var/lib/odoo
-      - ./config:/etc/odoo
       - ./extra-addons:/mnt/extra-addons
     ports:
       - "8069:8069"  # Odoo web
       - "5678:5678"  # Debugger
-      - "8072:8072"  # Web socket
-    command: --dev=all --update=hr_turei
+    command: --dev=all
     tty: true
 
   db:
@@ -57,9 +55,7 @@ services:
 volumes:
   odoo-data:
     name: odoo-data-${VOLUME_NAME:-opermix}-${ODOO_VERSION:-20.0}
-    external: true
   postgres-odoo-data:
     name: postgres-odoo-data-${VOLUME_NAME:-opermix}-${ODOO_VERSION:-20.0}
-    external: true
   pgadmin-odoo-data:
     name: pgadmin-odoo-data-${VOLUME_NAME:-opermix}-${ODOO_VERSION:-20.0}
