@@ -50,12 +50,17 @@ class ICTEmployee(models.Model):
     department_hex_color = fields.Char(compute='_compute_department_hex_color')
 
     # ============================================================
-    # CONSTRAINS
+    # CONSTRAINTS
     # ============================================================
-    _sql_constraints = [
-        ('unique_employee', 'unique(employee_id)', 'Each employee can be linked to only one ICT user!'),
-        ('unique_user', 'unique(domain_user)', 'The username already exists!'),
-    ]
+    _unique_employee = models.Constraint(
+        'UNIQUE(employee_id)',
+        'Each employee can be linked to only one ICT user!'
+    )
+
+    _unique_user = models.Constraint(
+        'UNIQUE(domain_user)',
+        'The username already exists!'
+    )
 
     @api.constrains('work_email')
     def _check_email(self):

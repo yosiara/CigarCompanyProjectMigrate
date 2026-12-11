@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <record id="module_category_hr_turei" model="ir.module.category">
+    <record id="res_groups_privilege_staffing_plan" model="res.groups.privilege">
         <field name="name">Staffing Plan</field>
         <field name="description">Staffing control and exceptional authorizations.</field>
         <field name="sequence">20</field>
@@ -9,7 +9,7 @@
     <!-- Este grupo no hereda de ningún otro. Se asigna manualmente a quien dirección autorice -->
     <record id="group_hr_staffing_override" model="res.groups">
         <field name="name">Staffing Plan Override</field>
-        <field name="category_id" ref="module_category_hr_turei"/>
+        <field name="privilege_id" ref="res_groups_privilege_staffing_plan"/>
         <field name="comment">
             It allows for the authorization of hires or assignments outside the approved staffing plan.
         </field>

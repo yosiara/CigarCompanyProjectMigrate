@@ -10,9 +10,10 @@ class Turn(models.Model):
     turn_attendance_ids = fields.One2many('process_control.turn_attendance', inverse_name='turn_id', string='Working Time')
     turn_attendance_context = fields.Binary(compute='_context_turn_attendance', exportable=False)
 
-    _sql_constraints = [
-        ('name_uniq', 'unique(name)', 'The turn name must be unique!'),
-    ]
+    _name_uniq = models.Constraint(
+        'UNIQUE(name)',
+        'The turn name must be unique!'
+    )
 
     def hour_range(self, session=False):
         self.ensure_one()

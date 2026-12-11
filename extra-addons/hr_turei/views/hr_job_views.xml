@@ -60,17 +60,15 @@
         <field name="model">hr.job</field>
         <field name="inherit_id" ref="hr.view_job_filter"/>
         <field name="arch" type="xml">
-            <xpath expr="//search" position="inside">
-                <group expand="0" string="Group By">
-                    <filter
-                        name="group_by_scale_group"
-                        string="Scale Group"
-                        context="{'group_by': 'scale_group'}"/>
-                    <filter
-                        name="group_by_occupational_category"
-                        string="Occupational Category"
-                        context="{'group_by': 'occupational_category'}"/>
-                </group>
+            <xpath expr="//group" position="inside">
+                <filter
+                    name="group_by_scale_group"
+                    string="Scale Group"
+                    context="{'group_by': 'scale_group'}"/>
+                <filter
+                    name="group_by_occupational_category"
+                    string="Occupational Category"
+                    context="{'group_by': 'occupational_category'}"/>
             </xpath>
         </field>
     </record>

@@ -29,9 +29,9 @@ Customizing the calendar module for the Lázaro Peña Cigar Company. Holguín, C
         # Wizard
         'wizard/individual_plan_wzd.xml',
     ],
-    'assets': {
-        'web.assets_backend': [
-            'calendar_turei/static/src/views/calendar_filter_panel.js',
-        ]
-    }
+    # 'assets': {
+    #     'web.assets_backend': [
+    #         'calendar_turei/static/src/views/calendar_filter_panel.js',
+    #     ]
+    # }
 }

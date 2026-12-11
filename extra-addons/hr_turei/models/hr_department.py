@@ -11,10 +11,7 @@ class HrDepartment(models.Model):
         help='Unique department code. Used for bulk import and reporting.',
     )
 
-    _sql_constraints = [
-        (
-            'code_unique',
-            'UNIQUE(code)',
-            'The department code must be unique.',
-        ),
-    ]
+    _code_uniq = models.Constraint(
+        'UNIQUE(code)',
+        'The department code must be unique.',
+    )

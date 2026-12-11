@@ -68,12 +68,17 @@ class ICTPhoneExtension(models.Model):
     show_calls_code_as_password = fields.Boolean(compute='_compute_show_calls_code_as_password')
     
     # ============================================================
-    # CONSTRAINS
+    # CONSTRAINTS
     # ============================================================
-    _sql_constraints = [
-        ('unique_number', 'unique(number)', 'Extension number must be unique!'),
-        ('unique_calls_code', 'unique(calls_code)', 'Calls code must be unique!'),
-    ]
+    _unique_number = models.Constraint(
+        'UNIQUE(number)',
+        'Extension number must be unique!'
+    )
+
+    _unique_calls_code = models.Constraint(
+        'UNIQUE(calls_code)',
+        'Calls code must be unique!'
+    )
 
     @api.constrains('employee_ids', 'job_id', 'department_id', 'assign_to')
     def _check_assignment(self):

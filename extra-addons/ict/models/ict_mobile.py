@@ -117,13 +117,22 @@ class ICTMobile(models.Model):
     # )
 
     # ============================================================
-    # CONSTRAINS
+    # CONSTRAINTS
     # ============================================================
-    _sql_constraints = [
-        ('unique_equipment', 'unique(equipment_id)', 'Another asset already exists with this maintenance equipment!'),
-        ('unique_imei2', 'unique(imei2)', 'Another asset already exists with this serial number!'),
-        ('unique_mac', 'unique(mac_address)', 'There is already another asset with this MAC address!'),
-    ]
+    _unique_equipment = models.Constraint(
+        'UNIQUE(equipment_id)',
+        'Another asset already exists with this maintenance equipment!'
+    )
+
+    _unique_imei2 = models.Constraint(
+        'UNIQUE(imei2)',
+        'Another asset already exists with this serial number!'
+    )
+
+    _unique_mac = models.Constraint(
+        'UNIQUE(mac_address)',
+        'There is already another asset with this MAC address!'
+    )
 
     # ============================================================
     # COMPUTE METHODS

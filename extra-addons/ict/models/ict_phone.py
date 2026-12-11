@@ -87,13 +87,22 @@ class ICTPhone(models.Model):
     ], string='Status', default='available', tracking=True)
     
     # ============================================================
-    # CONSTRAINS
+    # CONSTRAINTS
     # ============================================================
-    _sql_constraints = [
-        ('unique_equipment', 'unique(equipment_id)', 'There is already another asset with this maintenance equipment!'),
-        ('unique_mac', 'unique(mac_address)', 'There is already another asset with this MAC address!'),
-        ('unique_ip', 'unique(ip_address)', 'There is already another asset with this IP address!'),
-    ]
+    _unique_equipment = models.Constraint(
+        'UNIQUE(equipment_id)',
+        'There is already another asset with this maintenance equipment!'
+    )
+
+    _unique_mac = models.Constraint(
+        'UNIQUE(mac_address)',
+        'There is already another asset with this MAC address!'
+    )
+
+    _unique_ip = models.Constraint(
+        'UNIQUE(ip_address)',
+        'There is already another asset with this IP address!'
+    )
 
     # ============================================================
     # COMPUTE METHODS

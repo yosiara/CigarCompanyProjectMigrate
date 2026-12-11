@@ -33,9 +33,10 @@ class Machine(models.Model):
         required=True, 
     )
 
-    _sql_constraints = [
-        ('name_uniq', 'unique(name)', 'The machine name must be unique!'),
-    ]
+    _name_uniq = models.Constraint(
+        'UNIQUE(name)',
+        'The machine name must be unique!'
+    )
 
     @api.constrains('productive_line_id', 'productive_section_id', 'machine_type_id')
     def _constrains_lines(self):

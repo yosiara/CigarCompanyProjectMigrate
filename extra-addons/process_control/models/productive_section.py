@@ -26,9 +26,10 @@ class ProductiveSection(models.Model):
         string='Machines', 
     )
 
-    _sql_constraints = [
-        ('name_uniq', 'unique(name)', 'The production section name must be unique!'),
-    ]
+    _name_uniq = models.Constraint(
+        'UNIQUE(name)',
+        'The production section name must be unique!'
+    )
 
     # def _get_productions_code(self):
     #     connexion = self.env['process_control.db_production_connector'].search([], limit=1)

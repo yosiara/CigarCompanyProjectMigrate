@@ -1,0 +1,8 @@
+id,name,model_id,group_id/id,operation,domain
+hr_turei.access_hr_candidate_family_member,access_hr_candidate_family_member,hr.applicant.family.member,hr_recruitment.group_hr_recruitment_user,crud,
+hr_turei.access_hr_candidate_work_experience,access_hr_candidate_work_experience,hr.applicant.work.experience,hr_recruitment.group_hr_recruitment_user,crud,
+hr_turei.access_hr_candidate_management_position,access_hr_candidate_management_position,hr.applicant.management.position,hr_recruitment.group_hr_recruitment_user,crud,
+hr_turei.access_hr_staffing_plan_user,access_hr_staffing_plan_user,hr.staffing.plan,hr.group_hr_user,r,
+hr_turei.access_hr_staffing_plan_manager,access_hr_staffing_plan_manager,hr.staffing.plan,hr.group_hr_manager,crud,
+hr_turei.access_hr_staffing_plan_line_user,access_hr_staffing_plan_line_user,hr.staffing.plan.line,hr.group_hr_user,r,
+hr_turei.access_hr_staffing_plan_line_manager,access_hr_staffing_plan_line_manager,hr.staffing.plan.line,hr.group_hr_manager,crud,

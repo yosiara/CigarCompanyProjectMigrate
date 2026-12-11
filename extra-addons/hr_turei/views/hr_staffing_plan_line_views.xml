@@ -33,7 +33,7 @@
                 <filter name="filter_my_plans"
                         string="My Plans"
                         domain="[('plan_id.create_uid', '=', uid)]"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter name="group_by_department"
                             string="Department"
                             context="{'group_by': 'department_id'}"/>

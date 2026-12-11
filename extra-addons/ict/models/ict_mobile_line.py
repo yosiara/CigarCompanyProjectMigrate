@@ -48,11 +48,20 @@ class ICTMobileLine(models.Model):
     # ============================================================
     # CONSTRAINTS
     # ============================================================
-    _sql_constraints = [
-        ('unique_number', 'unique(number)', 'This phone number is already registered!'),
-        ('unique_imsi', 'unique(imsi)', 'IMSI must be unique!'),
-        ('unique_sim_card', 'unique(sim_card)', 'SIM card serial number must be unique!'),
-    ]
+    _unique_number = models.Constraint(
+        'UNIQUE(number)',
+        'This phone number is already registered!'
+    )
+
+    _unique_imsi = models.Constraint(
+        'UNIQUE(imsi)',
+        'IMSI must be unique!'
+    )
+
+    _unique_sim_card = models.Constraint(
+        'UNIQUE(sim_card)',
+        'SIM card serial number must be unique!'
+    )
 
     @api.constrains('job_id', 'employee_ids')
     def _check_assignment(self):

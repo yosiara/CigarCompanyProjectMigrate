@@ -23,7 +23,8 @@ class ProductiveSectionPlan(models.Model):
     indice_planif_disp_tec = fields.Float(string='Technical Availability Index (%) *', required=True, default=0.00)
     indice_planif_norma = fields.Float(string='Plan Standard Index *', required=True, default=0.00)
 
-    _sql_constraints = [
-        ('name_uniq', 'unique(name)', 'The name of the Work Plan must be unique!'),
-    ]
+    _name_uniq = models.Constraint(
+        'UNIQUE(name)',
+        'The name of the Work Plan must be unique!'
+    )
 

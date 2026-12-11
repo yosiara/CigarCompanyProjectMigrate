@@ -187,13 +187,10 @@ class HrJob(models.Model):
         help='Unique position code. Used for bulk import and reporting.',
     )
 
-    _sql_constraints = [
-        (
-            'code_unique',
-            'UNIQUE(code)',
-            'The job code must be unique.',
-        ),
-    ]
+    _code_uniq = models.Constraint(
+        'UNIQUE(code)',
+        'The job code must be unique.',
+    )
 
     def action_open_applicants(self):
         """ Abre el kanban de candidatos filtrado por este puesto. """

@@ -18,9 +18,10 @@ class ProductiveLine(models.Model):
         required=True, 
     )
 
-    _sql_constraints = [
-        ('name_uniq', 'unique(name)', 'The productive line already exists!'),
-    ]
+    _name_uniq = models.Constraint(
+        'UNIQUE(name)',
+        'The productive line already exists!'
+    )
 
     # @api.model_create_multi
     # def name_get(self):

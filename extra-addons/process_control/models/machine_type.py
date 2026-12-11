@@ -8,6 +8,7 @@ class MachineType(models.Model):
     
     name = fields.Char('Name *', size=40, required=True)
 
-    _sql_constraints = [
-        ('name_uniq', 'unique(name)', 'This type of machine already exists!'),
-    ]
+    _name_uniq = models.Constraint(
+        'UNIQUE(name)',
+        'This type of machine already exists!'
+    )

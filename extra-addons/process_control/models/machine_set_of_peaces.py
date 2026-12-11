@@ -15,6 +15,7 @@ class MachineSetOfPeaces(models.Model):
         ondelete='restrict', 
     )
 
-    _sql_constraints = [
-        ('name_uniq', 'unique(name)', 'The name must be unique!'),
-    ]
+    _name_uniq = models.Constraint(
+        'UNIQUE(name)',
+        'The name must be unique!'
+    )

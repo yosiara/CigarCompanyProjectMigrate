@@ -2,12 +2,12 @@
 <odoo>
 
     <!-- ========================================================= -->
-    <!-- VISTA HEREDADA DE hr.candidate (FORM)                     -->
+    <!-- VISTA HEREDADA DE hr.applicant (FORM)                     -->
     <!-- ========================================================= -->
-    <record id="view_hr_candidate_form_inherit_personal_data" model="ir.ui.view">
-        <field name="name">hr.candidate.form.inherit.personal.data</field>
-        <field name="model">hr.candidate</field>
-        <field name="inherit_id" ref="hr_recruitment.hr_candidate_view_form"/>
+    <record id="view_hr_applicant_form_inherit_personal_data" model="ir.ui.view">
+        <field name="name">hr.applicant.form.inherit.personal.data</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//notebook" position="inside">
                 <!-- Pestaña: Datos Personales -->
@@ -126,11 +126,11 @@
     </record>
 
     <!-- ========================================================= -->
-    <!-- VISTAS PARA hr.candidate.family.member                    -->
+    <!-- VISTAS PARA hr.applicant.family.member                    -->
     <!-- ========================================================= -->
-    <record id="view_hr_candidate_family_member_list" model="ir.ui.view">
-        <field name="name">hr.candidate.family.member.list</field>
-        <field name="model">hr.candidate.family.member</field>
+    <record id="view_hr_applicant_family_member_list" model="ir.ui.view">
+        <field name="name">hr.applicant.family.member.list</field>
+        <field name="model">hr.applicant.family.member</field>
         <field name="arch" type="xml">
             <list editable="bottom">
                 <field name="relation_type"/>
@@ -142,9 +142,9 @@
         </field>
     </record>
 
-    <record id="view_hr_candidate_family_member_form" model="ir.ui.view">
-        <field name="name">hr.candidate.family.member.form</field>
-        <field name="model">hr.candidate.family.member</field>
+    <record id="view_hr_applicant_family_member_form" model="ir.ui.view">
+        <field name="name">hr.applicant.family.member.form</field>
+        <field name="model">hr.applicant.family.member</field>
         <field name="arch" type="xml">
             <form>
                 <group>
@@ -159,11 +159,11 @@
     </record>
 
     <!-- ========================================================= -->
-    <!-- VISTAS PARA hr.candidate.work.experience                  -->
+    <!-- VISTAS PARA hr.applicant.work.experience                  -->
     <!-- ========================================================= -->
-    <record id="view_hr_candidate_work_experience_list" model="ir.ui.view">
-        <field name="name">hr.candidate.work.experience.list</field>
-        <field name="model">hr.candidate.work.experience</field>
+    <record id="view_hr_applicant_work_experience_list" model="ir.ui.view">
+        <field name="name">hr.applicant.work.experience.list</field>
+        <field name="model">hr.applicant.work.experience</field>
         <field name="arch" type="xml">
             <list editable="bottom">
                 <field name="company_name"/>
@@ -175,9 +175,9 @@
         </field>
     </record>
 
-    <record id="view_hr_candidate_work_experience_form" model="ir.ui.view">
-        <field name="name">hr.candidate.work.experience.form</field>
-        <field name="model">hr.candidate.work.experience</field>
+    <record id="view_hr_applicant_work_experience_form" model="ir.ui.view">
+        <field name="name">hr.applicant.work.experience.form</field>
+        <field name="model">hr.applicant.work.experience</field>
         <field name="arch" type="xml">
             <form>
                 <group>
@@ -192,11 +192,11 @@
     </record>
 
     <!-- ========================================================= -->
-    <!-- VISTAS PARA hr.candidate.management.position              -->
+    <!-- VISTAS PARA hr.applicant.management.position              -->
     <!-- ========================================================= -->
-    <record id="view_hr_candidate_management_position_list" model="ir.ui.view">
-        <field name="name">hr.candidate.management.position.list</field>
-        <field name="model">hr.candidate.management.position</field>
+    <record id="view_hr_applicant_management_position_list" model="ir.ui.view">
+        <field name="name">hr.applicant.management.position.list</field>
+        <field name="model">hr.applicant.management.position</field>
         <field name="arch" type="xml">
             <list editable="bottom">
                 <field name="company_name"/>
@@ -207,9 +207,9 @@
         </field>
     </record>
 
-    <record id="view_hr_candidate_management_position_form" model="ir.ui.view">
-        <field name="name">hr.candidate.management.position.form</field>
-        <field name="model">hr.candidate.management.position</field>
+    <record id="view_hr_applicant_management_position_form" model="ir.ui.view">
+        <field name="name">hr.applicant.management.position.form</field>
+        <field name="model">hr.applicant.management.position</field>
         <field name="arch" type="xml">
             <form>
                 <group>

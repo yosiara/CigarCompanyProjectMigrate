@@ -22,11 +22,11 @@ Human Resources Customization for the Lázaro Peña Cigar Company. Holguín, Cub
         'data/hr_staffing_plan_sequence.xml',
         # Security
         'security/staffing_groups.xml',
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         # Views
         'views/hr_employee_views.xml',
         'views/res_user_views.xml',
-        'views/hr_candidate_views.xml',
+        'views/hr_applicant_views.xml',
         'views/hr_job_views.xml',
         'views/hr_staffing_plan_views.xml',
         'views/hr_department_views.xml',

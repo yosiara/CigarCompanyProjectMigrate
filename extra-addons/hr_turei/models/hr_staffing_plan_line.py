@@ -76,27 +76,24 @@ class HrStaffingPlanLine(models.Model):
         currency_field='currency_id',
     )
 
-    _sql_constraints = [
-        # Cada puesto debe aparecer una sola vez por plan.
-        (
-            'plan_job_unique',
-            'UNIQUE(plan_id, job_id)',
-            'This job position already exists in the plan. '
-            'Each position can only appear once per plan.',
-        ),
-        # La plantilla aprobada debe ser positiva
-        (
-            'approved_headcount_positive',
-            'CHECK(approved_headcount > 0)',
-            'The approved headcount must be greater than zero.',
-        ),
-        # El salario no puede ser negativo
-        (
-            'salary_not_negative',
-            'CHECK(salary >= 0)',
-            'Salary cannot be negative.',
-        ),
-    ]
+    # -------------------------------------------------------------------------
+    # CONSTRAINTS
+    # -------------------------------------------------------------------------
+    _plan_job_unique = models.Constraint(
+        'UNIQUE(plan_id, job_id)',
+        'This job position already exists in the plan. '
+        'Each position can only appear once per plan.'
+    )
+
+    _approved_headcount_positive = models.Constraint(
+        'CHECK(approved_headcount > 0)',
+        'The approved headcount must be greater than zero.'
+    )
+
+    _salary_not_negative = models.Constraint(
+        'CHECK(salary >= 0)',
+        'Salary cannot be negative.'
+    )
 
     @api.depends('salary', 'approved_headcount')
     def _compute_subtotal(self):

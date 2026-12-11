@@ -9,7 +9,6 @@
         <field name="model">hr.staffing.plan</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">hr_turei.report_hr_staffing_plan_document</field>
-        <field name="report_file">hr_turei.report_hr_staffing_plan_document</field>
         <field name="print_report_name">'Annex 14 - %s' % (object.name)</field>
         <field name="binding_model_id" ref="model_hr_staffing_plan"/>
         <field name="binding_type">report</field>

@@ -557,11 +557,6 @@ msgid "Home Address"
 msgstr "Dirección Particular"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_employee__ict_employee_ids
-msgid "ICT Employee"
-msgstr "Empleado TIC"
-
-#. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_family_member__id
 #: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_management_position__id
 #: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_work_experience__id
