@@ -9,9 +9,13 @@
         <field name="model">hr.job</field>
         <field name="inherit_id" ref="hr.view_hr_job_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='name']" position="after">
-                <label for="code"/>
-                <field name="code" placeholder="Ej: DG-001, LOG-005, PROD-B1-012."/>
+            <xpath expr="//div[hasclass('oe_title')]" position="after">
+                <div class="oe_title">
+                    <label for="code"/>
+                    <h2>
+                        <field name="code" placeholder="e.g. DG-001, LOG-005, PROD-B1-012."/>
+                    </h2>
+                </div>
             </xpath>
             <xpath expr="//notebook" position="inside">
                 <page string="Annex 14" name="annex14">

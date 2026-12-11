@@ -7,6 +7,8 @@ _logger = logging.getLogger(__name__)
 
 class HrEmployee(models.Model):
     _inherit = 'hr.employee'
+
+    registration_number = fields.Char(string='Registration Number')
     
     @property
     def READ_PARTNER_FIELDS(self):
@@ -23,13 +25,13 @@ class HrEmployee(models.Model):
         """ Mapeo de campos no computados que sincronizarán contacto """
         return {
             'name': ('name', 'name'),
-            'email': ('work_email', 'email'),
-            'mobile': ('mobile_phone', 'mobile'),
-            'phone': ('work_phone', 'phone'),
             'job': ('job_title', 'function'),
             'image': ('image_1920', 'image_1920'),
-            'lang': ('lang', 'lang'),
-            'tz': ('tz', 'tz'),
+            # 'email': ('work_email', 'email'),
+            # 'mobile': ('mobile_phone', 'mobile'),
+            # 'phone': ('work_phone', 'phone'),
+            # 'lang': ('lang', 'lang'),
+            # 'tz': ('tz', 'tz'),
         }
 
     def _sync_partner(self, e_vals: dict, p_vals: dict):
@@ -56,13 +58,13 @@ class HrEmployee(models.Model):
         """ Obtener la foto del empleado desde documentos """
         if not registration_number:
             return False
-        document = self.env['documents.document'].search([
+        document = self.env['dms.file'].search([
             ('mimetype', 'ilike', 'image/%'),   # Solo archivos de imagen
             ('name', '=ilike', f'{registration_number}.%')
         ], limit=1)
         if not document:
             return False # Comodidad para filtros posteriores
-        return document.datas
+        return document.image_1920
 
     def _action_prepare_data(self):
         """
@@ -186,12 +188,21 @@ class HrEmployee(models.Model):
             self.env['hr.job'].browse(job_id)._check_vacant_position(additional=count)
 
         employees = super().create(vals_list)
-        
-        # Image
-        for employee in employees:
-            image_1920 = self._get_photo_from_documents(registration_number=employee.registration_number)
-            if image_1920 != employee.image_1920:
-                employee.image_1920 = image_1920
+
+        # Image and contact synchronization
+        if any(field in vals for field in self.READ_FIELDS):
+            for employee in employees:
+                # Image
+                image_1920 = self._get_photo_from_documents(registration_number=employee.registration_number)
+                if image_1920 != employee.image_1920:
+                    employee.image_1920 = image_1920
+                # Contact synchronization
+                if employee.work_contact_id:
+                    partner = employee.work_contact_id
+                    p_vals = partner.read(employee.READ_PARTNER_FIELDS)[0]
+                    sync_vals = employee._sync_partner(vals, p_vals)
+                    if sync_vals:
+                        partner.write(sync_vals)
         return employees
 
     def write(self, vals):

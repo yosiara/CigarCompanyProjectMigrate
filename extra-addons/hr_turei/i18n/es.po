@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0+e-20250520\n"
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-07 21:47+0000\n"
-"PO-Revision-Date: 2026-10-07 21:47+0000\n"
+"POT-Creation-Date: 2026-12-11 16:50+0000\n"
+"PO-Revision-Date: 2026-12-11 16:50+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -27,22 +27,37 @@ msgstr ""
 "        "
 
 #. module: hr_turei
+#: model:ir.module.module,description:base.module_hr_turei
+msgid ""
+"\n"
+"Hr Turei\n"
+"=========\n"
+"\n"
+"Human Resources Customization for the Lázaro Peña Cigar Company. Holguín, Cuba.\n"
+msgstr ""
+"\n"
+"Hr Turei\n"
+"=========\n"
+"\n"
+"Personalización de Recursos Humanos para la Empresa de Cigarros Lázaro Peña. Holguín, Cuba.\n"
+
+#. module: hr_turei
 #: model:ir.actions.report,print_report_name:hr_turei.action_report_hr_staffing_plan
 msgid "'Annex 14 - %s' % (object.name)"
 msgstr "'Anexo 14 - %s' % (object.name)"
 
 #. module: hr_turei
-#: model:ir.model.fields.selection,name:hr_turei.selection__hr_candidate__educational_level__2nd_grade
+#: model:ir.model.fields.selection,name:hr_turei.selection__hr_applicant__educational_level__2nd_grade
 msgid "2nd Grade"
 msgstr "2do Grado"
 
 #. module: hr_turei
-#: model:ir.model.fields.selection,name:hr_turei.selection__hr_candidate__educational_level__6th_grade
+#: model:ir.model.fields.selection,name:hr_turei.selection__hr_applicant__educational_level__6th_grade
 msgid "6th Grade"
 msgstr "6to Grado"
 
 #. module: hr_turei
-#: model:ir.model.fields.selection,name:hr_turei.selection__hr_candidate__educational_level__9th_grade
+#: model:ir.model.fields.selection,name:hr_turei.selection__hr_applicant__educational_level__9th_grade
 msgid "9th Grade"
 msgstr "9no Grado"
 
@@ -127,6 +142,11 @@ msgid "Activity Exception Decoration"
 msgstr "Decoración de Excepción de Actividad"
 
 #. module: hr_turei
+#: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Planes de Actividad"
+
+#. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__activity_state
 msgid "Activity State"
 msgstr "Estado de la Actividad"
@@ -137,18 +157,18 @@ msgid "Activity Type Icon"
 msgstr "Icono del Tipo de Actividad"
 
 #. module: hr_turei
-#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_candidate_form_inherit_personal_data
+#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_applicant_form_inherit_personal_data
 msgid "Address and Sizes"
 msgstr "Dirección y Tallas"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__age
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_family_member__age
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__age
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_family_member__age
 msgid "Age"
 msgstr "Edad"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_family_member__alive
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_family_member__alive
 msgid "Alive"
 msgstr "Vive"
 
@@ -220,27 +240,27 @@ msgid "Attachment Count"
 msgstr "Cantidad de Adjuntos"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__belongs_bpd
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__belongs_bpd
 msgid "BPD"
 msgstr "BPD"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__birthplace
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__birthplace
 msgid "Birthplace"
 msgstr "Lugar de Nacimiento"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__blouse_shirt_size
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__blouse_shirt_size
 msgid "Blouse/Shirt Size"
 msgstr "Talla de Blusa o Camisa"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__belongs_cdr
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__belongs_cdr
 msgid "CDR"
 msgstr "CDR"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__belongs_ctc
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__belongs_ctc
 msgid "CTC"
 msgstr "CTC"
 
@@ -255,35 +275,34 @@ msgid "Cancelled"
 msgstr "Cancelado"
 
 #. module: hr_turei
-#: model:ir.model,name:hr_turei.model_hr_candidate
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_family_member__candidate_id
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_management_position__candidate_id
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_work_experience__candidate_id
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_family_member__applicant_id
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_management_position__applicant_id
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_work_experience__applicant_id
 msgid "Candidate"
 msgstr "Candidato"
 
 #. module: hr_turei
-#: model:ir.model,name:hr_turei.model_hr_candidate_family_member
+#: model:ir.model,name:hr_turei.model_hr_applicant_family_member
 msgid "Candidate Family Member"
 msgstr "Familiar del Candidato"
 
 #. module: hr_turei
-#: model:ir.model,name:hr_turei.model_hr_candidate_management_position
+#: model:ir.model,name:hr_turei.model_hr_applicant_management_position
 msgid "Candidate Management Position"
 msgstr "Cargo de Dirección del Candidato"
 
 #. module: hr_turei
-#: model:ir.model,name:hr_turei.model_hr_candidate_work_experience
+#: model:ir.model,name:hr_turei.model_hr_applicant_work_experience
 msgid "Candidate Work Experience"
 msgstr "Experiencia Laboral del Candidato"
 
 #. module: hr_turei
-#: model:ir.model.fields.selection,name:hr_turei.selection__hr_candidate_family_member__relation_type__child
+#: model:ir.model.fields.selection,name:hr_turei.selection__hr_applicant_family_member__relation_type__child
 msgid "Child"
 msgstr "Hijo"
 
 #. module: hr_turei
-#: model:ir.model.fields.selection,name:hr_turei.selection__hr_candidate__educational_level__chiv
+#: model:ir.model.fields.selection,name:hr_turei.selection__hr_applicant__educational_level__chiv
 msgid "Chiv."
 msgstr "Chiv."
 
@@ -294,28 +313,24 @@ msgid "Code"
 msgstr "Código"
 
 #. module: hr_turei
-#: model:ir.model.fields.selection,name:hr_turei.selection__hr_candidate_family_member__relation_type__cohabitant
+#: model:ir.model.fields.selection,name:hr_turei.selection__hr_applicant_family_member__relation_type__cohabitant
 msgid "Cohabitant"
 msgstr "Conviviente"
 
 #. module: hr_turei
 #: model:ir.model,name:hr_turei.model_res_company
-msgid "Companies"
-msgstr "Compañías"
-
-#. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__company_id
 msgid "Company"
 msgstr "Compañía"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_management_position__company_name
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_work_experience__company_name
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_management_position__company_name
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_work_experience__company_name
 msgid "Company Name"
 msgstr "Nombre del Centro"
 
 #. module: hr_turei
-#: model:ir.model.fields.selection,name:hr_turei.selection__hr_candidate__marital_status__consensual_union
+#: model:ir.model.fields.selection,name:hr_turei.selection__hr_applicant__marital_status__consensual_union
 msgid "Consensual Union"
 msgstr "Unión Consensual"
 
@@ -325,8 +340,8 @@ msgid ""
 "Create and approve a staffing plan to see headcount and salary controls "
 "here."
 msgstr ""
-"Cree y apruebe un plan de dotación para ver aquí los controles de plazas "
-"y salarios."
+"Cree y apruebe un plan de dotación para ver aquí los controles de plazas y "
+"salarios."
 
 #. module: hr_turei
 #: model_terms:ir.actions.act_window,help:hr_turei.action_hr_staffing_plan
@@ -334,18 +349,18 @@ msgid "Create your first staffing plan"
 msgstr "Cree su primer plan de dotación"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_family_member__create_uid
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_management_position__create_uid
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_work_experience__create_uid
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_family_member__create_uid
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_management_position__create_uid
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_work_experience__create_uid
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__create_uid
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan_line__create_uid
 msgid "Created by"
 msgstr "Creado por"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_family_member__create_date
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_management_position__create_date
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_work_experience__create_date
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_family_member__create_date
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_management_position__create_date
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_work_experience__create_date
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__create_date
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan_line__create_date
 msgid "Created on"
@@ -359,7 +374,7 @@ msgid "Currency"
 msgstr "Moneda"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_work_experience__current
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_work_experience__current
 msgid "Current"
 msgstr "Actual"
 
@@ -380,17 +395,17 @@ msgid "Current Plan Line"
 msgstr "Línea Vigente del Plan"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__current_position
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__current_position
 msgid "Current Position"
 msgstr "Cargo que Desempeña"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__current_salary
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__current_salary
 msgid "Current Salary"
 msgstr "Salario Actual"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__current_workplace
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__current_workplace
 msgid "Current Workplace"
 msgstr "Centro de Trabajo Actual"
 
@@ -400,7 +415,7 @@ msgid "Current Year"
 msgstr "Año Actual"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__currently_employed
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__currently_employed
 msgid "Currently Employed"
 msgstr "Trabaja Actualmente"
 
@@ -410,8 +425,8 @@ msgid ""
 "Define the approved headcount and salaries per department for a given "
 "period."
 msgstr ""
-"Defina las plazas aprobadas y los salarios por departamento para un "
-"periodo determinado."
+"Defina las plazas aprobadas y los salarios por departamento para un periodo "
+"determinado."
 
 #. module: hr_turei
 #: model:ir.model,name:hr_turei.model_hr_department
@@ -423,16 +438,23 @@ msgid "Department"
 msgstr "Departamento"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_family_member__display_name
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_management_position__display_name
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_work_experience__display_name
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__display_name
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_family_member__display_name
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_management_position__display_name
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_work_experience__display_name
+#: model:ir.model.fields,field_description:hr_turei.field_hr_department__display_name
+#: model:ir.model.fields,field_description:hr_turei.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:hr_turei.field_hr_job__display_name
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__display_name
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan_line__display_name
+#: model:ir.model.fields,field_description:hr_turei.field_res_company__display_name
+#: model:ir.model.fields,field_description:hr_turei.field_res_users__display_name
+#: model:ir.model.fields,field_description:hr_turei.field_resource_resource__display_name
 msgid "Display Name"
-msgstr "Nombre a Mostrar"
+msgstr "Nombre a mostrar"
 
 #. module: hr_turei
-#: model:ir.model.fields.selection,name:hr_turei.selection__hr_candidate__marital_status__divorced
+#: model:ir.model.fields.selection,name:hr_turei.selection__hr_applicant__marital_status__divorced
 msgid "Divorced"
 msgstr "Divorciado"
 
@@ -448,19 +470,14 @@ msgid "Draft Plans"
 msgstr "Planes en Borrador"
 
 #. module: hr_turei
-#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_candidate_form_inherit_personal_data
+#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_applicant_form_inherit_personal_data
 msgid "Education"
 msgstr "Escolaridad"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__educational_level
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__educational_level
 msgid "Educational Level"
 msgstr "Nivel Escolar Vencido"
-
-#. module: hr_turei
-#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_job_form_inherit_annex14
-msgid "Ej: DG-001, LOG-005, PROD-B1-012."
-msgstr "Ej: DG-001, LOG-005, PROD-B1-012."
 
 #. module: hr_turei
 #: model:ir.model,name:hr_turei.model_hr_employee
@@ -478,23 +495,23 @@ msgid "Enforce Staffing Plan"
 msgstr "Aplicar Plan de Dotación"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__belongs_fmc
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__belongs_fmc
 msgid "FMC"
 msgstr "FMC"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__family_member_ids
-#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_candidate_form_inherit_personal_data
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__family_member_ids
+#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_applicant_form_inherit_personal_data
 msgid "Family Members"
 msgstr "Datos Familiares"
 
 #. module: hr_turei
-#: model:ir.model.fields.selection,name:hr_turei.selection__hr_candidate_family_member__relation_type__father
+#: model:ir.model.fields.selection,name:hr_turei.selection__hr_applicant_family_member__relation_type__father
 msgid "Father"
 msgstr "Padre"
 
 #. module: hr_turei
-#: model:ir.model.fields.selection,name:hr_turei.selection__hr_candidate__gender__female
+#: model:ir.model.fields.selection,name:hr_turei.selection__hr_applicant__gender__female
 msgid "Female"
 msgstr "Femenino"
 
@@ -509,13 +526,8 @@ msgid "Followers (Partners)"
 msgstr "Seguidores (Contactos)"
 
 #. module: hr_turei
-#: model:ir.model.fields,help:hr_turei.field_hr_staffing_plan__activity_type_icon
-msgid "Font awesome icon e.g. fa-tasks"
-msgstr "Icono Font Awesome, ej. fa-tasks"
-
-#. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_management_position__date_from
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_work_experience__date_from
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_management_position__date_from
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_work_experience__date_from
 msgid "From"
 msgstr "Desde"
 
@@ -525,19 +537,12 @@ msgid "GRAND TOTAL"
 msgstr "TOTAL GENERAL"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__gender
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__gender
 msgid "Gender"
 msgstr "Sexo"
 
 #. module: hr_turei
-#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_job_search_inherit_annex14
-#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_staffing_plan_line_search
-#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_staffing_plan_search
-msgid "Group By"
-msgstr "Agrupar por"
-
-#. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__has_held_management_position
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__has_held_management_position
 msgid "Has Held Management Position"
 msgstr "¿Ha Ocupado Cargos de Dirección?"
 
@@ -552,16 +557,37 @@ msgid "Higher organization (e.g. MINAGRI)."
 msgstr "Organismo superior (ej. MINAGRI)."
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__home_address
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__home_address
 msgid "Home Address"
 msgstr "Dirección Particular"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_family_member__id
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_management_position__id
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_work_experience__id
+#: model:ir.module.module,shortdesc:base.module_hr_turei
+msgid "Hr Turei"
+msgstr "Hr Turei"
+
+#. module: hr_turei
+#: model:ir.module.module,summary:base.module_hr_turei
+msgid ""
+"Human Resources Customization for the Lázaro Peña Cigar Company. Holguín, "
+"Cuba."
+msgstr ""
+"Personalización de Recursos Humanos para la Empresa de Cigarros Lázaro Peña. "
+"Holguín, Cuba."
+
+#. module: hr_turei
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__id
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_family_member__id
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_management_position__id
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_work_experience__id
+#: model:ir.model.fields,field_description:hr_turei.field_hr_department__id
+#: model:ir.model.fields,field_description:hr_turei.field_hr_employee__id
+#: model:ir.model.fields,field_description:hr_turei.field_hr_job__id
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__id
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan_line__id
+#: model:ir.model.fields,field_description:hr_turei.field_res_company__id
+#: model:ir.model.fields,field_description:hr_turei.field_res_users__id
+#: model:ir.model.fields,field_description:hr_turei.field_resource_resource__id
 msgid "ID"
 msgstr "ID"
 
@@ -576,7 +602,7 @@ msgid "Icon to indicate an exception activity."
 msgstr "Icono para indicar una actividad de excepción."
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__identity_number
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__identity_number
 msgid "Identity Number"
 msgstr "No. Identidad"
 
@@ -586,8 +612,8 @@ msgid ""
 "If active, an employee cannot be hired or assigned to a position without "
 "approved vacancies in a current plan."
 msgstr ""
-"Si está activo, no se puede contratar ni asignar un empleado a un puesto "
-"sin plazas vacantes aprobadas en un plan vigente."
+"Si está activo, no se puede contratar ni asignar un empleado a un puesto sin"
+" plazas vacantes aprobadas en un plan vigente."
 
 #. module: hr_turei
 #: model:ir.model.fields,help:hr_turei.field_hr_staffing_plan__message_needaction
@@ -601,7 +627,7 @@ msgid "If checked, some messages have a delivery error."
 msgstr "Si está marcado, algunos mensajes tienen error de entrega."
 
 #. module: hr_turei
-#: model:ir.model.fields.selection,name:hr_turei.selection__hr_candidate__educational_level__illiterate
+#: model:ir.model.fields.selection,name:hr_turei.selection__hr_applicant__educational_level__illiterate
 msgid "Illiterate"
 msgstr "Analfabeto"
 
@@ -622,25 +648,25 @@ msgid "Job Position"
 msgstr "Puesto de Trabajo"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_family_member__write_uid
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_management_position__write_uid
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_work_experience__write_uid
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_family_member__write_uid
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_management_position__write_uid
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_work_experience__write_uid
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__write_uid
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan_line__write_uid
 msgid "Last Updated by"
 msgstr "Última Actualización por"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_family_member__write_date
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_management_position__write_date
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_work_experience__write_date
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_family_member__write_date
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_management_position__write_date
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_work_experience__write_date
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__write_date
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan_line__write_date
 msgid "Last Updated on"
 msgstr "Última Actualización el"
 
 #. module: hr_turei
-#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_candidate_form_inherit_personal_data
+#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_applicant_form_inherit_personal_data
 msgid "Last resignation reason"
 msgstr "Motivos de la Última Baja"
 
@@ -656,13 +682,13 @@ msgid "Line from the most recent plan approved for this position."
 msgstr "Línea del plan más reciente aprobado para este puesto."
 
 #. module: hr_turei
-#: model:ir.model.fields.selection,name:hr_turei.selection__hr_candidate__gender__male
+#: model:ir.model.fields.selection,name:hr_turei.selection__hr_applicant__gender__male
 msgid "Male"
 msgstr "Masculino"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__management_position_ids
-#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_candidate_form_inherit_personal_data
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__management_position_ids
+#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_applicant_form_inherit_personal_data
 msgid "Management Positions"
 msgstr "Cargos de Dirección"
 
@@ -672,14 +698,19 @@ msgid "Manager"
 msgstr "Gerente"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__marital_status
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__marital_status
 msgid "Marital Status"
 msgstr "Estado Civil"
 
 #. module: hr_turei
-#: model:ir.model.fields.selection,name:hr_turei.selection__hr_candidate__marital_status__married
+#: model:ir.model.fields.selection,name:hr_turei.selection__hr_applicant__marital_status__married
 msgid "Married"
 msgstr "Casado"
+
+#. module: hr_turei
+#: model:ir.model.fields,help:hr_turei.field_hr_staffing_plan__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Icono de Material Symbols, ej. checklist"
 
 #. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__message_has_error
@@ -696,16 +727,15 @@ msgstr "Mensajes"
 #: model:ir.model.fields,help:hr_turei.field_hr_staffing_plan_line__salary
 msgid ""
 "Monthly salary approved for the position according to the staffing plan."
-msgstr ""
-"Salario mensual aprobado para el puesto según el plan de dotación."
+msgstr "Salario mensual aprobado para el puesto según el plan de dotación."
 
 #. module: hr_turei
-#: model:ir.model.fields.selection,name:hr_turei.selection__hr_candidate_family_member__relation_type__mother
+#: model:ir.model.fields.selection,name:hr_turei.selection__hr_applicant_family_member__relation_type__mother
 msgid "Mother"
 msgstr "Madre"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__municipality
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__municipality
 msgid "Municipality"
 msgstr "Municipio"
 
@@ -721,7 +751,7 @@ msgid "My Plans"
 msgstr "Mis Planes"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_family_member__name
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_family_member__name
 msgid "Name"
 msgstr "Nombre"
 
@@ -754,6 +784,11 @@ msgstr "Resumen de Próxima Actividad"
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__activity_type_id
 msgid "Next Activity Type"
 msgstr "Tipo de Próxima Actividad"
+
+#. module: hr_turei
+#: model:res.groups.privilege,placeholder:hr_turei.res_groups_privilege_staffing_plan
+msgid "No"
+msgstr "No"
 
 #. module: hr_turei
 #. odoo-python
@@ -856,38 +891,38 @@ msgid "Organism"
 msgstr "Organismo"
 
 #. module: hr_turei
-#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_candidate_form_inherit_personal_data
+#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_applicant_form_inherit_personal_data
 msgid "Organizations"
 msgstr "Organizaciones"
 
 #. module: hr_turei
-#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_candidate_form_inherit_personal_data
+#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_applicant_form_inherit_personal_data
 msgid "Other Data"
 msgstr "Otros Datos"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__other_organizations
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__other_organizations
 msgid "Other Organizations"
 msgstr "Otras Organizaciones"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__other_studies
-#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_candidate_form_inherit_personal_data
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__other_studies
+#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_applicant_form_inherit_personal_data
 msgid "Other Studies"
 msgstr "Otros Estudios"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__belongs_pcc
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__belongs_pcc
 msgid "PCC"
 msgstr "PCC"
 
 #. module: hr_turei
-#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_candidate_form_inherit_personal_data
+#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_applicant_form_inherit_personal_data
 msgid "Personal Data"
 msgstr "Datos Personales"
 
 #. module: hr_turei
-#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_candidate_form_inherit_personal_data
+#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_applicant_form_inherit_personal_data
 msgid "Personal Information"
 msgstr "Información Personal"
 
@@ -910,8 +945,8 @@ msgid "Plan Status"
 msgstr "Estado del Plan"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_management_position__position
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_work_experience__position
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_management_position__position
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_work_experience__position
 msgid "Position"
 msgstr "Cargo"
 
@@ -934,12 +969,12 @@ msgid "Prepare data"
 msgstr "Preparar datos"
 
 #. module: hr_turei
-#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_candidate_form_inherit_personal_data
+#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_applicant_form_inherit_personal_data
 msgid "Previous Work Experience"
 msgstr "Experiencia Laboral Anterior"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__province
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__province
 msgid "Province"
 msgstr "Provincia"
 
@@ -949,12 +984,7 @@ msgid "REUP Number"
 msgstr "Número de REUP"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__rating_ids
-msgid "Ratings"
-msgstr "Valoraciones"
-
-#. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__last_resignation_reason
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__last_resignation_reason
 msgid "Reason for Last Resignation"
 msgstr "Motivos de la Última Baja"
 
@@ -964,12 +994,17 @@ msgid "Reference"
 msgstr "Referencia"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_family_member__relation_type
+#: model:ir.model.fields,field_description:hr_turei.field_hr_employee__registration_number
+msgid "Registration Number"
+msgstr "Número de registro"
+
+#. module: hr_turei
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_family_member__relation_type
 msgid "Relation Type"
 msgstr "Tipo de Relación"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_family_member__relationship
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_family_member__relationship
 msgid "Relationship"
 msgstr "Parentesco"
 
@@ -980,8 +1015,8 @@ msgstr "Restablecer a Borrador"
 
 #. module: hr_turei
 #: model:ir.model,name:hr_turei.model_resource_resource
-msgid "Resources"
-msgstr "Recursos"
+msgid "Resource"
+msgstr "Recurso"
 
 #. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__activity_user_id
@@ -992,8 +1027,7 @@ msgstr "Usuario Responsable"
 #: model:ir.model.fields,help:hr_turei.field_hr_staffing_plan__department_id
 msgid ""
 "Root department of the plan. If empty, it applies to the entire company."
-msgstr ""
-"Departamento raíz del plan. Si está vacío, aplica a toda la compañía."
+msgstr "Departamento raíz del plan. Si está vacío, aplica a toda la compañía."
 
 #. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__message_has_sms_error
@@ -1027,37 +1061,37 @@ msgid "Scale Group"
 msgstr "Grupo Escala"
 
 #. module: hr_turei
-#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_candidate_form_inherit_personal_data
+#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_applicant_form_inherit_personal_data
 msgid "Self-taught Knowledge"
 msgstr "Conocimientos Autodidactas"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__self_taught_knowledge
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__self_taught_knowledge
 msgid "Self-taught Knowledge and Skills"
 msgstr "Conocimientos y Habilidades Adquiridos por Auto Preparación"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__shoe_size
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__shoe_size
 msgid "Shoe Size"
 msgstr "Talla de Calzado"
 
 #. module: hr_turei
-#: model:ir.model.fields.selection,name:hr_turei.selection__hr_candidate__marital_status__single
+#: model:ir.model.fields.selection,name:hr_turei.selection__hr_applicant__marital_status__single
 msgid "Single"
 msgstr "Soltero"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__skirt_pants_size
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__skirt_pants_size
 msgid "Skirt/Pants Size"
 msgstr "Talla de Saya o Pantalón"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__specialty
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__specialty
 msgid "Specialty"
 msgstr "Especialidad"
 
 #. module: hr_turei
-#: model:ir.model.fields.selection,name:hr_turei.selection__hr_candidate_family_member__relation_type__spouse
+#: model:ir.model.fields.selection,name:hr_turei.selection__hr_applicant_family_member__relation_type__spouse
 msgid "Spouse"
 msgstr "Cónyuge"
 
@@ -1071,7 +1105,7 @@ msgstr "Control de Plantilla"
 
 #. module: hr_turei
 #: model:ir.model,name:hr_turei.model_hr_staffing_plan
-#: model:ir.module.category,name:hr_turei.module_category_hr_turei
+#: model:res.groups.privilege,name:hr_turei.res_groups_privilege_staffing_plan
 msgid "Staffing Plan"
 msgstr "Plan de Dotación"
 
@@ -1102,7 +1136,7 @@ msgid "Staffing Plans"
 msgstr "Planes de Dotación"
 
 #. module: hr_turei
-#: model:ir.module.category,description:hr_turei.module_category_hr_turei
+#: model:res.groups.privilege,description:hr_turei.res_groups_privilege_staffing_plan
 msgid "Staffing control and exceptional authorizations."
 msgstr "Control de plantilla y autorizaciones excepcionales."
 
@@ -1152,7 +1186,7 @@ msgid "Target"
 msgstr "Objetivo"
 
 #. module: hr_turei
-#: model:ir.model.fields.selection,name:hr_turei.selection__hr_candidate__educational_level__technical_medium
+#: model:ir.model.fields.selection,name:hr_turei.selection__hr_applicant__educational_level__technical_medium
 msgid "Technical Medium"
 msgstr "Técnico Medio"
 
@@ -1162,12 +1196,12 @@ msgid "The approved headcount must be greater than zero."
 msgstr "La plantilla aprobada debe ser mayor que cero."
 
 #. module: hr_turei
-#: model:ir.model.constraint,message:hr_turei.constraint_hr_department_code_unique
+#: model:ir.model.constraint,message:hr_turei.constraint_hr_department_code_uniq
 msgid "The department code must be unique."
 msgstr "El código del departamento debe ser único."
 
 #. module: hr_turei
-#: model:ir.model.constraint,message:hr_turei.constraint_hr_job_code_unique
+#: model:ir.model.constraint,message:hr_turei.constraint_hr_job_code_uniq
 msgid "The job code must be unique."
 msgstr "El código del puesto debe ser único."
 
@@ -1193,8 +1227,8 @@ msgstr ""
 "por plan."
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_management_position__date_to
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate_work_experience__date_to
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_management_position__date_to
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_work_experience__date_to
 msgid "To"
 msgstr "Hasta"
 
@@ -1221,12 +1255,12 @@ msgid "Type of the exception activity on record."
 msgstr "Tipo de la actividad de excepción en el registro."
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__belongs_ujc
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__belongs_ujc
 msgid "UJC"
 msgstr "UJC"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__belongs_ur
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__belongs_ur
 msgid "UR"
 msgstr "UR"
 
@@ -1238,7 +1272,8 @@ msgstr "Número Único de Registro de Entidades (REUP)."
 #. module: hr_turei
 #: model:ir.model.fields,help:hr_turei.field_hr_department__code
 msgid "Unique department code. Used for bulk import and reporting."
-msgstr "Código único del departamento. Se usa para importación masiva y reportes."
+msgstr ""
+"Código único del departamento. Se usa para importación masiva y reportes."
 
 #. module: hr_turei
 #: model:ir.model.fields,help:hr_turei.field_hr_job__code
@@ -1257,17 +1292,7 @@ msgid "Vacant Headcount"
 msgstr "Plazas Vacantes"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__website_message_ids
-msgid "Website Messages"
-msgstr "Mensajes del Sitio Web"
-
-#. module: hr_turei
-#: model:ir.model.fields,help:hr_turei.field_hr_staffing_plan__website_message_ids
-msgid "Website communication history"
-msgstr "Historial de comunicación del sitio web"
-
-#. module: hr_turei
-#: model:ir.model.fields.selection,name:hr_turei.selection__hr_candidate__marital_status__widowed
+#: model:ir.model.fields.selection,name:hr_turei.selection__hr_applicant__marital_status__widowed
 msgid "Widowed"
 msgstr "Viudo"
 
@@ -1277,47 +1302,47 @@ msgid "With Vacancies"
 msgstr "Con Plazas Vacantes"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__work_achievements
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__work_achievements
 msgid "Work Achievements"
 msgstr "Logros Laborales"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__work_address
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__work_address
 msgid "Work Address"
 msgstr "Dirección del Trabajo"
 
 #. module: hr_turei
-#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_candidate_form_inherit_personal_data
+#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_applicant_form_inherit_personal_data
 msgid "Work Data"
 msgstr "Datos Laborales"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__work_experience_ids
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__work_experience_ids
 msgid "Work Experience"
 msgstr "Experiencia Laboral"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__work_municipality
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__work_municipality
 msgid "Work Municipality"
 msgstr "Municipio del Trabajo"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__work_phone
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__work_phone
 msgid "Work Phone"
 msgstr "Teléfono del Trabajo"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__work_province
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__work_province
 msgid "Work Province"
 msgstr "Provincia del Trabajo"
 
 #. module: hr_turei
-#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_candidate_form_inherit_personal_data
+#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_applicant_form_inherit_personal_data
 msgid "Work achievements"
 msgstr "Logros Laborales"
 
 #. module: hr_turei
-#: model:ir.model.fields,field_description:hr_turei.field_hr_candidate__years_of_experience
+#: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__years_of_experience
 msgid "Years of Work Experience"
 msgstr "Años de Experiencia Laboral"
 
@@ -1332,3 +1357,14 @@ msgstr "No se puede aprobar un plan sin líneas."
 #: code:addons/hr_turei/models/hr_staffing_plan.py:0
 msgid "You cannot submit a plan without lines."
 msgstr "No se puede enviar un plan sin líneas."
+
+#. module: hr_turei
+#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_job_form_inherit_annex14
+msgid "e.g. DG-001, LOG-005, PROD-B1-012."
+msgstr "p. ej. DG-001, LOG-005, PROD-B1-012."
+
+#. module: hr_turei
+#. odoo-python
+#: code:addons/hr_turei/models/hr_job.py:0
+msgid "job_id"
+msgstr "job_id"

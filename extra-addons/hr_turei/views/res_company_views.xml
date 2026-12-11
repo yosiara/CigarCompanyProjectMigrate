@@ -6,7 +6,7 @@
         <field name="model">res.company</field>
         <field name="inherit_id" ref="base.view_company_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//group[@name='social_media']" position="after">
+            <xpath expr="//group" position="inside">
                 <group string="Institutional Data">
                     <field name="reup_number"/>
                     <field name="organism"/>

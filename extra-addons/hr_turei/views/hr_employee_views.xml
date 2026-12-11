@@ -12,6 +12,17 @@
         </field>
     </record>
 
+    <record id="view_employee_form_hr_turei_inherit" model="ir.ui.view">
+        <field name="name">view.employee.form.hr.turei.inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='resource_calendar_id']" position="after">
+                <field name="registration_number"/>
+            </xpath>
+        </field>
+    </record>
+
     <!-- Mover a ICT para evitar dependencia circular -->
     <!-- <record id="turei_view_employee_form_inherit" model="ir.ui.view">
         <field name="name">turei.view.employee.form.inherit</field>
