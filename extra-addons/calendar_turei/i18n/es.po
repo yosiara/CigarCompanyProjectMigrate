@@ -4,16 +4,31 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0+e-20250520\n"
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-23 03:44+0000\n"
-"PO-Revision-Date: 2026-09-23 03:44+0000\n"
+"POT-Creation-Date: 2026-12-11 16:51+0000\n"
+"PO-Revision-Date: 2026-12-11 16:51+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: \n"
+
+#. module: calendar_turei
+#: model:ir.module.module,description:base.module_calendar_turei
+msgid ""
+"\n"
+"Calendar Turei\n"
+"===============\n"
+"\n"
+"Customizing the calendar module for the Lázaro Peña Cigar Company. Holguín, Cuba.\n"
+msgstr ""
+"\n"
+"Calendar Turei\n"
+"===============\n"
+"\n"
+"Personalización del módulo de calendario para la Empresa de Cigarros Lázaro Peña. Holguín, Cuba.\n"
 
 #. module: calendar_turei
 #: model:ir.actions.report,print_report_name:calendar_turei.action_report_individual_plan
@@ -31,7 +46,7 @@ msgid "Area"
 msgstr "Área"
 
 #. module: calendar_turei
-#: model:ir.module.category,name:calendar_turei.module_category_calendar
+#: model:res.groups.privilege,name:calendar_turei.res_groups_privilege_calendar_turei
 msgid "Calendar"
 msgstr "Calendario"
 
@@ -39,6 +54,11 @@ msgstr "Calendario"
 #: model:ir.model,name:calendar_turei.model_calendar_event
 msgid "Calendar Event"
 msgstr "Evento del calendario"
+
+#. module: calendar_turei
+#: model:ir.module.module,shortdesc:base.module_calendar_turei
+msgid "Calendar Turei"
+msgstr "Calendar Turei"
 
 #. module: calendar_turei
 #: model_terms:ir.ui.view,arch_db:calendar_turei.calendar_print_individual_plan_wzd_view_form
@@ -77,13 +97,24 @@ msgid "Created on"
 msgstr "Creado el"
 
 #. module: calendar_turei
+#: model:ir.module.module,summary:base.module_calendar_turei
+msgid ""
+"Customizing the calendar module for the Lázaro Peña Cigar Company. Holguín, "
+"Cuba"
+msgstr ""
+"Personalización del módulo de calendario para la Empresa de Cigarros Lázaro "
+"Peña. Holguín, Cuba"
+
+#. module: calendar_turei
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_event__display_name
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_group_member__display_name
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_membership_type__display_name
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_organizational_group__display_name
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_period__display_name
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_print_individual_plan__display_name
+#: model:ir.model.fields,field_description:calendar_turei.field_report_calendar_turei_report_individual_plan__display_name
 msgid "Display Name"
-msgstr "Nombre para mostrar"
+msgstr "Nombre a mostrar"
 
 #. module: calendar_turei
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_print_individual_plan__employee_id
@@ -113,6 +144,11 @@ msgid "Fri"
 msgstr "Vie"
 
 #. module: calendar_turei
+#: model:ir.model,name:calendar_turei.model_calendar_turei_group_member
+msgid "Group Member"
+msgstr "Miembro de grupo"
+
+#. module: calendar_turei
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_event__group_task
 msgid "Group Task"
 msgstr "Tarea grupal"
@@ -128,11 +164,13 @@ msgid "High"
 msgstr "Alta"
 
 #. module: calendar_turei
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_event__id
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_group_member__id
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_membership_type__id
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_organizational_group__id
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_period__id
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_print_individual_plan__id
+#: model:ir.model.fields,field_description:calendar_turei.field_report_calendar_turei_report_individual_plan__id
 msgid "ID"
 msgstr "ID"
 
@@ -186,11 +224,6 @@ msgid "Manager"
 msgstr "Gerente"
 
 #. module: calendar_turei
-#: model_terms:ir.ui.view,arch_db:calendar_turei.view_calendar_event_form_quick_create_inherit
-msgid "Meeting room"
-msgstr "Sala de reuniones"
-
-#. module: calendar_turei
 #: model_terms:ir.ui.view,arch_db:calendar_turei.view_calendar_turei_organizational_group_form
 msgid "Members"
 msgstr "Miembros"
@@ -199,11 +232,6 @@ msgstr "Miembros"
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_organizational_group__group_member_ids
 msgid "Members *"
 msgstr "Miembros *"
-
-#. module: calendar_turei
-#: model:ir.model,name:calendar_turei.model_calendar_turei_group_member
-msgid "Group Member"
-msgstr "Miembro de grupo"
 
 #. module: calendar_turei
 #: model:ir.model,name:calendar_turei.model_calendar_turei_membership_type
@@ -234,6 +262,11 @@ msgid "Name *"
 msgstr "Nombre *"
 
 #. module: calendar_turei
+#: model:res.groups.privilege,placeholder:calendar_turei.res_groups_privilege_calendar_turei
+msgid "No"
+msgstr "No"
+
+#. module: calendar_turei
 #. odoo-javascript
 #: code:addons/calendar_turei/static/src/views/calendar_filter_panel.js:0
 msgid "No records"
@@ -245,24 +278,15 @@ msgid "Normal"
 msgstr "Normal"
 
 #. module: calendar_turei
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_group_member__organizational_group_id
-msgid "Organizational Group"
-msgstr "Grupo organizativo"
-
-#. module: calendar_turei
 #: model:ir.actions.act_window,name:calendar_turei.action_calendar_organizational_group
 #: model:ir.model,name:calendar_turei.model_calendar_turei_organizational_group
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_event__organizational_group_ids
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_group_member__organizational_group_id
 #: model:ir.ui.menu,name:calendar_turei.calendar_organizational_group_menu
 #: model_terms:ir.ui.view,arch_db:calendar_turei.view_calendar_turei_organizational_group_form
 #: model_terms:ir.ui.view,arch_db:calendar_turei.view_calendar_turei_organizational_group_list
 msgid "Organizational Group"
 msgstr "Grupo organizativo"
-
-#. module: calendar_turei
-#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_print_individual_plan__period_id
-msgid "Period *"
-msgstr "Período *"
 
 #. module: calendar_turei
 #: model:ir.actions.act_window,name:calendar_turei.action_calendar_period
@@ -272,6 +296,11 @@ msgstr "Período *"
 #: model_terms:ir.ui.view,arch_db:calendar_turei.view_calendar_periodos_list
 msgid "Period"
 msgstr "Período"
+
+#. module: calendar_turei
+#: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_print_individual_plan__period_id
+msgid "Period *"
+msgstr "Período *"
 
 #. module: calendar_turei
 #: model:ir.model.fields.selection,name:calendar_turei.selection__calendar_event__task_type__plan
