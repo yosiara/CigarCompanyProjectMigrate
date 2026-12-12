@@ -34,6 +34,9 @@
                         </group>
                     </group>
                 </page>
+                <page name="access_rights" string="Access Rights">
+                    <field name="access_group_ids" nolabel="1" colspan="2" groups="base.group_erp_manager"/>
+                </page>
             </xpath>
         </field>
     </record>

@@ -18,9 +18,11 @@ Human Resources Customization for the Lázaro Peña Cigar Company. Holguín, Cub
     'auto_install': ['hr'],
     'data': [
         # Data
-        'data/cron_data.xml',
-        'data/hr_staffing_plan_sequence.xml',
+        'data/departments_data.xml',
+        'data/jobs_data.xml',
         'data/dms_data.xml',
+        'data/cron_data.xml',
+        'data/hr_staffing_plan_sequence_data.xml',
         # Security
         'security/staffing_groups.xml',
         'security/ir.access.csv',

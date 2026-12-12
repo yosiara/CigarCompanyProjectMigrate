@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- DIRECCIÓN GENERAL -->
+        <record id="dept_dir_general" model="hr.department"><field name="name">Dirección General</field></record>
+
+        <!-- DIRECCIÓN DE CONTABILIDAD Y FINANZAS -->
+        <record id="dept_dir_contabilidad" model="hr.department"><field name="name">Dirección de Contabilidad y Finanzas</field><field name="parent_id" ref="dept_dir_general"/></record>
+        <record id="dept_grupo_planificacion" model="hr.department"><field name="name">Grupo de Planificación, Finanzas y Control</field><field name="parent_id" ref="dept_dir_contabilidad"/></record>
+        <record id="dept_grupo_inventarios" model="hr.department"><field name="name">Grupo de Inventarios</field><field name="parent_id" ref="dept_dir_contabilidad"/></record>
+        <record id="dept_grupo_contabilidad" model="hr.department"><field name="name">Grupo de Contabilidad y Costo</field><field name="parent_id" ref="dept_dir_contabilidad"/></record>
+
+        <!-- DIRECCIÓN DE CAPITAL HUMANO -->
+        <record id="dept_dir_capital_humano" model="hr.department"><field name="name">Dirección de Capital Humano</field><field name="parent_id" ref="dept_dir_general"/></record>
+        <record id="dept_grupo_capital_humano" model="hr.department"><field name="name">Grupo de Gestión de Capital Humano</field><field name="parent_id" ref="dept_dir_capital_humano"/></record>
+
+        <!-- DIRECCIÓN TÉCNICA Y DE DESARROLLO -->
+        <record id="dept_dir_tecnica_desarrollo" model="hr.department"><field name="name">Dirección Técnica y de Desarrollo</field><field name="parent_id" ref="dept_dir_general"/></record>
+        <record id="dept_grupo_calidad" model="hr.department"><field name="name">Grupo de Gestión de la Calidad</field><field name="parent_id" ref="dept_dir_tecnica_desarrollo"/></record>
+        <record id="dept_grupo_informatica" model="hr.department"><field name="name">Grupo de Informática</field><field name="parent_id" ref="dept_dir_tecnica_desarrollo"/></record>
+        <record id="dept_grupo_normalizacion" model="hr.department"><field name="name">Grupo de Normalización</field><field name="parent_id" ref="dept_dir_tecnica_desarrollo"/></record>
+        <record id="dept_grupo_tecnologia" model="hr.department"><field name="name">Grupo de Tecnología e Innovaciones</field><field name="parent_id" ref="dept_dir_tecnica_desarrollo"/></record>
+
+        <!-- DIRECCIÓN PRODUCCIÓN DE CIGARRILLOS -->
+        <record id="dept_dir_produccion_cigarrillos" model="hr.department"><field name="name">Dirección Producción de Cigarrillos</field><field name="parent_id" ref="dept_dir_general"/></record>
+        <record id="dept_gestion_tecnologica" model="hr.department"><field name="name">Grupo de Gestión Tecnológica</field><field name="parent_id" ref="dept_dir_produccion_cigarrillos"/></record>
+        <record id="dept_brigada_tabaco" model="hr.department"><field name="name">Brigada de Planta de Tabaco Reconstituido y Farolera</field><field name="parent_id" ref="dept_dir_produccion_cigarrillos"/></record>
+        <record id="dept_unidad_hebra_i" model="hr.department"><field name="name">Unidad de Producción de Hebra I</field><field name="parent_id" ref="dept_dir_produccion_cigarrillos"/></record>
+        <record id="dept_unidad_hebra_ii" model="hr.department"><field name="name">Unidad de Producción de Hebra II</field><field name="parent_id" ref="dept_dir_produccion_cigarrillos"/></record>
+        <record id="dept_unidad_cigarrillos_i" model="hr.department"><field name="name">Unidad de Producción de Cigarrillos I</field><field name="parent_id" ref="dept_dir_produccion_cigarrillos"/></record>
+        <record id="dept_unidad_cigarrillos_ii" model="hr.department"><field name="name">Unidad de Producción de Cigarrillos II</field><field name="parent_id" ref="dept_dir_produccion_cigarrillos"/></record>
+        <record id="dept_brigada_abast_ti" model="hr.department"><field name="name">Brigada Abastecimiento y Limpieza TI</field><field name="parent_id" ref="dept_unidad_cigarrillos_i"/></record>
+        <record id="dept_brigada_1_cig_i" model="hr.department"><field name="name">Brigada No. 1 de Produccion de Cigarrillos TI</field><field name="parent_id" ref="dept_unidad_cigarrillos_i"/></record>
+        <record id="dept_brigada_2_cig_i" model="hr.department"><field name="name">Brigada No.2 de Produccion de Cigarrillos TI</field><field name="parent_id" ref="dept_unidad_cigarrillos_i"/></record>
+        <record id="dept_brigada_3_cig_i" model="hr.department"><field name="name">Brigada No.3 de Produccion de Cigarrillos TI</field><field name="parent_id" ref="dept_unidad_cigarrillos_i"/></record>
+        <record id="dept_brigada_4_cig_i" model="hr.department"><field name="name">Brigada No.4 de Produccion de Cigarrillos TI</field><field name="parent_id" ref="dept_unidad_cigarrillos_i"/></record>
+        <record id="dept_brigada_5_cig_i" model="hr.department"><field name="name">Brigada No.5 de Produccion de Cigarrillos TI</field><field name="parent_id" ref="dept_unidad_cigarrillos_i"/></record>
+        <record id="dept_brigada_abast_tii" model="hr.department"><field name="name">Brigada Abastecimiento y Limpieza TII</field><field name="parent_id" ref="dept_unidad_cigarrillos_ii"/></record>
+        <record id="dept_brigada_1_cig_ii" model="hr.department"><field name="name">Brigada No. 1 de Produccion de Cigarrillos TII</field><field name="parent_id" ref="dept_unidad_cigarrillos_ii"/></record>
+        <record id="dept_brigada_2_cig_ii" model="hr.department"><field name="name">Brigada No.2 de Produccion de Cigarrillos TII</field><field name="parent_id" ref="dept_unidad_cigarrillos_ii"/></record>
+        <record id="dept_brigada_3_cig_ii" model="hr.department"><field name="name">Brigada No.3 de Produccion de Cigarrillos TII</field><field name="parent_id" ref="dept_unidad_cigarrillos_ii"/></record>
+        <record id="dept_brigada_4_cig_ii" model="hr.department"><field name="name">Brigada No.4 de Produccion de Cigarrillos TII</field><field name="parent_id" ref="dept_unidad_cigarrillos_ii"/></record>
+        <record id="dept_brigada_5_cig_ii" model="hr.department"><field name="name">Brigada No.5 de Produccion de Cigarrillos TII</field><field name="parent_id" ref="dept_unidad_cigarrillos_ii"/></record>
+
+        <!-- DIRECCIÓN DE LOGÍSTICA, COMERCIAL Y SERVICIOS -->
+        <record id="dept_dir_logistica" model="hr.department"><field name="name">Dirección de Logística, Comercial y Servicios</field><field name="parent_id" ref="dept_dir_general"/></record>
+        <record id="dept_logistica" model="hr.department"><field name="name">Departamento Logística</field><field name="parent_id" ref="dept_dir_logistica"/></record>
+        <record id="dept_almacenes_cocina" model="hr.department"><field name="name">Departamento de Almacenes y Cocina Comedor</field><field name="parent_id" ref="dept_dir_logistica"/></record>
+        <record id="dept_almacen_piezas" model="hr.department"><field name="name">Almacén de Piezas</field><field name="parent_id" ref="dept_almacenes_cocina"/></record>
+        <record id="dept_almacen_insumos" model="hr.department"><field name="name">Almacén de Insumos</field><field name="parent_id" ref="dept_almacenes_cocina"/></record>
+        <record id="dept_almacen_tercios" model="hr.department"><field name="name">Almacén de Tercios</field><field name="parent_id" ref="dept_almacenes_cocina"/></record>
+        <record id="dept_almacen_prod_term" model="hr.department"><field name="name">Almacén de Producto Terminado</field><field name="parent_id" ref="dept_almacenes_cocina"/></record>
+        <record id="dept_almacen_viveres" model="hr.department"><field name="name">Almacén de Viveres</field><field name="parent_id" ref="dept_almacenes_cocina"/></record>
+        <record id="dept_area_cocina" model="hr.department"><field name="name">Área de Cocina Comedor</field><field name="parent_id" ref="dept_almacenes_cocina"/></record>
+        <record id="dept_brigada_cocina" model="hr.department"><field name="name">Brigada Cocina Comedor</field><field name="parent_id" ref="dept_almacenes_cocina"/></record>
+        <record id="dept_area_serv_internos" model="hr.department"><field name="name">Área de Servicios Internos</field><field name="parent_id" ref="dept_dir_logistica"/></record>
+        <record id="dept_brigada_casa_inf" model="hr.department"><field name="name">Brigada de la Casa Infantil</field><field name="parent_id" ref="dept_area_serv_internos"/></record>
+        <record id="dept_transporte" model="hr.department"><field name="name">Departamento de Transporte</field><field name="parent_id" ref="dept_dir_logistica"/></record>
+        <record id="dept_area_serv_generales" model="hr.department"><field name="name">Área de Servicios Generales</field><field name="parent_id" ref="dept_dir_logistica"/></record>
+
+        <!-- DIRECCIÓN INTEGRAL DE SERVICIOS TÉCNICOS -->
+        <record id="dept_dir_serv_tecnicos" model="hr.department"><field name="name">Dirección Integral de Servicios Técnicos</field><field name="parent_id" ref="dept_dir_general"/></record>
+        <record id="dept_grupo_tec_industrial" model="hr.department"><field name="name">Grupo Técnico - Industrial</field><field name="parent_id" ref="dept_dir_serv_tecnicos"/></record>
+        <record id="dept_grupo_ingenieria" model="hr.department"><field name="name">Grupo de Ingeniería</field><field name="parent_id" ref="dept_dir_serv_tecnicos"/></record>
+        <record id="dept_grupo_mant_prev" model="hr.department"><field name="name">Grupo de Mantenimiento Preventivo</field><field name="parent_id" ref="dept_dir_serv_tecnicos"/></record>
+        <record id="dept_grupo_mant_hebra" model="hr.department"><field name="name">Grupo de Mantenimiento Producción de Hebra</field><field name="parent_id" ref="dept_dir_serv_tecnicos"/></record>
+        <record id="dept_grupo_mant_cig_i" model="hr.department"><field name="name">Grupo de Mantenimiento Unidad de Producción de Cigarrillos I</field><field name="parent_id" ref="dept_dir_serv_tecnicos"/></record>
+        <record id="dept_grupo_mant_cig_ii" model="hr.department"><field name="name">Grupo de Mantenimiento Unidad de Producción de Cigarrillos II</field><field name="parent_id" ref="dept_dir_serv_tecnicos"/></record>
+        <record id="dept_grupo_mant_electronico" model="hr.department"><field name="name">Grupo de Mantenimiento Electrónico</field><field name="parent_id" ref="dept_dir_serv_tecnicos"/></record>
+        <record id="dept_taller_mant_general" model="hr.department"><field name="name">Taller de Mantenimiento General</field><field name="parent_id" ref="dept_dir_serv_tecnicos"/></record>
+
+        <!-- DIRECCIÓN DE SEGURIDAD Y PROTECCIÓN INTERNA -->
+        <record id="dept_dir_seguridad" model="hr.department"><field name="name">Dirección de Seguridad y Protección Interna</field><field name="parent_id" ref="dept_dir_general"/></record>
+        <record id="dept_grupo_video" model="hr.department"><field name="name">Grupo de Sistemas de Video de Vigilancia</field><field name="parent_id" ref="dept_dir_seguridad"/></record>
+        <record id="dept_grupo_seguridad" model="hr.department"><field name="name">Grupo de Seguridad y Protección</field><field name="parent_id" ref="dept_dir_seguridad"/></record>
+        <record id="dept_turno_seg_i" model="hr.department"><field name="name">Turno Seguridad y Protección I</field><field name="parent_id" ref="dept_dir_seguridad"/></record>
+        <record id="dept_turno_seg_ii" model="hr.department"><field name="name">Turno Seguridad y Protección II</field><field name="parent_id" ref="dept_dir_seguridad"/></record>
+        <record id="dept_turno_seg_iii" model="hr.department"><field name="name">Turno Seguridad y Protección III</field><field name="parent_id" ref="dept_dir_seguridad"/></record>
+        <record id="dept_turno_seg_vi" model="hr.department"><field name="name">Turno Seguridad y Protección VI</field><field name="parent_id" ref="dept_dir_seguridad"/></record>
+
+    </data>
+</odoo>

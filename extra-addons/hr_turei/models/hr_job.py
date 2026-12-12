@@ -153,6 +153,9 @@ class HrJob(models.Model):
                 requested=additional,
             ))
 
+    # -------------------------------------------------------------------------
+    # Código para identificación y grupo de acceso
+    # -------------------------------------------------------------------------
     @api.model
     def _generate_code(self):
         """
@@ -177,15 +180,19 @@ class HrJob(models.Model):
             last_num = 0
         return f'{prefix}-{last_num + 1:03d}'
   
-    # Identificador único
     code = fields.Char(
         string='Code',
         # default=_generate_code,
         copy=False,
         readonly=False,
         index=True,
-        required=True,
+        # required=True,
         help='Unique position code. Used for bulk import and reporting.',
+    )
+    access_group_ids = fields.Many2many(
+        'res.groups',
+        string='Access Group',
+        help='Groups that will be automatically assigned when creating a user for this position.'
     )
 
     _code_uniq = models.Constraint(
