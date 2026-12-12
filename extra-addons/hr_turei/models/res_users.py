@@ -6,6 +6,17 @@ _logger = logging.getLogger(__name__)
 class ResUsersExtended(models.Model):
     _inherit = 'res.users'
 
+    can_edit = fields.Boolean(
+        compute='_compute_can_edit',
+        string='Can Edit',
+    )
+
+    def _compute_can_edit(self):
+        can_edit = self.env.user.has_group('base.group_erp_manager')
+        for rec in self:
+            rec.can_edit = can_edit
+            _logger.info(f"----------->>> {can_edit}")
+
     def get_username(self, login: str = False):
         if login:
             username = (login).split('@')[0].lower() if '@' in login else login

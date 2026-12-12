@@ -1,0 +1,30 @@
+<odoo>
+    <!-- Storage -->
+    <record id="dms_storage_human_capital" model="dms.storage">
+        <field name="name">Almacenamiento Capital Humano</field>
+        <field name="save_type">file</field>
+    </record>
+
+    <!-- Access Group -->
+    <record id="dms_access_group_human_capital" model="dms.access.group">
+        <field name="name">Acceso Capital Humano</field>
+        <field name="group_ids" eval="[(4, ref('hr.group_hr_manager'))]"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+        <!-- perm_read es implícito, siempre True -->
+    </record>
+
+    <!-- Directory -->
+    <record id="dms_directory_human_capital" model="dms.directory">
+        <field name="name">Dirección de Capital Humano</field>
+        <field name="is_root_directory" eval="True"/>
+        <field name="storage_id" ref="dms_storage_human_capital"/>
+        <field name="group_ids" eval="[(4, ref('dms_access_group_human_capital'))]"/>
+    </record>
+
+    <record id="dms_directory_employee_photos" model="dms.directory">
+        <field name="name">Fotos de Empleados</field>
+        <field name="parent_id" ref="dms_directory_human_capital"/>
+    </record>
+</odoo>

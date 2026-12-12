@@ -2,6 +2,7 @@
 <odoo>
     <record id="res_groups_privilege_staffing_plan" model="res.groups.privilege">
         <field name="name">Staffing Plan</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
         <field name="description">Staffing control and exceptional authorizations.</field>
         <field name="sequence">20</field>
     </record>

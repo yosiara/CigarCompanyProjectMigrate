@@ -9,7 +9,15 @@ class HrEmployee(models.Model):
     _inherit = 'hr.employee'
 
     registration_number = fields.Char(string='Registration Number')
+
+    _registration_number_uniq = models.Constraint(
+        "UNIQUE (registration_number)",
+        "The registration number must be unique!",
+    )
     
+    # -------------------------------------------------------------------------
+    # Contact synchronization
+    # -------------------------------------------------------------------------
     @property
     def READ_PARTNER_FIELDS(self):
         """ Get fields for partner """
@@ -54,17 +62,14 @@ class HrEmployee(models.Model):
         
         return sync_vals
 
-    def _get_photo_from_documents(self, registration_number):
-        """ Obtener la foto del empleado desde documentos """
-        if not registration_number:
-            return False
-        document = self.env['dms.file'].search([
-            ('mimetype', 'ilike', 'image/%'),   # Solo archivos de imagen
-            ('name', '=ilike', f'{registration_number}.%')
-        ], limit=1)
-        if not document:
-            return False # Comodidad para filtros posteriores
-        return document.image_1920
+    def _sync_fields_to_partner(self, vals: dict):
+        for employee in self:
+            partner = employee.work_contact_id
+            if partner:
+                p_vals = partner.read(employee.READ_PARTNER_FIELDS)[0]
+                sync_vals = employee._sync_partner(vals, p_vals)
+                if sync_vals:
+                    partner.write(sync_vals)
 
     def _action_prepare_data(self):
         """
@@ -91,10 +96,10 @@ class HrEmployee(models.Model):
                 update_vals = {}
 
                 # 1. Asignar foto desde documentos
-                image_1920 = self._get_photo_from_documents(registration_number=employee.registration_number)
-                if image_1920 != employee.image_1920:
-                    update_vals['image_1920'] = image_1920
-                    _logger.info(f'---->> Foto actualizada')
+                # image_1920 = self._get_photo_from_documents(registration_number=employee.registration_number)
+                # if image_1920 != employee.image_1920:
+                #     update_vals['image_1920'] = image_1920
+                #     _logger.info(f'---->> Foto actualizada')
 
                 # 2. Configuración regional específica para Cuba
                 if employee.lang != 'es_ES':
@@ -189,20 +194,9 @@ class HrEmployee(models.Model):
 
         employees = super().create(vals_list)
 
-        # Image and contact synchronization
-        if any(field in vals for field in self.READ_FIELDS):
-            for employee in employees:
-                # Image
-                image_1920 = self._get_photo_from_documents(registration_number=employee.registration_number)
-                if image_1920 != employee.image_1920:
-                    employee.image_1920 = image_1920
-                # Contact synchronization
-                if employee.work_contact_id:
-                    partner = employee.work_contact_id
-                    p_vals = partner.read(employee.READ_PARTNER_FIELDS)[0]
-                    sync_vals = employee._sync_partner(vals, p_vals)
-                    if sync_vals:
-                        partner.write(sync_vals)
+        # Contact synchronization
+        employees.sudo()._sync_fields_to_partner(vals)
+        
         return employees
 
     def write(self, vals):
@@ -233,20 +227,73 @@ class HrEmployee(models.Model):
 
         # Contact synchronization
         if any(field in vals for field in self.READ_FIELDS):
-            for employee in self:
-                if employee.work_contact_id:
-                    partner = employee.work_contact_id
-                    p_vals = partner.read(employee.READ_PARTNER_FIELDS)[0]
-                    sync_vals = employee._sync_partner(vals, p_vals)
-                    if sync_vals:
-                        partner.write(sync_vals)
+            self.sudo()._sync_fields_to_partner(vals)
+
         return res
 
     # -------------------------------------------------------------------------
     # ONCHANGE
     # -------------------------------------------------------------------------
-    @api.onchange('registration_number')
-    def _onchange_registration_number(self):
-        image_1920 = self._get_photo_from_documents(registration_number=self.registration_number)
-        if image_1920 != self.image_1920:
-            self.image_1920 = image_1920
+    # @api.onchange('registration_number')
+    # def _onchange_registration_number(self):
+    #     image_1920 = self._get_photo_from_documents(registration_number=self.registration_number)
+    #     if image_1920 != self.image_1920:
+    #         self.image_1920 = image_1920
+
+
+    # -------------------------------------------------------------------------
+    # Calculate image from dms
+    # -------------------------------------------------------------------------
+    image_1920 = fields.Image(
+        compute='_compute_image_from_dms',
+        store=True,
+    )
+
+    def _get_photo_directory(self):
+        """Devuelve la carpeta de fotos del DMS o un recordset vacío."""
+        return self.env.ref(
+            'tu_modulo.dms_directory_employee_photos',
+            raise_if_not_found=False,
+        )
+
+    def _get_dms_photo(self):
+        """Devuelve el dms.file que corresponde a la foto de este empleado."""
+        self.ensure_one()
+        photo_dir = self._get_photo_directory()
+        if not photo_dir or not self.registration_number:
+            return self.env['dms.file']
+
+        documents = self.env['dms.file'].search([
+            ('directory_id', '=', photo_dir.id),
+            ('mimetype', 'ilike', 'image/%'),
+            ('name', '=ilike', f'{self.registration_number}.%'),
+        ], order='write_date desc', limit=2)
+
+        if len(documents) > 1:
+            _logger.warning(
+                "Multiple photos for registration_number=%s: %s. The most recent one will be used.",
+                self.registration_number, documents.mapped('name'),
+            )
+        return documents[:1]
+
+    @api.depends('registration_number')
+    def _compute_image_from_dms(self):
+        for emp in self:
+            doc = emp._get_dms_photo()
+            emp.image_1920 = doc.content if doc else False
+
+    def _sync_photo_from_dms(self):
+        """Fuerza la sincronización desde el DMS. Llamable desde cualquier sitio."""
+        for emp in self:
+            doc = emp._get_dms_photo()
+            emp.image_1920 = doc.content if doc else False
+
+    @api.model
+    def _sync_photo_by_registration_number(self, registration_number):
+        """Atajo para localizar empleado(s) por código y sincronizar su foto."""
+        if not registration_number:
+            return self.browse()
+        employee = self.search([('registration_number', '=', registration_number)], limit=1)
+        if employee:
+            employee._sync_photo_from_dms()
+        return employee

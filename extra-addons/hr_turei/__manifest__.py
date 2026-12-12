@@ -14,12 +14,13 @@ Hr Turei
 
 Human Resources Customization for the Lázaro Peña Cigar Company. Holguín, Cuba.
     """,
-    'depends': ['base', 'hr', 'hr_recruitment', 'resource'],
+    'depends': ['base', 'hr', 'hr_recruitment', 'resource', 'dms'],
     'auto_install': ['hr'],
     'data': [
         # Data
         'data/cron_data.xml',
         'data/hr_staffing_plan_sequence.xml',
+        'data/dms_data.xml',
         # Security
         'security/staffing_groups.xml',
         'security/ir.access.csv',
