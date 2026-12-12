@@ -3,34 +3,122 @@
     <data noupdate="1">
 
         <!-- ================= DIRECCIÓN GENERAL ================= -->
-        <record id="job_dir_general" model="hr.job"><field name="name">Director General</field><field name="department_id" ref="dept_dir_general"/></record>
-        <record id="job_esp_a_juridico" model="hr.job"><field name="name">Especialista "A" Jurídico</field><field name="department_id" ref="dept_dir_general"/></record>
-        <record id="job_auditor_principal" model="hr.job"><field name="name">Auditor Principal</field><field name="department_id" ref="dept_dir_general"/></record>
-        <record id="job_sistematizador_b" model="hr.job"><field name="name">Sistematizador "B"</field><field name="department_id" ref="dept_dir_general"/></record>
-        <record id="job_esp_a_cuadros" model="hr.job"><field name="name">Especialista "A" en Cuadros</field><field name="department_id" ref="dept_dir_general"/></record>
-        <record id="job_dir_adjunto" model="hr.job"><field name="name">Director Adjunto</field><field name="department_id" ref="dept_dir_general"/></record>
+        <record id="job_dir_general" model="hr.job">
+            <field name="name">Director General</field>
+            <field name="department_id" ref="dept_dir_general"/>
+            <field name="code">DIR-GEN-DIR</field>
+        </record>
+        <record id="job_esp_a_juridico" model="hr.job">
+            <field name="name">Especialista "A" Jurídico</field>
+            <field name="department_id" ref="dept_dir_general"/>
+            <field name="code">DIR-GEN-ESP-A</field>
+        </record>
+        <record id="job_auditor_principal" model="hr.job">
+            <field name="name">Auditor Principal</field>
+            <field name="department_id" ref="dept_dir_general"/>
+            <field name="code">DIR-GEN-AUD</field>
+        </record>
+        <record id="job_sistematizador_b" model="hr.job">
+            <field name="name">Sistematizador "B"</field>
+            <field name="department_id" ref="dept_dir_general"/>
+            <field name="code">DIR-GEN-SIS-B</field>
+        </record>
+        <record id="job_esp_a_cuadros" model="hr.job">
+            <field name="name">Especialista "A" en Cuadros</field>
+            <field name="department_id" ref="dept_dir_general"/>
+            <field name="code">DIR-GEN-ESP-CUAD</field>
+        </record>
+        <record id="job_dir_adjunto" model="hr.job">
+            <field name="name">Director Adjunto</field>
+            <field name="department_id" ref="dept_dir_general"/>
+            <field name="code">DIR-GEN-DIR-ADJ</field>
+        </record>
 
         <!-- ================= DIRECCIÓN DE CONTABILIDAD Y FINANZAS ================= -->
-        <record id="job_dir_contabilidad" model="hr.job"><field name="name">Director de Contabilidad y Finanzas</field><field name="department_id" ref="dept_dir_contabilidad"/></record>
-        <record id="job_esp_b_ahorro" model="hr.job"><field name="name">Especialista "B" en Ahorro y Uso Racional de la Energía</field><field name="department_id" ref="dept_dir_contabilidad"/></record>
-        <record id="job_esp_b_econ_plan_ep" model="hr.job"><field name="name">Especialista "B" en Gestión Económica (EP)</field><field name="department_id" ref="dept_grupo_planificacion"/></record>
-        <record id="job_esp_b_econ_plan" model="hr.job"><field name="name">Especialista "B" en Gestión Económica</field><field name="department_id" ref="dept_grupo_planificacion"/></record>
-        <record id="job_esp_b_econ_inv_ep" model="hr.job"><field name="name">Especialista "B" en Gestión Económica (EP)</field><field name="department_id" ref="dept_grupo_inventarios"/></record>
-        <record id="job_esp_b_econ_inv" model="hr.job"><field name="name">Especialista "B" en Gestión Económica</field><field name="department_id" ref="dept_grupo_inventarios"/></record>
-        <record id="job_esp_b_econ_cont_ep" model="hr.job"><field name="name">Especialista "B" en Gestión Económica (EP)</field><field name="department_id" ref="dept_grupo_contabilidad"/></record>
-        <record id="job_esp_b_econ_cont" model="hr.job"><field name="name">Especialista "B" en Gestión Económica</field><field name="department_id" ref="dept_grupo_contabilidad"/></record>
+        <record id="job_dir_contabilidad" model="hr.job">
+            <field name="name">Director de Contabilidad y Finanzas</field>
+            <field name="department_id" ref="dept_dir_contabilidad"/>
+            <field name="code">DIR-CONT-DIR</field>
+        </record>
+        <record id="job_esp_b_ahorro" model="hr.job">
+            <field name="name">Especialista "B" en Ahorro y Uso Racional de la Energía</field>
+            <field name="department_id" ref="dept_dir_contabilidad"/>
+            <field name="code">DIR-CONT-ESP-B</field>
+        </record>
+        <record id="job_esp_b_econ_plan_ep" model="hr.job">
+            <field name="name">Especialista "B" en Gestión Económica (EP)</field>
+            <field name="department_id" ref="dept_grupo_planificacion"/>
+            <field name="code">GRP-PLAN-ESP-EP</field>
+        </record>
+        <record id="job_esp_b_econ_plan" model="hr.job">
+            <field name="name">Especialista "B" en Gestión Económica</field>
+            <field name="department_id" ref="dept_grupo_planificacion"/>
+            <field name="code">GRP-PLAN-ESP-B</field>
+        </record>
+        <record id="job_esp_b_econ_inv_ep" model="hr.job">
+            <field name="name">Especialista "B" en Gestión Económica (EP)</field>
+            <field name="department_id" ref="dept_grupo_inventarios"/>
+            <field name="code">GRP-INV-ESP-EP</field>
+        </record>
+        <record id="job_esp_b_econ_inv" model="hr.job">
+            <field name="name">Especialista "B" en Gestión Económica</field>
+            <field name="department_id" ref="dept_grupo_inventarios"/>
+            <field name="code">GRP-INV-ESP-B</field>
+        </record>
+        <record id="job_esp_b_econ_cont_ep" model="hr.job">
+            <field name="name">Especialista "B" en Gestión Económica (EP)</field>
+            <field name="department_id" ref="dept_grupo_contabilidad"/>
+            <field name="code">GRP-CONT-ESP-EP</field>
+        </record>
+        <record id="job_esp_b_econ_cont" model="hr.job">
+            <field name="name">Especialista "B" en Gestión Económica</field>
+            <field name="department_id" ref="dept_grupo_contabilidad"/>
+            <field name="code">GRP-CONT-ESP-B</field>
+        </record>
 
         <!-- ================= DIRECCIÓN DE CAPITAL HUMANO ================= -->
-        <record id="job_dir_capital_humano" model="hr.job"><field name="name">Director de Capital Humano</field><field name="department_id" ref="dept_dir_capital_humano"/></record>
-        <record id="job_esp_b_seg_salud" model="hr.job"><field name="name">Especialista "B" en Seguridad y Salud en el Trabajo</field><field name="department_id" ref="dept_dir_capital_humano"/></record>
-        <record id="job_esp_b_rrhh" model="hr.job"><field name="name">Especialista "B" en Gestión de Recursos Humanos</field><field name="department_id" ref="dept_dir_capital_humano"/></record>
-        <record id="job_esp_b_rrhh_ep" model="hr.job"><field name="name">Especialista "B" en Gestión de Recursos Humanos (EP)</field><field name="department_id" ref="dept_grupo_capital_humano"/></record>
-        <record id="job_esp_b_rrhh_grp" model="hr.job"><field name="name">Especialista "B" en Gestión de Recursos Humanos</field><field name="department_id" ref="dept_grupo_capital_humano"/></record>
+        <record id="job_dir_capital_humano" model="hr.job">
+            <field name="name">Director de Capital Humano</field>
+            <field name="department_id" ref="dept_dir_capital_humano"/>
+            <field name="code">DIR-CAPH-DIR</field>
+        </record>
+        <record id="job_esp_b_seg_salud" model="hr.job">
+            <field name="name">Especialista "B" en Seguridad y Salud en el Trabajo</field>
+            <field name="department_id" ref="dept_dir_capital_humano"/>
+            <field name="code">DIR-CAPH-ESP-SALUD</field>
+        </record>
+        <record id="job_esp_b_rrhh" model="hr.job">
+            <field name="name">Especialista "B" en Gestión de Recursos Humanos</field>
+            <field name="department_id" ref="dept_dir_capital_humano"/>
+            <field name="code">DIR-CAPH-ESP-RRHH</field>
+        </record>
+        <record id="job_esp_b_rrhh_ep" model="hr.job">
+            <field name="name">Especialista "B" en Gestión de Recursos Humanos (EP)</field>
+            <field name="department_id" ref="dept_grupo_capital_humano"/>
+            <field name="code">GRP-CAPH-ESP-EP</field>
+        </record>
+        <record id="job_esp_b_rrhh_grp" model="hr.job">
+            <field name="name">Especialista "B" en Gestión de Recursos Humanos</field>
+            <field name="department_id" ref="dept_grupo_capital_humano"/>
+            <field name="code">GRP-CAPH-ESP-B</field>
+        </record>
 
         <!-- ================= DIRECCIÓN TÉCNICA Y DE DESARROLLO ================= -->
-        <record id="job_dir_tecnica" model="hr.job"><field name="name">Director Técnico y de Desarrollo</field><field name="department_id" ref="dept_dir_tecnica_desarrollo"/></record>
-        <record id="job_esp_b_calidad_ep" model="hr.job"><field name="name">Especialista "B" en Gestión de la Calidad (EP)</field><field name="department_id" ref="dept_grupo_calidad"/></record>
-        <record id="job_esp_b_calidad" model="hr.job"><field name="name">Especialista "B" en Gestión de la Calidad</field><field name="department_id" ref="dept_grupo_calidad"/></record>
+        <record id="job_dir_tecnica" model="hr.job">
+            <field name="name">Director Técnico y de Desarrollo</field>
+            <field name="department_id" ref="dept_dir_tecnica_desarrollo"/>
+            <field name="code">DIR-TEC-DIR</field>
+        </record>
+        <record id="job_esp_b_calidad_ep" model="hr.job">
+            <field name="name">Especialista "B" en Gestión de la Calidad (EP)</field>
+            <field name="department_id" ref="dept_grupo_calidad"/>
+            <field name="code">GRP-CAL-ESP-EP</field>
+        </record>
+        <record id="job_esp_b_calidad" model="hr.job">
+            <field name="name">Especialista "B" en Gestión de la Calidad</field>
+            <field name="department_id" ref="dept_grupo_calidad"/>
+            <field name="code">GRP-CAL-ESP-B</field>
+        </record>
         
         <!-- Informática con permisos de usuario -->
         <record id="job_esp_b_info_ep" model="hr.job">
@@ -39,225 +127,863 @@
             <field name="access_group_ids" eval="[
                 (6, 0, [ref('hr.group_hr_manager')]),
             ]"/>
+            <field name="code">GRP-INF-ESP-EP</field>
         </record>
         <record id="job_esp_b_info" model="hr.job">
             <field name="name">Especialista "B" en Ciencias Informáticas</field>
             <field name="department_id" ref="dept_grupo_informatica"/>
             <field name="access_group_ids" eval="[(6, 0, [ref('hr.group_hr_manager')])]"/>
+            <field name="code">GRP-INF-ESP-B</field>
         </record>
 
-        <record id="job_esp_b_normalizacion_ep" model="hr.job"><field name="name">Especialista "B" en Normalización (EP)</field><field name="department_id" ref="dept_grupo_normalizacion"/></record>
-        <record id="job_esp_b_normalizacion" model="hr.job"><field name="name">Especialista "B" en Normalización</field><field name="department_id" ref="dept_grupo_normalizacion"/></record>
-        <record id="job_esp_b_comunicacion" model="hr.job"><field name="name">Especialista "B" en Comunicación y Gestión Documental</field><field name="department_id" ref="dept_grupo_normalizacion"/></record>
-        <record id="job_tecnologo_a_proc_ep" model="hr.job"><field name="name">Tecnólogo "A" de Procesos Industriales (EP)</field><field name="department_id" ref="dept_grupo_tecnologia"/></record>
-        <record id="job_esp_sup_mecanico" model="hr.job"><field name="name">Especialista Superior Mecánico</field><field name="department_id" ref="dept_grupo_tecnologia"/></record>
+        <record id="job_esp_b_normalizacion_ep" model="hr.job">
+            <field name="name">Especialista "B" en Normalización (EP)</field>
+            <field name="department_id" ref="dept_grupo_normalizacion"/>
+            <field name="code">GRP-NORM-ESP-EP</field>
+        </record>
+        <record id="job_esp_b_normalizacion" model="hr.job">
+            <field name="name">Especialista "B" en Normalización</field>
+            <field name="department_id" ref="dept_grupo_normalizacion"/>
+            <field name="code">GRP-NORM-ESP-NORM</field>
+        </record>
+        <record id="job_esp_b_comunicacion" model="hr.job">
+            <field name="name">Especialista "B" en Comunicación y Gestión Documental</field>
+            <field name="department_id" ref="dept_grupo_normalizacion"/>
+            <field name="code">GRP-NORM-ESP-COM</field>
+        </record>
+        <record id="job_tecnologo_a_proc_ep" model="hr.job">
+            <field name="name">Tecnólogo "A" de Procesos Industriales (EP)</field>
+            <field name="department_id" ref="dept_grupo_tecnologia"/>
+            <field name="code">GRP-TEC-TEC-EP</field>
+        </record>
+        <record id="job_esp_sup_mecanico" model="hr.job">
+            <field name="name">Especialista Superior Mecánico</field>
+            <field name="department_id" ref="dept_grupo_tecnologia"/>
+            <field name="code">GRP-TEC-ESP-MEC</field>
+        </record>
 
         <!-- ================= DIRECCIÓN PRODUCCIÓN DE CIGARRILLOS ================= -->
-        <record id="job_dir_produccion" model="hr.job"><field name="name">Director de Producción de Cigarrillos</field><field name="department_id" ref="dept_dir_produccion_cigarrillos"/></record>
-        <record id="job_tecnologo_a_proc_ep_2" model="hr.job"><field name="name">Tecnólogo "A" de Procesos Industriales (EP)</field><field name="department_id" ref="dept_gestion_tecnologica"/></record>
-        <record id="job_tecnologo_a_proc" model="hr.job"><field name="name">Tecnólogo "A" de Procesos Industriales</field><field name="department_id" ref="dept_gestion_tecnologica"/></record>
+        <record id="job_dir_produccion" model="hr.job">
+            <field name="name">Director de Producción de Cigarrillos</field>
+            <field name="department_id" ref="dept_dir_produccion_cigarrillos"/>
+            <field name="code">DIR-PROD-DIR</field>
+        </record>
+        <record id="job_tecnologo_a_proc_ep_2" model="hr.job">
+            <field name="name">Tecnólogo "A" de Procesos Industriales (EP)</field>
+            <field name="department_id" ref="dept_gestion_tecnologica"/>
+            <field name="code">GRP-GEST-TEC-EP</field>
+        </record>
+        <record id="job_tecnologo_a_proc" model="hr.job">
+            <field name="name">Tecnólogo "A" de Procesos Industriales</field>
+            <field name="department_id" ref="dept_gestion_tecnologica"/>
+            <field name="code">GRP-GEST-TEC</field>
+        </record>
         
-        <record id="job_jefe_brig_tabaco" model="hr.job"><field name="name">Jefe Brigada de la Planta de Tabaco Reconstituido y Farolera</field><field name="department_id" ref="dept_brigada_tabaco"/></record>
-        <record id="job_op_agro_esp_tabaco" model="hr.job"><field name="name">Operario Agroindustrial Especializado</field><field name="department_id" ref="dept_brigada_tabaco"/></record>
-        <record id="job_ayudante_tabaco" model="hr.job"><field name="name">Ayudante</field><field name="department_id" ref="dept_brigada_tabaco"/></record>
+        <record id="job_jefe_brig_tabaco" model="hr.job">
+            <field name="name">Jefe Brigada de la Planta de Tabaco Reconstituido y Farolera</field>
+            <field name="department_id" ref="dept_brigada_tabaco"/>
+            <field name="code">BRIG-TAB-JEF</field>
+        </record>
+        <record id="job_op_agro_esp_tabaco" model="hr.job">
+            <field name="name">Operario Agroindustrial Especializado</field>
+            <field name="department_id" ref="dept_brigada_tabaco"/>
+            <field name="code">BRIG-TAB-OP-ESP</field>
+        </record>
+        <record id="job_ayudante_tabaco" model="hr.job">
+            <field name="name">Ayudante</field>
+            <field name="department_id" ref="dept_brigada_tabaco"/>
+            <field name="code">BRIG-TAB-AYU</field>
+        </record>
 
         <!-- Unidad Hebra I -->
-        <record id="job_jefe_hebra_i" model="hr.job"><field name="name">Jefe Unidad de Producción de Hebra I</field><field name="department_id" ref="dept_unidad_hebra_i"/></record>
-        <record id="job_esp_b_mant_ind_hebra_i" model="hr.job"><field name="name">Especialista "B" en Mantenimiento Industrial</field><field name="department_id" ref="dept_unidad_hebra_i"/></record>
-        <record id="job_op_agro_esp_hebra_i" model="hr.job"><field name="name">Operario Agroindustrial especializado</field><field name="department_id" ref="dept_unidad_hebra_i"/></record>
-        <record id="job_ayudante_hebra_i" model="hr.job"><field name="name">Ayudante</field><field name="department_id" ref="dept_unidad_hebra_i"/></record>
+        <record id="job_jefe_hebra_i" model="hr.job">
+            <field name="name">Jefe Unidad de Producción de Hebra I</field>
+            <field name="department_id" ref="dept_unidad_hebra_i"/>
+            <field name="code">UNID-HEB1-JEF</field>
+        </record>
+        <record id="job_esp_b_mant_ind_hebra_i" model="hr.job">
+            <field name="name">Especialista "B" en Mantenimiento Industrial</field>
+            <field name="department_id" ref="dept_unidad_hebra_i"/>
+            <field name="code">UNID-HEB1-ESP-B</field>
+        </record>
+        <record id="job_op_agro_esp_hebra_i" model="hr.job">
+            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="department_id" ref="dept_unidad_hebra_i"/>
+            <field name="code">UNID-HEB1-OP-ESP</field>
+        </record>
+        <record id="job_ayudante_hebra_i" model="hr.job">
+            <field name="name">Ayudante</field>
+            <field name="department_id" ref="dept_unidad_hebra_i"/>
+            <field name="code">UNID-HEB1-AYU</field>
+        </record>
 
         <!-- Unidad Hebra II -->
-        <record id="job_jefe_hebra_ii" model="hr.job"><field name="name">Jefe Unidad de Producción de Hebra II</field><field name="department_id" ref="dept_unidad_hebra_ii"/></record>
-        <record id="job_esp_b_mant_ind_hebra_ii" model="hr.job"><field name="name">Especialista "B" en Mantenimiento Industrial</field><field name="department_id" ref="dept_unidad_hebra_ii"/></record>
-        <record id="job_op_agro_esp_hebra_ii" model="hr.job"><field name="name">Operario Agroindustrial especializado</field><field name="department_id" ref="dept_unidad_hebra_ii"/></record>
-        <record id="job_ayudante_hebra_ii" model="hr.job"><field name="name">Ayudante</field><field name="department_id" ref="dept_unidad_hebra_ii"/></record>
+        <record id="job_jefe_hebra_ii" model="hr.job">
+            <field name="name">Jefe Unidad de Producción de Hebra II</field>
+            <field name="department_id" ref="dept_unidad_hebra_ii"/>
+            <field name="code">UNID-HEB2-JEF</field>
+        </record>
+        <record id="job_esp_b_mant_ind_hebra_ii" model="hr.job">
+            <field name="name">Especialista "B" en Mantenimiento Industrial</field>
+            <field name="department_id" ref="dept_unidad_hebra_ii"/>
+            <field name="code">UNID-HEB2-ESP-B</field>
+        </record>
+        <record id="job_op_agro_esp_hebra_ii" model="hr.job">
+            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="department_id" ref="dept_unidad_hebra_ii"/>
+            <field name="code">UNID-HEB2-OP-ESP</field>
+        </record>
+        <record id="job_ayudante_hebra_ii" model="hr.job">
+            <field name="name">Ayudante</field>
+            <field name="department_id" ref="dept_unidad_hebra_ii"/>
+            <field name="code">UNID-HEB2-AYU</field>
+        </record>
 
         <!-- Unidad Cigarrillos I -->
-        <record id="job_jefe_cig_i" model="hr.job"><field name="name">Jefe Unidad de Producción de Cigarrillos I</field><field name="department_id" ref="dept_unidad_cigarrillos_i"/></record>
-        <record id="job_ayudante_cig_i" model="hr.job"><field name="name">Ayudante</field><field name="department_id" ref="dept_unidad_cigarrillos_i"/></record>
+        <record id="job_jefe_cig_i" model="hr.job">
+            <field name="name">Jefe Unidad de Producción de Cigarrillos I</field>
+            <field name="department_id" ref="dept_unidad_cigarrillos_i"/>
+            <field name="code">UNID-CIG1-JEF</field>
+        </record>
+        <record id="job_ayudante_cig_i" model="hr.job">
+            <field name="name">Ayudante</field>
+            <field name="department_id" ref="dept_unidad_cigarrillos_i"/>
+            <field name="code">UNID-CIG1-AYU</field>
+        </record>
         
-        <record id="job_op_agro_jb_abast_ti" model="hr.job"><field name="name">Operario Agroindustrial especializado (J.B)</field><field name="department_id" ref="dept_brigada_abast_ti"/></record>
-        <record id="job_op_agro_esp_abast_ti" model="hr.job"><field name="name">Operario Agroindustrial especializado</field><field name="department_id" ref="dept_brigada_abast_ti"/></record>
-        <record id="job_ayudante_abast_ti" model="hr.job"><field name="name">Ayudante</field><field name="department_id" ref="dept_brigada_abast_ti"/></record>
+        <record id="job_op_agro_jb_abast_ti" model="hr.job">
+            <field name="name">Operario Agroindustrial especializado (JB)</field>
+            <field name="department_id" ref="dept_brigada_abast_ti"/>
+            <field name="code">BRIG-ABAS1-OP-JB</field>
+        </record>
+        <record id="job_op_agro_esp_abast_ti" model="hr.job">
+            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="department_id" ref="dept_brigada_abast_ti"/>
+            <field name="code">BRIG-ABAS1-OP-ESP</field>
+        </record>
+        <record id="job_ayudante_abast_ti" model="hr.job">
+            <field name="name">Ayudante</field>
+            <field name="department_id" ref="dept_brigada_abast_ti"/>
+            <field name="code">BRIG-ABAS1-AYU</field>
+        </record>
 
         <!-- Brigadas 1 al 5 TI -->
-        <record id="job_op_agro_jb_b1_i" model="hr.job"><field name="name">Operario Agroindustrial especializado (J.B)</field><field name="department_id" ref="dept_brigada_1_cig_i"/></record>
-        <record id="job_op_agro_esp_b1_i" model="hr.job"><field name="name">Operario Agroindustrial especializado</field><field name="department_id" ref="dept_brigada_1_cig_i"/></record>
-        <record id="job_op_agro_jb_b2_i" model="hr.job"><field name="name">Operario Agroindustrial especializado (J.B)</field><field name="department_id" ref="dept_brigada_2_cig_i"/></record>
-        <record id="job_op_agro_esp_b2_i" model="hr.job"><field name="name">Operario Agroindustrial especializado</field><field name="department_id" ref="dept_brigada_2_cig_i"/></record>
-        <record id="job_op_agro_jb_b3_i" model="hr.job"><field name="name">Operario Agroindustrial especializado (J.B)</field><field name="department_id" ref="dept_brigada_3_cig_i"/></record>
-        <record id="job_op_agro_esp_b3_i" model="hr.job"><field name="name">Operario Agroindustrial especializado</field><field name="department_id" ref="dept_brigada_3_cig_i"/></record>
-        <record id="job_op_agro_jb_b4_i" model="hr.job"><field name="name">Operario Agroindustrial especializado (J.B)</field><field name="department_id" ref="dept_brigada_4_cig_i"/></record>
-        <record id="job_op_agro_esp_b4_i" model="hr.job"><field name="name">Operario Agroindustrial especializado</field><field name="department_id" ref="dept_brigada_4_cig_i"/></record>
-        <record id="job_op_agro_jb_b5_i" model="hr.job"><field name="name">Operario Agroindustrial especializado (J.B)</field><field name="department_id" ref="dept_brigada_5_cig_i"/></record>
-        <record id="job_op_agro_esp_b5_i" model="hr.job"><field name="name">Operario Agroindustrial especializado</field><field name="department_id" ref="dept_brigada_5_cig_i"/></record>
+        <record id="job_op_agro_jb_b1_i" model="hr.job">
+            <field name="name">Operario Agroindustrial especializado (JB)</field>
+            <field name="department_id" ref="dept_brigada_1_cig_i"/>
+            <field name="code">BRIG-1-CIG1-OP-JB</field>
+        </record>
+        <record id="job_op_agro_esp_b1_i" model="hr.job">
+            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="department_id" ref="dept_brigada_1_cig_i"/>
+            <field name="code">BRIG-1-CIG1-OP-ESP</field>
+        </record>
+        <record id="job_op_agro_jb_b2_i" model="hr.job">
+            <field name="name">Operario Agroindustrial especializado (JB)</field>
+            <field name="department_id" ref="dept_brigada_2_cig_i"/>
+            <field name="code">BRIG-2-CIG1-OP-JB</field>
+        </record>
+        <record id="job_op_agro_esp_b2_i" model="hr.job">
+            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="department_id" ref="dept_brigada_2_cig_i"/>
+            <field name="code">BRIG-2-CIG1-OP-ESP</field>
+        </record>
+        <record id="job_op_agro_jb_b3_i" model="hr.job">
+            <field name="name">Operario Agroindustrial especializado (JB)</field>
+            <field name="department_id" ref="dept_brigada_3_cig_i"/>
+            <field name="code">BRIG-3-CIG1-OP-JB</field>
+        </record>
+        <record id="job_op_agro_esp_b3_i" model="hr.job">
+            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="department_id" ref="dept_brigada_3_cig_i"/>
+            <field name="code">BRIG-3-CIG1-OP-ESP</field>
+        </record>
+        <record id="job_op_agro_jb_b4_i" model="hr.job">
+            <field name="name">Operario Agroindustrial especializado (JB)</field>
+            <field name="department_id" ref="dept_brigada_4_cig_i"/>
+            <field name="code">BRIG-4-CIG1-OP-JB</field>
+        </record>
+        <record id="job_op_agro_esp_b4_i" model="hr.job">
+            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="department_id" ref="dept_brigada_4_cig_i"/>
+            <field name="code">BRIG-4-CIG1-OP-ESP</field>
+        </record>
+        <record id="job_op_agro_jb_b5_i" model="hr.job">
+            <field name="name">Operario Agroindustrial especializado (JB)</field>
+            <field name="department_id" ref="dept_brigada_5_cig_i"/>
+            <field name="code">BRIG-5-CIG1-OP-JB</field>
+        </record>
+        <record id="job_op_agro_esp_b5_i" model="hr.job">
+            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="department_id" ref="dept_brigada_5_cig_i"/>
+            <field name="code">BRIG-5-CIG1-OP-ESP</field>
+        </record>
 
         <!-- Unidad Cigarrillos II -->
-        <record id="job_jefe_cig_ii" model="hr.job"><field name="name">Jefe Unidad de Producción de Cigarrillos II</field><field name="department_id" ref="dept_unidad_cigarrillos_ii"/></record>
-        <record id="job_ayudante_cig_ii" model="hr.job"><field name="name">Ayudante</field><field name="department_id" ref="dept_unidad_cigarrillos_ii"/></record>
+        <record id="job_jefe_cig_ii" model="hr.job">
+            <field name="name">Jefe Unidad de Producción de Cigarrillos II</field>
+            <field name="department_id" ref="dept_unidad_cigarrillos_ii"/>
+            <field name="code">UNID-CIG2-JEF</field>
+        </record>
+        <record id="job_ayudante_cig_ii" model="hr.job">
+            <field name="name">Ayudante</field>
+            <field name="department_id" ref="dept_unidad_cigarrillos_ii"/>
+            <field name="code">UNID-CIG2-AYU</field>
+        </record>
         
-        <record id="job_op_agro_jb_abast_tii" model="hr.job"><field name="name">Operario Agroindustrial especializado (J.B)</field><field name="department_id" ref="dept_brigada_abast_tii"/></record>
-        <record id="job_op_agro_esp_abast_tii" model="hr.job"><field name="name">Operario Agroindustrial especializado</field><field name="department_id" ref="dept_brigada_abast_tii"/></record>
-        <record id="job_ayudante_abast_tii" model="hr.job"><field name="name">Ayudante</field><field name="department_id" ref="dept_brigada_abast_tii"/></record>
+        <record id="job_op_agro_jb_abast_tii" model="hr.job">
+            <field name="name">Operario Agroindustrial especializado (JB)</field>
+            <field name="department_id" ref="dept_brigada_abast_tii"/>
+            <field name="code">BRIG-ABAS2-OP-JB</field>
+        </record>
+        <record id="job_op_agro_esp_abast_tii" model="hr.job">
+            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="department_id" ref="dept_brigada_abast_tii"/>
+            <field name="code">BRIG-ABAS2-OP-ESP</field>
+        </record>
+        <record id="job_ayudante_abast_tii" model="hr.job">
+            <field name="name">Ayudante</field>
+            <field name="department_id" ref="dept_brigada_abast_tii"/>
+            <field name="code">BRIG-ABAS2-AYU</field>
+        </record>
 
         <!-- Brigadas 1 al 5 TII -->
-        <record id="job_op_agro_jb_b1_ii" model="hr.job"><field name="name">Operario Agroindustrial especializado (J.B)</field><field name="department_id" ref="dept_brigada_1_cig_ii"/></record>
-        <record id="job_op_agro_esp_b1_ii" model="hr.job"><field name="name">Operario Agroindustrial especializado</field><field name="department_id" ref="dept_brigada_1_cig_ii"/></record>
-        <record id="job_op_agro_jb_b2_ii" model="hr.job"><field name="name">Operario Agroindustrial especializado (J.B)</field><field name="department_id" ref="dept_brigada_2_cig_ii"/></record>
-        <record id="job_op_agro_esp_b2_ii" model="hr.job"><field name="name">Operario Agroindustrial especializado</field><field name="department_id" ref="dept_brigada_2_cig_ii"/></record>
-        <record id="job_op_agro_jb_b3_ii" model="hr.job"><field name="name">Operario Agroindustrial especializado (J.B)</field><field name="department_id" ref="dept_brigada_3_cig_ii"/></record>
-        <record id="job_op_agro_esp_b3_ii" model="hr.job"><field name="name">Operario Agroindustrial especializado</field><field name="department_id" ref="dept_brigada_3_cig_ii"/></record>
-        <record id="job_op_agro_jb_b4_ii" model="hr.job"><field name="name">Operario Agroindustrial especializado (J.B)</field><field name="department_id" ref="dept_brigada_4_cig_ii"/></record>
-        <record id="job_op_agro_esp_b4_ii" model="hr.job"><field name="name">Operario Agroindustrial especializado</field><field name="department_id" ref="dept_brigada_4_cig_ii"/></record>
-        <record id="job_op_agro_jb_b5_ii" model="hr.job"><field name="name">Operario Agroindustrial especializado (J.B)</field><field name="department_id" ref="dept_brigada_5_cig_ii"/></record>
-        <record id="job_op_agro_esp_b5_ii" model="hr.job"><field name="name">Operario Agroindustrial especializado</field><field name="department_id" ref="dept_brigada_5_cig_ii"/></record>
+        <record id="job_op_agro_jb_b1_ii" model="hr.job">
+            <field name="name">Operario Agroindustrial especializado (JB)</field>
+            <field name="department_id" ref="dept_brigada_1_cig_ii"/>
+            <field name="code">BRIG-1-CIG2-OP-JB</field>
+        </record>
+        <record id="job_op_agro_esp_b1_ii" model="hr.job">
+            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="department_id" ref="dept_brigada_1_cig_ii"/>
+            <field name="code">BRIG-1-CIG2-OP-ESP</field>
+        </record>
+        <record id="job_op_agro_jb_b2_ii" model="hr.job">
+            <field name="name">Operario Agroindustrial especializado (JB)</field>
+            <field name="department_id" ref="dept_brigada_2_cig_ii"/>
+            <field name="code">BRIG-2-CIG2-OP-JB</field>
+        </record>
+        <record id="job_op_agro_esp_b2_ii" model="hr.job">
+            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="department_id" ref="dept_brigada_2_cig_ii"/>
+            <field name="code">BRIG-2-CIG2-OP-ESP</field>
+        </record>
+        <record id="job_op_agro_jb_b3_ii" model="hr.job">
+            <field name="name">Operario Agroindustrial especializado (JB)</field>
+            <field name="department_id" ref="dept_brigada_3_cig_ii"/>
+            <field name="code">BRIG-3-CIG2-OP-JB</field>
+        </record>
+        <record id="job_op_agro_esp_b3_ii" model="hr.job">
+            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="department_id" ref="dept_brigada_3_cig_ii"/>
+            <field name="code">BRIG-3-CIG2-OP-ESP</field>
+        </record>
+        <record id="job_op_agro_jb_b4_ii" model="hr.job">
+            <field name="name">Operario Agroindustrial especializado (JB)</field>
+            <field name="department_id" ref="dept_brigada_4_cig_ii"/>
+            <field name="code">BRIG-4-CIG2-OP-JB</field>
+        </record>
+        <record id="job_op_agro_esp_b4_ii" model="hr.job">
+            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="department_id" ref="dept_brigada_4_cig_ii"/>
+            <field name="code">BRIG-4-CIG2-OP-ESP</field>
+        </record>
+        <record id="job_op_agro_jb_b5_ii" model="hr.job">
+            <field name="name">Operario Agroindustrial especializado (JB)</field>
+            <field name="department_id" ref="dept_brigada_5_cig_ii"/>
+            <field name="code">BRIG-5-CIG2-OP-JB</field>
+        </record>
+        <record id="job_op_agro_esp_b5_ii" model="hr.job">
+            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="department_id" ref="dept_brigada_5_cig_ii"/>
+            <field name="code">BRIG-5-CIG2-OP-ESP</field>
+        </record>
 
         <!-- ================= DIRECCIÓN DE LOGÍSTICA, COMERCIAL Y SERVICIOS ================= -->
-        <record id="job_dir_logistica" model="hr.job"><field name="name">Director de Logística Comercial y Servicios</field><field name="department_id" ref="dept_dir_logistica"/></record>
+        <record id="job_dir_logistica" model="hr.job">
+            <field name="name">Director de Logística Comercial y Servicios</field>
+            <field name="department_id" ref="dept_dir_logistica"/>
+            <field name="code">DIR-LOG-DIR</field>
+        </record>
         
-        <record id="job_jefe_dpto_logistica" model="hr.job"><field name="name">Jefe Departamento Logística</field><field name="department_id" ref="dept_logistica"/></record>
-        <record id="job_esp_a_abast" model="hr.job"><field name="name">Especialista "A" en Abastecimiento Técnico Material</field><field name="department_id" ref="dept_logistica"/></record>
-        <record id="job_esp_b_abast" model="hr.job"><field name="name">Especialista "B" en Abastecimiento Técnico Material</field><field name="department_id" ref="dept_logistica"/></record>
-        <record id="job_esp_b_gest_com" model="hr.job"><field name="name">Especialista "B" en Gestión Comercial</field><field name="department_id" ref="dept_logistica"/></record>
+        <record id="job_jefe_dpto_logistica" model="hr.job">
+            <field name="name">Jefe Departamento Logística</field>
+            <field name="department_id" ref="dept_logistica"/>
+            <field name="code">DPT-LOG-JEF</field>
+        </record>
+        <record id="job_esp_a_abast" model="hr.job">
+            <field name="name">Especialista "A" en Abastecimiento Técnico Material</field>
+            <field name="department_id" ref="dept_logistica"/>
+            <field name="code">DPT-LOG-ESP-A</field>
+        </record>
+        <record id="job_esp_b_abast" model="hr.job">
+            <field name="name">Especialista "B" en Abastecimiento Técnico Material</field>
+            <field name="department_id" ref="dept_logistica"/>
+            <field name="code">DPT-LOG-ESP-ABAST</field>
+        </record>
+        <record id="job_esp_b_gest_com" model="hr.job">
+            <field name="name">Especialista "B" en Gestión Comercial</field>
+            <field name="department_id" ref="dept_logistica"/>
+            <field name="code">DPT-LOG-ESP-COM</field>
+        </record>
 
-        <record id="job_jefe_dpto_almacenes" model="hr.job"><field name="name">Jefe Departamento de Almacenes</field><field name="department_id" ref="dept_almacenes_cocina"/></record>
-        <record id="job_esp_b_abast_almacenes" model="hr.job"><field name="name">Especialista "B" en Abastecimiento Técnico Material</field><field name="department_id" ref="dept_almacenes_cocina"/></record>
+        <record id="job_jefe_dpto_almacenes" model="hr.job">
+            <field name="name">Jefe Departamento de Almacenes</field>
+            <field name="department_id" ref="dept_almacenes_cocina"/>
+            <field name="code">DPT-ALM-JEF</field>
+        </record>
+        <record id="job_esp_b_abast_almacenes" model="hr.job">
+            <field name="name">Especialista "B" en Abastecimiento Técnico Material</field>
+            <field name="department_id" ref="dept_almacenes_cocina"/>
+            <field name="code">DPT-ALM-ESP-B</field>
+        </record>
         
         <!-- Almacenes -->
-        <record id="job_enc_alm_piezas" model="hr.job"><field name="name">Encargado de Almacén</field><field name="department_id" ref="dept_almacen_piezas"/></record>
-        <record id="job_dep_alm_piezas" model="hr.job"><field name="name">Dependiente de Almacén</field><field name="department_id" ref="dept_almacen_piezas"/></record>
+        <record id="job_enc_alm_piezas" model="hr.job">
+            <field name="name">Encargado de Almacén</field>
+            <field name="department_id" ref="dept_almacen_piezas"/>
+            <field name="code">ALM-PIEZ-ENC</field>
+        </record>
+        <record id="job_dep_alm_piezas" model="hr.job">
+            <field name="name">Dependiente de Almacén</field>
+            <field name="department_id" ref="dept_almacen_piezas"/>
+            <field name="code">ALM-PIEZ-DEP</field>
+        </record>
         
-        <record id="job_enc_alm_insumos" model="hr.job"><field name="name">Encargado de Almacén</field><field name="department_id" ref="dept_almacen_insumos"/></record>
-        <record id="job_dep_alm_insumos" model="hr.job"><field name="name">Dependiente de Almacén</field><field name="department_id" ref="dept_almacen_insumos"/></record>
-        <record id="job_ayudante_alm_insumos" model="hr.job"><field name="name">Ayudante</field><field name="department_id" ref="dept_almacen_insumos"/></record>
+        <record id="job_enc_alm_insumos" model="hr.job">
+            <field name="name">Encargado de Almacén</field>
+            <field name="department_id" ref="dept_almacen_insumos"/>
+            <field name="code">ALM-INSU-ENC</field>
+        </record>
+        <record id="job_dep_alm_insumos" model="hr.job">
+            <field name="name">Dependiente de Almacén</field>
+            <field name="department_id" ref="dept_almacen_insumos"/>
+            <field name="code">ALM-INSU-DEP</field>
+        </record>
+        <record id="job_ayudante_alm_insumos" model="hr.job">
+            <field name="name">Ayudante</field>
+            <field name="department_id" ref="dept_almacen_insumos"/>
+            <field name="code">ALM-INSU-AYU</field>
+        </record>
         
-        <record id="job_enc_alm_tercios" model="hr.job"><field name="name">Encargado de Almacén</field><field name="department_id" ref="dept_almacen_tercios"/></record>
-        <record id="job_dep_alm_tercios" model="hr.job"><field name="name">Dependiente de Almacén</field><field name="department_id" ref="dept_almacen_tercios"/></record>
-        <record id="job_ayudante_alm_tercios" model="hr.job"><field name="name">Ayudante</field><field name="department_id" ref="dept_almacen_tercios"/></record>
+        <record id="job_enc_alm_tercios" model="hr.job">
+            <field name="name">Encargado de Almacén</field>
+            <field name="department_id" ref="dept_almacen_tercios"/>
+            <field name="code">ALM-TERC-ENC</field>
+        </record>
+        <record id="job_dep_alm_tercios" model="hr.job">
+            <field name="name">Dependiente de Almacén</field>
+            <field name="department_id" ref="dept_almacen_tercios"/>
+            <field name="code">ALM-TERC-DEP</field>
+        </record>
+        <record id="job_ayudante_alm_tercios" model="hr.job">
+            <field name="name">Ayudante</field>
+            <field name="department_id" ref="dept_almacen_tercios"/>
+            <field name="code">ALM-TERC-AYU</field>
+        </record>
         
-        <record id="job_enc_alm_prod_term" model="hr.job"><field name="name">Encargado de Almacén</field><field name="department_id" ref="dept_almacen_prod_term"/></record>
-        <record id="job_dep_alm_prod_term" model="hr.job"><field name="name">Dependiente de Almacén</field><field name="department_id" ref="dept_almacen_prod_term"/></record>
-        <record id="job_ayudante_alm_prod_term" model="hr.job"><field name="name">Ayudante</field><field name="department_id" ref="dept_almacen_prod_term"/></record>
+        <record id="job_enc_alm_prod_term" model="hr.job">
+            <field name="name">Encargado de Almacén</field>
+            <field name="department_id" ref="dept_almacen_prod_term"/>
+            <field name="code">ALM-PROD-ENC</field>
+        </record>
+        <record id="job_dep_alm_prod_term" model="hr.job">
+            <field name="name">Dependiente de Almacén</field>
+            <field name="department_id" ref="dept_almacen_prod_term"/>
+            <field name="code">ALM-PROD-DEP</field>
+        </record>
+        <record id="job_ayudante_alm_prod_term" model="hr.job">
+            <field name="name">Ayudante</field>
+            <field name="department_id" ref="dept_almacen_prod_term"/>
+            <field name="code">ALM-PROD-AYU</field>
+        </record>
         
-        <record id="job_enc_alm_viveres" model="hr.job"><field name="name">Encargado de Almacén</field><field name="department_id" ref="dept_almacen_viveres"/></record>
-        <record id="job_dep_alm_viveres" model="hr.job"><field name="name">Dependiente de Almacén</field><field name="department_id" ref="dept_almacen_viveres"/></record>
-        <record id="job_ayudante_alm_viveres" model="hr.job"><field name="name">Ayudante</field><field name="department_id" ref="dept_almacen_viveres"/></record>
+        <record id="job_enc_alm_viveres" model="hr.job">
+            <field name="name">Encargado de Almacén</field>
+            <field name="department_id" ref="dept_almacen_viveres"/>
+            <field name="code">ALM-VIVE-ENC</field>
+        </record>
+        <record id="job_dep_alm_viveres" model="hr.job">
+            <field name="name">Dependiente de Almacén</field>
+            <field name="department_id" ref="dept_almacen_viveres"/>
+            <field name="code">ALM-VIVE-DEP</field>
+        </record>
+        <record id="job_ayudante_alm_viveres" model="hr.job">
+            <field name="name">Ayudante</field>
+            <field name="department_id" ref="dept_almacen_viveres"/>
+            <field name="code">ALM-VIVE-AYU</field>
+        </record>
 
         <!-- Cocina Comedor -->
-        <record id="job_jefe_cocina" model="hr.job"><field name="name">Jefe de Servicios Cocina Comedor</field><field name="department_id" ref="dept_area_cocina"/></record>
-        <record id="job_recaudador_comedor" model="hr.job"><field name="name">Recaudador de Comedores</field><field name="department_id" ref="dept_area_cocina"/></record>
-        <record id="job_enc_act_grales" model="hr.job"><field name="name">Encargada de Actividades Generales</field><field name="department_id" ref="dept_area_cocina"/></record>
+        <record id="job_jefe_cocina" model="hr.job">
+            <field name="name">Jefe de Servicios Cocina Comedor</field>
+            <field name="department_id" ref="dept_area_cocina"/>
+            <field name="code">AREA-COC-JEF</field>
+        </record>
+        <record id="job_recaudador_comedor" model="hr.job">
+            <field name="name">Recaudador de Comedores</field>
+            <field name="department_id" ref="dept_area_cocina"/>
+            <field name="code">AREA-COC-REC</field>
+        </record>
+        <record id="job_enc_act_grales" model="hr.job">
+            <field name="name">Encargada de Actividades Generales</field>
+            <field name="department_id" ref="dept_area_cocina"/>
+            <field name="code">AREA-COC-ENC</field>
+        </record>
         
-        <record id="job_cocinero_int_c_jefe" model="hr.job"><field name="name">Cocinero Integral "C"(Jefe Brigada)</field><field name="department_id" ref="dept_brigada_cocina"/></record>
-        <record id="job_cocinero_int_c" model="hr.job"><field name="name">Cocinero Integral "C"</field><field name="department_id" ref="dept_brigada_cocina"/></record>
-        <record id="job_dep_int_d_gastronomia" model="hr.job"><field name="name">Dependiente Integral "D" de Gastronomía</field><field name="department_id" ref="dept_brigada_cocina"/></record>
-        <record id="job_aux_gral_serv" model="hr.job"><field name="name">Auxiliar General de Servicios</field><field name="department_id" ref="dept_brigada_cocina"/></record>
-        <record id="job_aux_gral_cocina" model="hr.job"><field name="name">Auxiliar de General de Cocina</field><field name="department_id" ref="dept_brigada_cocina"/></record>
-        <record id="job_aux_limpieza_cocina" model="hr.job"><field name="name">Auxiliar de Limpieza</field><field name="department_id" ref="dept_brigada_cocina"/></record>
+        <record id="job_cocinero_int_c_jefe" model="hr.job">
+            <field name="name">Cocinero Integral "C" (Jefe Brigada)</field>
+            <field name="department_id" ref="dept_brigada_cocina"/>
+            <field name="code">BRIG-COC-COC-JEF</field>
+        </record>
+        <record id="job_cocinero_int_c" model="hr.job">
+            <field name="name">Cocinero Integral "C"</field>
+            <field name="department_id" ref="dept_brigada_cocina"/>
+            <field name="code">BRIG-COC-COC-C</field>
+        </record>
+        <record id="job_dep_int_d_gastronomia" model="hr.job">
+            <field name="name">Dependiente Integral "D" de Gastronomía</field>
+            <field name="department_id" ref="dept_brigada_cocina"/>
+            <field name="code">BRIG-COC-DEP-D</field>
+        </record>
+        <record id="job_aux_gral_serv" model="hr.job">
+            <field name="name">Auxiliar General de Servicios</field>
+            <field name="department_id" ref="dept_brigada_cocina"/>
+            <field name="code">BRIG-COC-AUX-SERV</field>
+        </record>
+        <record id="job_aux_gral_cocina" model="hr.job">
+            <field name="name">Auxiliar General de Cocina</field>
+            <field name="department_id" ref="dept_brigada_cocina"/>
+            <field name="code">BRIG-COC-AUX-COC</field>
+        </record>
+        <record id="job_aux_limpieza_cocina" model="hr.job">
+            <field name="name">Auxiliar de Limpieza</field>
+            <field name="department_id" ref="dept_brigada_cocina"/>
+            <field name="code">BRIG-COC-AUX-LIMP</field>
+        </record>
 
         <!-- Servicios Internos -->
-        <record id="job_jefe_serv_internos" model="hr.job"><field name="name">Jefe de Servicios Internos</field><field name="department_id" ref="dept_area_serv_internos"/></record>
-        <record id="job_esp_c_integral" model="hr.job"><field name="name">Especialista C Integral para las actividades agroindustrial y forestal.</field><field name="department_id" ref="dept_area_serv_internos"/></record>
-        <record id="job_aux_gral_op_serv" model="hr.job"><field name="name">Auxiliar General Operativo de Servicios</field><field name="department_id" ref="dept_area_serv_internos"/></record>
-        <record id="job_jardinero" model="hr.job"><field name="name">Jardinero</field><field name="department_id" ref="dept_area_serv_internos"/></record>
-        <record id="job_aux_limpieza_serv_int" model="hr.job"><field name="name">Auxiliar de Limpieza</field><field name="department_id" ref="dept_area_serv_internos"/></record>
-        <record id="job_chequeador" model="hr.job"><field name="name">Chequeador de Parqueo y Taquilla</field><field name="department_id" ref="dept_area_serv_internos"/></record>
+        <record id="job_jefe_serv_internos" model="hr.job">
+            <field name="name">Jefe de Servicios Internos</field>
+            <field name="department_id" ref="dept_area_serv_internos"/>
+            <field name="code">AREA-SERV-JEF</field>
+        </record>
+        <record id="job_esp_c_integral" model="hr.job">
+            <field name="name">Especialista "C" Integral para las actividades agroindustrial y forestal.</field>
+            <field name="department_id" ref="dept_area_serv_internos"/>
+            <field name="code">AREA-SERV-ESP-C</field>
+        </record>
+        <record id="job_aux_gral_op_serv" model="hr.job">
+            <field name="name">Auxiliar General Operativo de Servicios</field>
+            <field name="department_id" ref="dept_area_serv_internos"/>
+            <field name="code">AREA-SERV-AUX-OP</field>
+        </record>
+        <record id="job_jardinero" model="hr.job">
+            <field name="name">Jardinero</field>
+            <field name="department_id" ref="dept_area_serv_internos"/>
+            <field name="code">AREA-SERV-JAR</field>
+        </record>
+        <record id="job_aux_limpieza_serv_int" model="hr.job">
+            <field name="name">Auxiliar de Limpieza</field>
+            <field name="department_id" ref="dept_area_serv_internos"/>
+            <field name="code">AREA-SERV-AUX-LIMP</field>
+        </record>
+        <record id="job_chequeador" model="hr.job">
+            <field name="name">Chequeador de Parqueo y Taquilla</field>
+            <field name="department_id" ref="dept_area_serv_internos"/>
+            <field name="code">AREA-SERV-CHEQ</field>
+        </record>
         
-        <record id="job_jefe_casa_inf" model="hr.job"><field name="name">Jefe de Servicio Casa Infantil</field><field name="department_id" ref="dept_brigada_casa_inf"/></record>
-        <record id="job_educadora" model="hr.job"><field name="name">Educadora de Círculos Infantiles</field><field name="department_id" ref="dept_brigada_casa_inf"/></record>
-        <record id="job_aux_pedagogica" model="hr.job"><field name="name">Auxiliar Pedagógica</field><field name="department_id" ref="dept_brigada_casa_inf"/></record>
-        <record id="job_aux_esp_op_serv" model="hr.job"><field name="name">Auxiliar Especial Operativo de Servicios</field><field name="department_id" ref="dept_brigada_casa_inf"/></record>
+        <record id="job_jefe_casa_inf" model="hr.job">
+            <field name="name">Jefe de Servicio Casa Infantil</field>
+            <field name="department_id" ref="dept_brigada_casa_inf"/>
+            <field name="code">BRIG-INF-JEF</field>
+        </record>
+        <record id="job_educadora" model="hr.job">
+            <field name="name">Educadora de Círculos Infantiles</field>
+            <field name="department_id" ref="dept_brigada_casa_inf"/>
+            <field name="code">BRIG-INF-EDU</field>
+        </record>
+        <record id="job_aux_pedagogica" model="hr.job">
+            <field name="name">Auxiliar Pedagógica</field>
+            <field name="department_id" ref="dept_brigada_casa_inf"/>
+            <field name="code">BRIG-INF-AUX-PED</field>
+        </record>
+        <record id="job_aux_esp_op_serv" model="hr.job">
+            <field name="name">Auxiliar Especial Operativo de Servicios</field>
+            <field name="department_id" ref="dept_brigada_casa_inf"/>
+            <field name="code">BRIG-INF-AUX-ESP</field>
+        </record>
 
         <!-- Transporte -->
-        <record id="job_jefe_transporte" model="hr.job"><field name="name">Jefe Departamento de Transporte</field><field name="department_id" ref="dept_transporte"/></record>
-        <record id="job_tec_transporte" model="hr.job"><field name="name">Tecnico en Transporte Automotor</field><field name="department_id" ref="dept_transporte"/></record>
-        <record id="job_mecanico_a_auto" model="hr.job"><field name="name">Mecánico "A" Automotor</field><field name="department_id" ref="dept_transporte"/></record>
-        <record id="job_electricista_a_auto" model="hr.job"><field name="name">Electricista "A" Automotor</field><field name="department_id" ref="dept_transporte"/></record>
-        <record id="job_pallero_a_trans" model="hr.job"><field name="name">Pallero "A"</field><field name="department_id" ref="dept_transporte"/></record>
-        <record id="job_electricista_mant_a" model="hr.job"><field name="name">Electricista de Mantenimiento "A"</field><field name="department_id" ref="dept_transporte"/></record>
-        <record id="job_chofer_a" model="hr.job"><field name="name">Chófer "A"</field><field name="department_id" ref="dept_transporte"/></record>
-        <record id="job_chofer_omnibus_b" model="hr.job"><field name="name">Chofer de Omnibus "B"</field><field name="department_id" ref="dept_transporte"/></record>
-        <record id="job_operador_eq_ligeros" model="hr.job"><field name="name">Operador de Equipos Ligeros Rama Agropecuaria</field><field name="department_id" ref="dept_transporte"/></record>
-        <record id="job_chofer_c_trans" model="hr.job"><field name="name">Chofer "C"</field><field name="department_id" ref="dept_transporte"/></record>
-        <record id="job_soldador_b" model="hr.job"><field name="name">Soldador "B"</field><field name="department_id" ref="dept_transporte"/></record>
-        <record id="job_operador_montacargas" model="hr.job"><field name="name">Operador de Montacargas</field><field name="department_id" ref="dept_transporte"/></record>
-        <record id="job_chofer_d" model="hr.job"><field name="name">Chofer "D"</field><field name="department_id" ref="dept_transporte"/></record>
+        <record id="job_jefe_transporte" model="hr.job">
+            <field name="name">Jefe Departamento de Transporte</field>
+            <field name="department_id" ref="dept_transporte"/>
+            <field name="code">DPT-TRANS-JEF</field>
+        </record>
+        <record id="job_tec_transporte" model="hr.job">
+            <field name="name">Técnico en Transporte Automotor</field>
+            <field name="department_id" ref="dept_transporte"/>
+            <field name="code">DPT-TRANS-TEC</field>
+        </record>
+        <record id="job_mecanico_a_auto" model="hr.job">
+            <field name="name">Mecánico "A" Automotor</field>
+            <field name="department_id" ref="dept_transporte"/>
+            <field name="code">DPT-TRANS-MEC-A</field>
+        </record>
+        <record id="job_electricista_a_auto" model="hr.job">
+            <field name="name">Electricista "A" Automotor</field>
+            <field name="department_id" ref="dept_transporte"/>
+            <field name="code">DPT-TRANS-ELE-AUTO</field>
+        </record>
+        <record id="job_pallero_a_trans" model="hr.job">
+            <field name="name">Pallero "A"</field>
+            <field name="department_id" ref="dept_transporte"/>
+            <field name="code">DPT-TRANS-PAL-A</field>
+        </record>
+        <record id="job_electricista_mant_a" model="hr.job">
+            <field name="name">Electricista de Mantenimiento "A"</field>
+            <field name="department_id" ref="dept_transporte"/>
+            <field name="code">DPT-TRANS-ELE-MANT</field>
+        </record>
+        <record id="job_chofer_a" model="hr.job">
+            <field name="name">Chófer "A"</field>
+            <field name="department_id" ref="dept_transporte"/>
+            <field name="code">DPT-TRANS-CHOF-A</field>
+        </record>
+        <record id="job_chofer_omnibus_b" model="hr.job">
+            <field name="name">Chofer de Ómnibus "B"</field>
+            <field name="department_id" ref="dept_transporte"/>
+            <field name="code">DPT-TRANS-CHOF-B</field>
+        </record>
+        <record id="job_operador_eq_ligeros" model="hr.job">
+            <field name="name">Operador de Equipos Ligeros Rama Agropecuaria</field>
+            <field name="department_id" ref="dept_transporte"/>
+            <field name="code">DPT-TRANS-OP-EQ</field>
+        </record>
+        <record id="job_chofer_c_trans" model="hr.job">
+            <field name="name">Chofer "C"</field>
+            <field name="department_id" ref="dept_transporte"/>
+            <field name="code">DPT-TRANS-CHOF-C</field>
+        </record>
+        <record id="job_soldador_b" model="hr.job">
+            <field name="name">Soldador "B"</field>
+            <field name="department_id" ref="dept_transporte"/>
+            <field name="code">DPT-TRANS-SOL-B</field>
+        </record>
+        <record id="job_operador_montacargas" model="hr.job">
+            <field name="name">Operador de Montacargas</field>
+            <field name="department_id" ref="dept_transporte"/>
+            <field name="code">DPT-TRANS-OP-MONT</field>
+        </record>
+        <record id="job_chofer_d" model="hr.job">
+            <field name="name">Chofer "D"</field>
+            <field name="department_id" ref="dept_transporte"/>
+            <field name="code">DPT-TRANS-CHOF-D</field>
+        </record>
 
         <!-- Servicios Generales -->
-        <record id="job_jefe_serv_grales" model="hr.job"><field name="name">Jefe de Servicios Generales</field><field name="department_id" ref="dept_area_serv_generales"/></record>
-        <record id="job_ayudante_serv_grales" model="hr.job"><field name="name">Ayudante</field><field name="department_id" ref="dept_area_serv_generales"/></record>
+        <record id="job_jefe_serv_grales" model="hr.job">
+            <field name="name">Jefe de Servicios Generales</field>
+            <field name="department_id" ref="dept_area_serv_generales"/>
+            <field name="code">AREA-GRAL-JEF</field>
+        </record>
+        <record id="job_ayudante_serv_grales" model="hr.job">
+            <field name="name">Ayudante</field>
+            <field name="department_id" ref="dept_area_serv_generales"/>
+            <field name="code">AREA-GRAL-AYU</field>
+        </record>
 
         <!-- ================= DIRECCIÓN INTEGRAL DE SERVICIOS TÉCNICOS ================= -->
-        <record id="job_dir_serv_tecnicos" model="hr.job"><field name="name">Director Integral de Servicios Técnicos</field><field name="department_id" ref="dept_dir_serv_tecnicos"/></record>
-        <record id="job_esp_a_obras" model="hr.job"><field name="name">Especialista "A" en obras de Arquitectura Industriales.</field><field name="department_id" ref="dept_dir_serv_tecnicos"/></record>
+        <record id="job_dir_serv_tecnicos" model="hr.job">
+            <field name="name">Director Integral de Servicios Técnicos</field>
+            <field name="department_id" ref="dept_dir_serv_tecnicos"/>
+            <field name="code">DIR-ST-DIR</field>
+        </record>
+        <record id="job_esp_a_obras" model="hr.job">
+            <field name="name">Especialista "A" en obras de Arquitectura Industriales</field>
+            <field name="department_id" ref="dept_dir_serv_tecnicos"/>
+            <field name="code">DIR-ST-ESP-A</field>
+        </record>
         
-        <record id="job_esp_a_mant_ep_tec" model="hr.job"><field name="name">Especialista "A" en Mantenimiento Industrial (EP)</field><field name="department_id" ref="dept_grupo_tec_industrial"/></record>
-        <record id="job_esp_sup_mec_tec" model="hr.job"><field name="name">Especialista Superior Mecánico</field><field name="department_id" ref="dept_grupo_tec_industrial"/></record>
-        <record id="job_esp_b_metrologia" model="hr.job"><field name="name">Especialista "B" en Metrología</field><field name="department_id" ref="dept_grupo_tec_industrial"/></record>
-        <record id="job_esp_a_mant_tec" model="hr.job"><field name="name">Especialista "A" en Mantenimiento Industrial</field><field name="department_id" ref="dept_grupo_tec_industrial"/></record>
+        <record id="job_esp_a_mant_ep_tec" model="hr.job">
+            <field name="name">Especialista "A" en Mantenimiento Industrial (EP)</field>
+            <field name="department_id" ref="dept_grupo_tec_industrial"/>
+            <field name="code">GRP-TECI-ESP-A-EP</field>
+        </record>
+        <record id="job_esp_sup_mec_tec" model="hr.job">
+            <field name="name">Especialista Superior Mecánico</field>
+            <field name="department_id" ref="dept_grupo_tec_industrial"/>
+            <field name="code">GRP-TECI-ESP-MEC</field>
+        </record>
+        <record id="job_esp_b_metrologia" model="hr.job">
+            <field name="name">Especialista "B" en Metrología</field>
+            <field name="department_id" ref="dept_grupo_tec_industrial"/>
+            <field name="code">GRP-TECI-ESP-B</field>
+        </record>
+        <record id="job_esp_a_mant_tec" model="hr.job">
+            <field name="name">Especialista "A" en Mantenimiento Industrial</field>
+            <field name="department_id" ref="dept_grupo_tec_industrial"/>
+            <field name="code">GRP-TECI-ESP-A</field>
+        </record>
 
-        <record id="job_esp_a_mant_ep_ing" model="hr.job"><field name="name">Especialista "A" en Mantenimiento Industrial (EP)</field><field name="department_id" ref="dept_grupo_ingenieria"/></record>
-        <record id="job_esp_a_mant_ing" model="hr.job"><field name="name">Especialista "A" en Mantenimiento Industrial</field><field name="department_id" ref="dept_grupo_ingenieria"/></record>
-        <record id="job_ajustador_a" model="hr.job"><field name="name">Ajustador Reparador "A"</field><field name="department_id" ref="dept_grupo_ingenieria"/></record>
-        <record id="job_pallero_a_ing" model="hr.job"><field name="name">Pallero "A"</field><field name="department_id" ref="dept_grupo_ingenieria"/></record>
-        <record id="job_mecanico_taller_a" model="hr.job"><field name="name">Mecánico de Taller "A"</field><field name="department_id" ref="dept_grupo_ingenieria"/></record>
-        <record id="job_engrasador_auto" model="hr.job"><field name="name">Engrasador Automotor</field><field name="department_id" ref="dept_grupo_ingenieria"/></record>
-        <record id="job_op_caldera" model="hr.job"><field name="name">Operador de Caldera</field><field name="department_id" ref="dept_grupo_ingenieria"/></record>
-        <record id="job_op_compresor" model="hr.job"><field name="name">Operador de Compresor</field><field name="department_id" ref="dept_grupo_ingenieria"/></record>
-        <record id="job_panolero" model="hr.job"><field name="name">Pañolero</field><field name="department_id" ref="dept_grupo_ingenieria"/></record>
+        <record id="job_esp_a_mant_ep_ing" model="hr.job">
+            <field name="name">Especialista "A" en Mantenimiento Industrial (EP)</field>
+            <field name="department_id" ref="dept_grupo_ingenieria"/>
+            <field name="code">GRP-ING-ESP-A-EP</field>
+        </record>
+        <record id="job_esp_a_mant_ing" model="hr.job">
+            <field name="name">Especialista "A" en Mantenimiento Industrial</field>
+            <field name="department_id" ref="dept_grupo_ingenieria"/>
+            <field name="code">GRP-ING-ESP-A</field>
+        </record>
+        <record id="job_ajustador_a" model="hr.job">
+            <field name="name">Ajustador Reparador "A"</field>
+            <field name="department_id" ref="dept_grupo_ingenieria"/>
+            <field name="code">GRP-ING-AJU-A</field>
+        </record>
+        <record id="job_pallero_a_ing" model="hr.job">
+            <field name="name">Pallero "A"</field>
+            <field name="department_id" ref="dept_grupo_ingenieria"/>
+            <field name="code">GRP-ING-PAL-A</field>
+        </record>
+        <record id="job_mecanico_taller_a" model="hr.job">
+            <field name="name">Mecánico de Taller "A"</field>
+            <field name="department_id" ref="dept_grupo_ingenieria"/>
+            <field name="code">GRP-ING-MEC-A</field>
+        </record>
+        <record id="job_engrasador_auto" model="hr.job">
+            <field name="name">Engrasador Automotor</field>
+            <field name="department_id" ref="dept_grupo_ingenieria"/>
+            <field name="code">GRP-ING-ENG</field>
+        </record>
+        <record id="job_op_caldera" model="hr.job">
+            <field name="name">Operador de Caldera</field>
+            <field name="department_id" ref="dept_grupo_ingenieria"/>
+            <field name="code">GRP-ING-OP-CAL</field>
+        </record>
+        <record id="job_op_compresor" model="hr.job">
+            <field name="name">Operador de Compresor</field>
+            <field name="department_id" ref="dept_grupo_ingenieria"/>
+            <field name="code">GRP-ING-OP-COM</field>
+        </record>
+        <record id="job_panolero" model="hr.job">
+            <field name="name">Pañolero</field>
+            <field name="department_id" ref="dept_grupo_ingenieria"/>
+            <field name="code">GRP-ING-PAN</field>
+        </record>
 
-        <record id="job_esp_a_mant_ep_prev" model="hr.job"><field name="name">Especialista "A" en Mantenimiento Industrial (EP)</field><field name="department_id" ref="dept_grupo_mant_prev"/></record>
-        <record id="job_esp_a_mant_prev" model="hr.job"><field name="name">Especialista "A" en Mantenimiento Industrial</field><field name="department_id" ref="dept_grupo_mant_prev"/></record>
+        <record id="job_esp_a_mant_ep_prev" model="hr.job">
+            <field name="name">Especialista "A" en Mantenimiento Industrial (EP)</field>
+            <field name="department_id" ref="dept_grupo_mant_prev"/>
+            <field name="code">GRP-MPREV-ESP-A-EP</field>
+        </record>
+        <record id="job_esp_a_mant_prev" model="hr.job">
+            <field name="name">Especialista "A" en Mantenimiento Industrial</field>
+            <field name="department_id" ref="dept_grupo_mant_prev"/>
+            <field name="code">GRP-MPREV-ESP-A</field>
+        </record>
 
-        <record id="job_esp_a_mant_ep_hebra" model="hr.job"><field name="name">Especialista "A" en Mantenimiento Industrial (EP)</field><field name="department_id" ref="dept_grupo_mant_hebra"/></record>
-        <record id="job_esp_a_mant_hebra" model="hr.job"><field name="name">Especialista "A" en Mantenimiento Industrial</field><field name="department_id" ref="dept_grupo_mant_hebra"/></record>
-        <record id="job_esp_b_mant_hebra" model="hr.job"><field name="name">Especialista "B" en Mantenimiento Industrial</field><field name="department_id" ref="dept_grupo_mant_hebra"/></record>
-        <record id="job_pallero_a_hebra" model="hr.job"><field name="name">Pallero "A"</field><field name="department_id" ref="dept_grupo_mant_hebra"/></record>
-        <record id="job_ayudante_hebra_mant" model="hr.job"><field name="name">Ayudante</field><field name="department_id" ref="dept_grupo_mant_hebra"/></record>
+        <record id="job_esp_a_mant_ep_hebra" model="hr.job">
+            <field name="name">Especialista "A" en Mantenimiento Industrial (EP)</field>
+            <field name="department_id" ref="dept_grupo_mant_hebra"/>
+            <field name="code">GRP-MHEB-ESP-A-EP</field>
+        </record>
+        <record id="job_esp_a_mant_hebra" model="hr.job">
+            <field name="name">Especialista "A" en Mantenimiento Industrial</field>
+            <field name="department_id" ref="dept_grupo_mant_hebra"/>
+            <field name="code">GRP-MHEB-ESP-A</field>
+        </record>
+        <record id="job_esp_b_mant_hebra" model="hr.job">
+            <field name="name">Especialista "B" en Mantenimiento Industrial</field>
+            <field name="department_id" ref="dept_grupo_mant_hebra"/>
+            <field name="code">GRP-MHEB-ESP-B</field>
+        </record>
+        <record id="job_pallero_a_hebra" model="hr.job">
+            <field name="name">Pallero "A"</field>
+            <field name="department_id" ref="dept_grupo_mant_hebra"/>
+            <field name="code">GRP-MHEB-PAL-A</field>
+        </record>
+        <record id="job_ayudante_hebra_mant" model="hr.job">
+            <field name="name">Ayudante</field>
+            <field name="department_id" ref="dept_grupo_mant_hebra"/>
+            <field name="code">GRP-MHEB-AYU</field>
+        </record>
 
-        <record id="job_esp_a_mant_ep_cig_i" model="hr.job"><field name="name">Especialista "A" en Mantenimiento Industrial (EP)</field><field name="department_id" ref="dept_grupo_mant_cig_i"/></record>
-        <record id="job_esp_a_mant_cig_i" model="hr.job"><field name="name">Especialista "A" en Mantenimiento Industrial</field><field name="department_id" ref="dept_grupo_mant_cig_i"/></record>
-        <record id="job_esp_b_mant_cig_i" model="hr.job"><field name="name">Especialista "B" en Mantenimiento Industrial</field><field name="department_id" ref="dept_grupo_mant_cig_i"/></record>
+        <record id="job_esp_a_mant_ep_cig_i" model="hr.job">
+            <field name="name">Especialista "A" en Mantenimiento Industrial (EP)</field>
+            <field name="department_id" ref="dept_grupo_mant_cig_i"/>
+            <field name="code">GRP-MCIG1-ESP-A-EP</field>
+        </record>
+        <record id="job_esp_a_mant_cig_i" model="hr.job">
+            <field name="name">Especialista "A" en Mantenimiento Industrial</field>
+            <field name="department_id" ref="dept_grupo_mant_cig_i"/>
+            <field name="code">GRP-MCIG1-ESP-A</field>
+        </record>
+        <record id="job_esp_b_mant_cig_i" model="hr.job">
+            <field name="name">Especialista "B" en Mantenimiento Industrial</field>
+            <field name="department_id" ref="dept_grupo_mant_cig_i"/>
+            <field name="code">GRP-MCIG1-ESP-B</field>
+        </record>
 
-        <record id="job_esp_a_mant_ep_cig_ii" model="hr.job"><field name="name">Especialista "A" en Mantenimiento Industrial (EP)</field><field name="department_id" ref="dept_grupo_mant_cig_ii"/></record>
-        <record id="job_esp_a_mant_cig_ii" model="hr.job"><field name="name">Especialista "A" en Mantenimiento Industrial</field><field name="department_id" ref="dept_grupo_mant_cig_ii"/></record>
-        <record id="job_esp_b_mant_cig_ii" model="hr.job"><field name="name">Especialista "B" en Mantenimiento Industrial</field><field name="department_id" ref="dept_grupo_mant_cig_ii"/></record>
+        <record id="job_esp_a_mant_ep_cig_ii" model="hr.job">
+            <field name="name">Especialista "A" en Mantenimiento Industrial (EP)</field>
+            <field name="department_id" ref="dept_grupo_mant_cig_ii"/>
+            <field name="code">GRP-MCIG2-ESP-A-EP</field>
+        </record>
+        <record id="job_esp_a_mant_cig_ii" model="hr.job">
+            <field name="name">Especialista "A" en Mantenimiento Industrial</field>
+            <field name="department_id" ref="dept_grupo_mant_cig_ii"/>
+            <field name="code">GRP-MCIG2-ESP-A</field>
+        </record>
+        <record id="job_esp_b_mant_cig_ii" model="hr.job">
+            <field name="name">Especialista "B" en Mantenimiento Industrial</field>
+            <field name="department_id" ref="dept_grupo_mant_cig_ii"/>
+            <field name="code">GRP-MCIG2-ESP-B</field>
+        </record>
 
-        <record id="job_esp_a_autom_ep" model="hr.job"><field name="name">Especialista "A" en Automatización (EP)</field><field name="department_id" ref="dept_grupo_mant_electronico"/></record>
-        <record id="job_esp_a_autom" model="hr.job"><field name="name">Especialista "A" en Automatización</field><field name="department_id" ref="dept_grupo_mant_electronico"/></record>
-        <record id="job_electricista_a_mant" model="hr.job"><field name="name">Electricista "A" de Mantenimiento</field><field name="department_id" ref="dept_grupo_mant_electronico"/></record>
-        <record id="job_op_solinera" model="hr.job"><field name="name">Operario de Solinera</field><field name="department_id" ref="dept_grupo_mant_electronico"/></record>
+        <record id="job_esp_a_autom_ep" model="hr.job">
+            <field name="name">Especialista "A" en Automatización (EP)</field>
+            <field name="department_id" ref="dept_grupo_mant_electronico"/>
+            <field name="code">GRP-MELEC-ESP-A-EP</field>
+        </record>
+        <record id="job_esp_a_autom" model="hr.job">
+            <field name="name">Especialista "A" en Automatización</field>
+            <field name="department_id" ref="dept_grupo_mant_electronico"/>
+            <field name="code">GRP-MELEC-ESP-A</field>
+        </record>
+        <record id="job_electricista_a_mant" model="hr.job">
+            <field name="name">Electricista "A" de Mantenimiento</field>
+            <field name="department_id" ref="dept_grupo_mant_electronico"/>
+            <field name="code">GRP-MELEC-ELE-A</field>
+        </record>
+        <record id="job_op_solinera" model="hr.job">
+            <field name="name">Operario de Solinera</field>
+            <field name="department_id" ref="dept_grupo_mant_electronico"/>
+            <field name="code">GRP-MELEC-OP</field>
+        </record>
 
-        <record id="job_jefe_taller_mant" model="hr.job"><field name="name">Jefe de Taller de Mantenimiento General</field><field name="department_id" ref="dept_taller_mant_general"/></record>
-        <record id="job_esp_climatizacion" model="hr.job"><field name="name">Especialista en Climatización y Refrigeración</field><field name="department_id" ref="dept_taller_mant_general"/></record>
-        <record id="job_plomero_a" model="hr.job"><field name="name">Plomero Instalador "A"</field><field name="department_id" ref="dept_taller_mant_general"/></record>
-        <record id="job_carpintero_a" model="hr.job"><field name="name">Carpintero Encofrador "A"</field><field name="department_id" ref="dept_taller_mant_general"/></record>
-        <record id="job_op_gral_mant" model="hr.job"><field name="name">Operador general de Mantenimiento y Reparación</field><field name="department_id" ref="dept_taller_mant_general"/></record>
-        <record id="job_albanil_a" model="hr.job"><field name="name">Albañil "A"</field><field name="department_id" ref="dept_taller_mant_general"/></record>
-        <record id="job_albanil_b" model="hr.job"><field name="name">Albañil "B"</field><field name="department_id" ref="dept_taller_mant_general"/></record>
-        <record id="job_ayudante_taller" model="hr.job"><field name="name">Ayudante</field><field name="department_id" ref="dept_taller_mant_general"/></record>
+        <record id="job_jefe_taller_mant" model="hr.job">
+            <field name="name">Jefe de Taller de Mantenimiento General</field>
+            <field name="department_id" ref="dept_taller_mant_general"/>
+            <field name="code">TAL-MANT-JEF</field>
+        </record>
+        <record id="job_esp_climatizacion" model="hr.job">
+            <field name="name">Especialista en Climatización y Refrigeración</field>
+            <field name="department_id" ref="dept_taller_mant_general"/>
+            <field name="code">TAL-MANT-ESP</field>
+        </record>
+        <record id="job_plomero_a" model="hr.job">
+            <field name="name">Plomero Instalador "A"</field>
+            <field name="department_id" ref="dept_taller_mant_general"/>
+            <field name="code">TAL-MANT-PLO-A</field>
+        </record>
+        <record id="job_carpintero_a" model="hr.job">
+            <field name="name">Carpintero Encofrador "A"</field>
+            <field name="department_id" ref="dept_taller_mant_general"/>
+            <field name="code">TAL-MANT-CAR-A</field>
+        </record>
+        <record id="job_op_gral_mant" model="hr.job">
+            <field name="name">Operador general de Mantenimiento y Reparación</field>
+            <field name="department_id" ref="dept_taller_mant_general"/>
+            <field name="code">TAL-MANT-OP</field>
+        </record>
+        <record id="job_albanil_a" model="hr.job">
+            <field name="name">Albañil "A"</field>
+            <field name="department_id" ref="dept_taller_mant_general"/>
+            <field name="code">TAL-MANT-ALB-A</field>
+        </record>
+        <record id="job_albanil_b" model="hr.job">
+            <field name="name">Albañil "B"</field>
+            <field name="department_id" ref="dept_taller_mant_general"/>
+            <field name="code">TAL-MANT-ALB-B</field>
+        </record>
+        <record id="job_ayudante_taller" model="hr.job">
+            <field name="name">Ayudante</field>
+            <field name="department_id" ref="dept_taller_mant_general"/>
+            <field name="code">TAL-MANT-AYU</field>
+        </record>
 
         <!-- ================= DIRECCIÓN DE SEGURIDAD Y PROTECCIÓN INTERNA ================= -->
-        <record id="job_dir_seguridad" model="hr.job"><field name="name">Director de Seguridad y Proteccion Interna</field><field name="department_id" ref="dept_dir_seguridad"/></record>
-        <record id="job_esp_b_seg_tec_info" model="hr.job"><field name="name">Especialista "B" de Seguridad Técnica de la Información en Soportes Informáticos.</field><field name="department_id" ref="dept_dir_seguridad"/></record>
-        <record id="job_tec_seg_prot" model="hr.job"><field name="name">Técnico de Seguridad y Protección</field><field name="department_id" ref="dept_dir_seguridad"/></record>
+        <record id="job_dir_seguridad" model="hr.job">
+            <field name="name">Director de Seguridad y Protección Interna</field>
+            <field name="department_id" ref="dept_dir_seguridad"/>
+            <field name="code">DIR-SEG-DIR</field>
+        </record>
+        <record id="job_esp_b_seg_tec_info" model="hr.job">
+            <field name="name">Especialista "B" de Seguridad Técnica de la Información en Soportes Informáticos.</field>
+            <field name="department_id" ref="dept_dir_seguridad"/>
+            <field name="code">DIR-SEG-ESP-B</field>
+        </record>
+        <record id="job_tec_seg_prot" model="hr.job">
+            <field name="name">Técnico de Seguridad y Protección</field>
+            <field name="department_id" ref="dept_dir_seguridad"/>
+            <field name="code">DIR-SEG-TEC</field>
+        </record>
         
-        <record id="job_tec_video_ep" model="hr.job"><field name="name">Técnico en sistemas de video de vigilancia (E.P)</field><field name="department_id" ref="dept_grupo_video"/></record>
-        <record id="job_tec_video" model="hr.job"><field name="name">Técnico en sistemas de video de vigilancia</field><field name="department_id" ref="dept_grupo_video"/></record>
+        <record id="job_tec_video_ep" model="hr.job">
+            <field name="name">Técnico en sistemas de video de vigilancia (EP)</field>
+            <field name="department_id" ref="dept_grupo_video"/>
+            <field name="code">GRP-VID-TEC-EP</field>
+        </record>
+        <record id="job_tec_video" model="hr.job">
+            <field name="name">Técnico en sistemas de video de vigilancia</field>
+            <field name="department_id" ref="dept_grupo_video"/>
+            <field name="code">GRP-VID-TEC</field>
+        </record>
 
-        <record id="job_jefe_grupo_seg" model="hr.job"><field name="name">Jefe Grupo de Seguridad y Protección</field><field name="department_id" ref="dept_grupo_seguridad"/></record>
-        <record id="job_analista_a_agro" model="hr.job"><field name="name">Analista "A" Agroindustrial</field><field name="department_id" ref="dept_grupo_seguridad"/></record>
+        <record id="job_jefe_grupo_seg" model="hr.job">
+            <field name="name">Jefe Grupo de Seguridad y Protección</field>
+            <field name="department_id" ref="dept_grupo_seguridad"/>
+            <field name="code">GRP-SEG-JEF</field>
+        </record>
+        <record id="job_analista_a_agro" model="hr.job">
+            <field name="name">Analista "A" Agroindustrial</field>
+            <field name="department_id" ref="dept_grupo_seguridad"/>
+            <field name="code">GRP-SEG-ANA-A</field>
+        </record>
 
         <!-- Turnos de Seguridad -->
-        <record id="job_jefe_turno_seg_i" model="hr.job"><field name="name">Jefe Turno de Seguridad y Protección</field><field name="department_id" ref="dept_turno_seg_i"/></record>
-        <record id="job_agente_seg_i" model="hr.job"><field name="name">Agente de Seguridad y Protección</field><field name="department_id" ref="dept_turno_seg_i"/></record>
-        <record id="job_jefe_turno_seg_ii" model="hr.job"><field name="name">Jefe Turno de Seguridad y Protección</field><field name="department_id" ref="dept_turno_seg_ii"/></record>
-        <record id="job_agente_seg_ii" model="hr.job"><field name="name">Agente de Seguridad y Protección</field><field name="department_id" ref="dept_turno_seg_ii"/></record>
-        <record id="job_jefe_turno_seg_iii" model="hr.job"><field name="name">Jefe Turno de Seguridad y Protección</field><field name="department_id" ref="dept_turno_seg_iii"/></record>
-        <record id="job_agente_seg_iii" model="hr.job"><field name="name">Agente de Seguridad y Protección</field><field name="department_id" ref="dept_turno_seg_iii"/></record>
-        <record id="job_jefe_turno_seg_vi" model="hr.job"><field name="name">Jefe Turno de Seguridad y Protección</field><field name="department_id" ref="dept_turno_seg_vi"/></record>
-        <record id="job_agente_seg_vi" model="hr.job"><field name="name">Agente de Seguridad y Protección</field><field name="department_id" ref="dept_turno_seg_vi"/></record>
+        <record id="job_jefe_turno_seg_i" model="hr.job">
+            <field name="name">Jefe Turno de Seguridad y Protección</field>
+            <field name="department_id" ref="dept_turno_seg_i"/>
+            <field name="code">TUR-SEG1-JEF</field>
+        </record>
+        <record id="job_agente_seg_i" model="hr.job">
+            <field name="name">Agente de Seguridad y Protección</field>
+            <field name="department_id" ref="dept_turno_seg_i"/>
+            <field name="code">TUR-SEG1-AGE</field>
+        </record>
+        <record id="job_jefe_turno_seg_ii" model="hr.job">
+            <field name="name">Jefe Turno de Seguridad y Protección</field>
+            <field name="department_id" ref="dept_turno_seg_ii"/>
+            <field name="code">TUR-SEG2-JEF</field>
+        </record>
+        <record id="job_agente_seg_ii" model="hr.job">
+            <field name="name">Agente de Seguridad y Protección</field>
+            <field name="department_id" ref="dept_turno_seg_ii"/>
+            <field name="code">TUR-SEG2-AGE</field>
+        </record>
+        <record id="job_jefe_turno_seg_iii" model="hr.job">
+            <field name="name">Jefe Turno de Seguridad y Protección</field>
+            <field name="department_id" ref="dept_turno_seg_iii"/>
+            <field name="code">TUR-SEG3-JEF</field>
+        </record>
+        <record id="job_agente_seg_iii" model="hr.job">
+            <field name="name">Agente de Seguridad y Protección</field>
+            <field name="department_id" ref="dept_turno_seg_iii"/>
+            <field name="code">TUR-SEG3-AGE</field>
+        </record>
+        <record id="job_jefe_turno_seg_vi" model="hr.job">
+            <field name="name">Jefe Turno de Seguridad y Protección</field>
+            <field name="department_id" ref="dept_turno_seg_vi"/>
+            <field name="code">TUR-SEG6-JEF</field>
+        </record>
+        <record id="job_agente_seg_vi" model="hr.job">
+            <field name="name">Agente de Seguridad y Protección</field>
+            <field name="department_id" ref="dept_turno_seg_vi"/>
+            <field name="code">TUR-SEG6-AGE</field>
+        </record>
 
     </data>
 </odoo>

@@ -186,7 +186,7 @@ class HrJob(models.Model):
         copy=False,
         readonly=False,
         index=True,
-        # required=True,
+        required=True,
         help='Unique position code. Used for bulk import and reporting.',
     )
     access_group_ids = fields.Many2many(
