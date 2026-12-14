@@ -136,25 +136,25 @@
             <field name="color">5</field>
         </record>
         <record id="dept_brigada_2_cig_i" model="hr.department">
-            <field name="name">Brigada No.2 de Producción de Cigarrillos TI</field>
+            <field name="name">Brigada No. 2 de Producción de Cigarrillos TI</field>
             <field name="parent_id" ref="dept_unidad_cigarrillos_i"/>
             <field name="code">BRIG-2-CIG1</field>
             <field name="color">5</field>
         </record>
         <record id="dept_brigada_3_cig_i" model="hr.department">
-            <field name="name">Brigada No.3 de Producción de Cigarrillos TI</field>
+            <field name="name">Brigada No. 3 de Producción de Cigarrillos TI</field>
             <field name="parent_id" ref="dept_unidad_cigarrillos_i"/>
             <field name="code">BRIG-3-CIG1</field>
             <field name="color">5</field>
         </record>
         <record id="dept_brigada_4_cig_i" model="hr.department">
-            <field name="name">Brigada No.4 de Producción de Cigarrillos TI</field>
+            <field name="name">Brigada No. 4 de Producción de Cigarrillos TI</field>
             <field name="parent_id" ref="dept_unidad_cigarrillos_i"/>
             <field name="code">BRIG-4-CIG1</field>
             <field name="color">5</field>
         </record>
         <record id="dept_brigada_5_cig_i" model="hr.department">
-            <field name="name">Brigada No.5 de Producción de Cigarrillos TI</field>
+            <field name="name">Brigada No. 5 de Producción de Cigarrillos TI</field>
             <field name="parent_id" ref="dept_unidad_cigarrillos_i"/>
             <field name="code">BRIG-5-CIG1</field>
             <field name="color">5</field>
@@ -172,25 +172,25 @@
             <field name="color">5</field>
         </record>
         <record id="dept_brigada_2_cig_ii" model="hr.department">
-            <field name="name">Brigada No.2 de Producción de Cigarrillos TII</field>
+            <field name="name">Brigada No. 2 de Producción de Cigarrillos TII</field>
             <field name="parent_id" ref="dept_unidad_cigarrillos_ii"/>
             <field name="code">BRIG-2-CIG2</field>
             <field name="color">5</field>
         </record>
         <record id="dept_brigada_3_cig_ii" model="hr.department">
-            <field name="name">Brigada No.3 de Producción de Cigarrillos TII</field>
+            <field name="name">Brigada No. 3 de Producción de Cigarrillos TII</field>
             <field name="parent_id" ref="dept_unidad_cigarrillos_ii"/>
             <field name="code">BRIG-3-CIG2</field>
             <field name="color">5</field>
         </record>
         <record id="dept_brigada_4_cig_ii" model="hr.department">
-            <field name="name">Brigada No.4 de Producción de Cigarrillos TII</field>
+            <field name="name">Brigada No. 4 de Producción de Cigarrillos TII</field>
             <field name="parent_id" ref="dept_unidad_cigarrillos_ii"/>
             <field name="code">BRIG-4-CIG2</field>
             <field name="color">5</field>
         </record>
         <record id="dept_brigada_5_cig_ii" model="hr.department">
-            <field name="name">Brigada No.5 de Producción de Cigarrillos TII</field>
+            <field name="name">Brigada No. 5 de Producción de Cigarrillos TII</field>
             <field name="parent_id" ref="dept_unidad_cigarrillos_ii"/>
             <field name="code">BRIG-5-CIG2</field>
             <field name="color">5</field>
@@ -253,7 +253,7 @@
         </record>
         <record id="dept_brigada_cocina" model="hr.department">
             <field name="name">Brigada Cocina Comedor</field>
-            <field name="parent_id" ref="dept_almacenes_cocina"/>
+            <field name="parent_id" ref="dept_area_cocina"/>
             <field name="code">BRIG-COC</field>
             <field name="color">6</field>
         </record>
@@ -277,7 +277,7 @@
         </record>
         <record id="dept_area_serv_generales" model="hr.department">
             <field name="name">Área de Servicios Generales</field>
-            <field name="parent_id" ref="dept_dir_logistica"/>
+            <field name="parent_id" ref="dept_transporte"/>
             <field name="code">AREA-GRAL</field>
             <field name="color">6</field>
         </record>
@@ -346,7 +346,7 @@
             <field name="color">8</field>
         </record>
         <record id="dept_grupo_video" model="hr.department">
-            <field name="name">Grupo de Sistemas de Video de Vigilancia</field>
+            <field name="name">Grupo de Sistemas de Video Vigilancia</field>
             <field name="parent_id" ref="dept_dir_seguridad"/>
             <field name="code">GRP-VID</field>
             <field name="color">8</field>
