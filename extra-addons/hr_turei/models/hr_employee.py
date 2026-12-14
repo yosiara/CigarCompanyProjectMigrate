@@ -42,7 +42,7 @@ class HrEmployee(models.Model):
             # 'tz': ('tz', 'tz'),
         }
 
-    def _sync_partner(self, e_vals: dict, p_vals: dict):
+    def _get_partner_vals(self, e_vals: dict, p_vals: dict):
         """ Sincronizar contacto """
         sync_vals = {}
 
@@ -62,12 +62,12 @@ class HrEmployee(models.Model):
         
         return sync_vals
 
-    def _sync_fields_to_partner(self, vals: dict):
+    def _sync_partner(self, vals: dict):
         for employee in self:
             partner = employee.work_contact_id
             if partner:
                 p_vals = partner.read(employee.READ_PARTNER_FIELDS)[0]
-                sync_vals = employee._sync_partner(vals, p_vals)
+                sync_vals = employee._get_partner_vals(vals, p_vals)
                 if sync_vals:
                     partner.write(sync_vals)
 
@@ -195,7 +195,7 @@ class HrEmployee(models.Model):
         employees = super().create(vals_list)
 
         # Contact synchronization
-        employees.sudo()._sync_fields_to_partner(vals)
+        employees.sudo()._sync_partner(vals)
         
         return employees
 
@@ -227,19 +227,9 @@ class HrEmployee(models.Model):
 
         # Contact synchronization
         if any(field in vals for field in self.READ_FIELDS):
-            self.sudo()._sync_fields_to_partner(vals)
+            self.sudo()._sync_partner(vals)
 
         return res
-
-    # -------------------------------------------------------------------------
-    # ONCHANGE
-    # -------------------------------------------------------------------------
-    # @api.onchange('registration_number')
-    # def _onchange_registration_number(self):
-    #     image_1920 = self._get_photo_from_documents(registration_number=self.registration_number)
-    #     if image_1920 != self.image_1920:
-    #         self.image_1920 = image_1920
-
 
     # -------------------------------------------------------------------------
     # Calculate image from dms
@@ -252,7 +242,7 @@ class HrEmployee(models.Model):
     def _get_photo_directory(self):
         """Devuelve la carpeta de fotos del DMS o un recordset vacío."""
         return self.env.ref(
-            'tu_modulo.dms_directory_employee_photos',
+            'hr_turei.dms_directory_employee_photos',
             raise_if_not_found=False,
         )
 
@@ -280,13 +270,13 @@ class HrEmployee(models.Model):
     def _compute_image_from_dms(self):
         for emp in self:
             doc = emp._get_dms_photo()
-            emp.image_1920 = doc.content if doc else False
+            emp.image_1920 = doc.image_1920 if doc else False
 
     def _sync_photo_from_dms(self):
         """Fuerza la sincronización desde el DMS. Llamable desde cualquier sitio."""
         for emp in self:
             doc = emp._get_dms_photo()
-            emp.image_1920 = doc.content if doc else False
+            emp.image_1920 = doc.image_1920 if doc else False
 
     @api.model
     def _sync_photo_by_registration_number(self, registration_number):
