@@ -238,6 +238,31 @@ class HrEmployee(models.Model):
         compute='_compute_image_from_dms',
         store=True,
     )
+    has_real_photo = fields.Boolean(
+        string='Has Real Photo',
+        compute='_compute_has_real_photo',
+        store=True,
+    )
+
+    @api.depends('image_1920')
+    def _compute_has_real_photo(self):
+        for emp in self:
+            if not emp.image_1920:
+                emp.has_real_photo = False
+                continue
+            
+            # Buscamos el adjunto asociado al campo image_1920 de este empleado
+            attachment = self.env['ir.attachment'].sudo().search([
+                ('res_model', '=', 'hr.employee'),
+                ('res_id', '=', emp.id),
+                ('res_field', '=', 'image_1920'),
+            ], limit=1)
+
+            if not attachment:
+                emp.has_real_photo = False
+            else:
+                # Si el mimetype es SVG, es el avatar generado (no foto real)
+                emp.has_real_photo = attachment.mimetype != 'image/svg+xml'
 
     def _get_photo_directory(self):
         """Devuelve la carpeta de fotos del DMS o un recordset vacío."""
