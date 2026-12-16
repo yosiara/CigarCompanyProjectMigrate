@@ -1360,8 +1360,8 @@ msgstr "No se puede enviar un plan sin líneas."
 
 #. module: hr_turei
 #: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_job_form_inherit_annex14
-msgid "e.g. DG-001, LOG-005, PROD-B1-012."
-msgstr "p. ej. DG-001, LOG-005, PROD-B1-012."
+msgid "e.g. DIR-GEN-DIR, DPT-LOG-ESP-A, GRP-INF-ESP-B."
+msgstr "p. ej. DIR-GEN-DIR, DPT-LOG-ESP-A, GRP-INF-ESP-B."
 
 #. module: hr_turei
 #. odoo-python

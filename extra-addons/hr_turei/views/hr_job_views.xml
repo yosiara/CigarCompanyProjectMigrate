@@ -13,7 +13,7 @@
                 <div class="oe_title">
                     <label for="code"/>
                     <h2>
-                        <field name="code" placeholder="e.g. DG-001, LOG-005, PROD-B1-012."/>
+                        <field name="code" placeholder="e.g. DIR-GEN-DIR, DPT-LOG-ESP-A, GRP-INF-ESP-B."/>
                     </h2>
                 </div>
             </xpath>

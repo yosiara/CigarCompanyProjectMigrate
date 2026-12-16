@@ -160,7 +160,7 @@ class HrJob(models.Model):
     def _generate_code(self):
         """
         Genera un código con prefijo del departamento y secuencia de 3 dígitos.
-        Ej: DG-001, LOG-005, PROD-B1-012.
+        Ej: DIR-GEN-DIR, DPT-LOG-ESP-A, GRP-INF-ESP-B.
         Si no hay departamento, usa 'GEN'.
         """
         self.ensure_one()

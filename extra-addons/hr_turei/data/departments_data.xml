@@ -204,7 +204,7 @@
             <field name="color">6</field>
         </record>
         <record id="dept_logistica" model="hr.department">
-            <field name="name">Departamento Logística</field>
+            <field name="name">Departamento de Logística</field>
             <field name="parent_id" ref="dept_dir_logistica"/>
             <field name="code">DPT-LOG</field>
             <field name="color">6</field>
@@ -359,25 +359,25 @@
         </record>
         <record id="dept_turno_seg_i" model="hr.department">
             <field name="name">Turno Seguridad y Protección I</field>
-            <field name="parent_id" ref="dept_dir_seguridad"/>
+            <field name="parent_id" ref="dept_grupo_seguridad"/>
             <field name="code">TUR-SEG1</field>
             <field name="color">8</field>
         </record>
         <record id="dept_turno_seg_ii" model="hr.department">
             <field name="name">Turno Seguridad y Protección II</field>
-            <field name="parent_id" ref="dept_dir_seguridad"/>
+            <field name="parent_id" ref="dept_grupo_seguridad"/>
             <field name="code">TUR-SEG2</field>
             <field name="color">8</field>
         </record>
         <record id="dept_turno_seg_iii" model="hr.department">
             <field name="name">Turno Seguridad y Protección III</field>
-            <field name="parent_id" ref="dept_dir_seguridad"/>
+            <field name="parent_id" ref="dept_grupo_seguridad"/>
             <field name="code">TUR-SEG3</field>
             <field name="color">8</field>
         </record>
         <record id="dept_turno_seg_vi" model="hr.department">
             <field name="name">Turno Seguridad y Protección VI</field>
-            <field name="parent_id" ref="dept_dir_seguridad"/>
+            <field name="parent_id" ref="dept_grupo_seguridad"/>
             <field name="code">TUR-SEG6</field>
             <field name="color">8</field>
         </record>

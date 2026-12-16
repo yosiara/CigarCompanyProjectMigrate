@@ -45,6 +45,16 @@
             <field name="department_id" ref="dept_dir_contabilidad"/>
             <field name="code">DIR-CONT-ESP-B</field>
         </record>
+        <record id="job_tec_serv_social_contabilidad" model="hr.job">
+            <field name="name">Técnico en Servicio Social</field>
+            <field name="department_id" ref="dept_dir_contabilidad"/>
+            <field name="code">DIR-CONT-TEC-SERV-SOC</field>
+        </record>
+        <record id="job_esp_ges_economica_contabilidad" model="hr.job">
+            <field name="name">Especialista "B" en Gestión Económica</field>
+            <field name="department_id" ref="dept_dir_contabilidad"/>
+            <field name="code">DIR-CONT-ESP-GES-ECO</field>
+        </record>
         <record id="job_esp_b_econ_plan_ep" model="hr.job">
             <field name="name">Especialista "B" en Gestión Económica (EP)</field>
             <field name="department_id" ref="dept_grupo_planificacion"/>
@@ -109,6 +119,11 @@
             <field name="department_id" ref="dept_dir_tecnica_desarrollo"/>
             <field name="code">DIR-TEC-DIR</field>
         </record>
+        <record id="job_tec_serv_social_tecnica_desarrollo" model="hr.job">
+            <field name="name">Técnico en Servicio Social</field>
+            <field name="department_id" ref="dept_dir_tecnica_desarrollo"/>
+            <field name="code">DIR-TEC-TEC-SERV-SOC</field>
+        </record>
         <record id="job_esp_b_calidad_ep" model="hr.job">
             <field name="name">Especialista "B" en Gestión de la Calidad (EP)</field>
             <field name="department_id" ref="dept_grupo_calidad"/>
@@ -168,6 +183,21 @@
             <field name="department_id" ref="dept_dir_produccion_cigarrillos"/>
             <field name="code">DIR-PROD-DIR</field>
         </record>
+        <record id="job_estudiante_produccion_cigarrillos" model="hr.job">
+            <field name="name">Estudiante</field>
+            <field name="department_id" ref="dept_dir_produccion_cigarrillos"/>
+            <field name="code">DIR-PROD-EST</field>
+        </record>
+        <record id="job_ayudante_produccion_cigarrillos" model="hr.job">
+            <field name="name">Ayudante</field>
+            <field name="department_id" ref="dept_dir_produccion_cigarrillos"/>
+            <field name="code">DIR-PROD-AYU</field>
+        </record>
+        <record id="job_op_agro_esp_produccion_cigarrillos" model="hr.job">
+            <field name="name">Operario Agroindustrial Especializado</field>
+            <field name="department_id" ref="dept_dir_produccion_cigarrillos"/>
+            <field name="code">DIR-PROD-OP-ESP</field>
+        </record>
         <record id="job_tecnologo_a_proc_ep_2" model="hr.job">
             <field name="name">Tecnólogo "A" de Procesos Industriales (EP)</field>
             <field name="department_id" ref="dept_gestion_tecnologica"/>
@@ -189,6 +219,11 @@
             <field name="department_id" ref="dept_brigada_tabaco"/>
             <field name="code">BRIG-TAB-OP-ESP</field>
         </record>
+        <record id="job_op_agro_esp_tabaco_jb" model="hr.job">
+            <field name="name">Operario Agroindustrial Especializado (JB)</field>
+            <field name="department_id" ref="dept_brigada_tabaco"/>
+            <field name="code">BRIG-TAB-OP-JB</field>
+        </record>
         <record id="job_ayudante_tabaco" model="hr.job">
             <field name="name">Ayudante</field>
             <field name="department_id" ref="dept_brigada_tabaco"/>
@@ -207,7 +242,7 @@
             <field name="code">UNID-HEB1-ESP-B</field>
         </record>
         <record id="job_op_agro_esp_hebra_i" model="hr.job">
-            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="name">Operario Agroindustrial Especializado</field>
             <field name="department_id" ref="dept_unidad_hebra_i"/>
             <field name="code">UNID-HEB1-OP-ESP</field>
         </record>
@@ -229,7 +264,7 @@
             <field name="code">UNID-HEB2-ESP-B</field>
         </record>
         <record id="job_op_agro_esp_hebra_ii" model="hr.job">
-            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="name">Operario Agroindustrial Especializado</field>
             <field name="department_id" ref="dept_unidad_hebra_ii"/>
             <field name="code">UNID-HEB2-OP-ESP</field>
         </record>
@@ -252,12 +287,12 @@
         </record>
         
         <record id="job_op_agro_jb_abast_ti" model="hr.job">
-            <field name="name">Operario Agroindustrial especializado (JB)</field>
+            <field name="name">Operario Agroindustrial Especializado (JB)</field>
             <field name="department_id" ref="dept_brigada_abast_ti"/>
             <field name="code">BRIG-ABAS1-OP-JB</field>
         </record>
         <record id="job_op_agro_esp_abast_ti" model="hr.job">
-            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="name">Operario Agroindustrial Especializado</field>
             <field name="department_id" ref="dept_brigada_abast_ti"/>
             <field name="code">BRIG-ABAS1-OP-ESP</field>
         </record>
@@ -269,52 +304,52 @@
 
         <!-- Brigadas 1 al 5 TI -->
         <record id="job_op_agro_jb_b1_i" model="hr.job">
-            <field name="name">Operario Agroindustrial especializado (JB)</field>
+            <field name="name">Operario Agroindustrial Especializado (JB)</field>
             <field name="department_id" ref="dept_brigada_1_cig_i"/>
             <field name="code">BRIG-1-CIG1-OP-JB</field>
         </record>
         <record id="job_op_agro_esp_b1_i" model="hr.job">
-            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="name">Operario Agroindustrial Especializado</field>
             <field name="department_id" ref="dept_brigada_1_cig_i"/>
             <field name="code">BRIG-1-CIG1-OP-ESP</field>
         </record>
         <record id="job_op_agro_jb_b2_i" model="hr.job">
-            <field name="name">Operario Agroindustrial especializado (JB)</field>
+            <field name="name">Operario Agroindustrial Especializado (JB)</field>
             <field name="department_id" ref="dept_brigada_2_cig_i"/>
             <field name="code">BRIG-2-CIG1-OP-JB</field>
         </record>
         <record id="job_op_agro_esp_b2_i" model="hr.job">
-            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="name">Operario Agroindustrial Especializado</field>
             <field name="department_id" ref="dept_brigada_2_cig_i"/>
             <field name="code">BRIG-2-CIG1-OP-ESP</field>
         </record>
         <record id="job_op_agro_jb_b3_i" model="hr.job">
-            <field name="name">Operario Agroindustrial especializado (JB)</field>
+            <field name="name">Operario Agroindustrial Especializado (JB)</field>
             <field name="department_id" ref="dept_brigada_3_cig_i"/>
             <field name="code">BRIG-3-CIG1-OP-JB</field>
         </record>
         <record id="job_op_agro_esp_b3_i" model="hr.job">
-            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="name">Operario Agroindustrial Especializado</field>
             <field name="department_id" ref="dept_brigada_3_cig_i"/>
             <field name="code">BRIG-3-CIG1-OP-ESP</field>
         </record>
         <record id="job_op_agro_jb_b4_i" model="hr.job">
-            <field name="name">Operario Agroindustrial especializado (JB)</field>
+            <field name="name">Operario Agroindustrial Especializado (JB)</field>
             <field name="department_id" ref="dept_brigada_4_cig_i"/>
             <field name="code">BRIG-4-CIG1-OP-JB</field>
         </record>
         <record id="job_op_agro_esp_b4_i" model="hr.job">
-            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="name">Operario Agroindustrial Especializado</field>
             <field name="department_id" ref="dept_brigada_4_cig_i"/>
             <field name="code">BRIG-4-CIG1-OP-ESP</field>
         </record>
         <record id="job_op_agro_jb_b5_i" model="hr.job">
-            <field name="name">Operario Agroindustrial especializado (JB)</field>
+            <field name="name">Operario Agroindustrial Especializado (JB)</field>
             <field name="department_id" ref="dept_brigada_5_cig_i"/>
             <field name="code">BRIG-5-CIG1-OP-JB</field>
         </record>
         <record id="job_op_agro_esp_b5_i" model="hr.job">
-            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="name">Operario Agroindustrial Especializado</field>
             <field name="department_id" ref="dept_brigada_5_cig_i"/>
             <field name="code">BRIG-5-CIG1-OP-ESP</field>
         </record>
@@ -332,12 +367,12 @@
         </record>
         
         <record id="job_op_agro_jb_abast_tii" model="hr.job">
-            <field name="name">Operario Agroindustrial especializado (JB)</field>
+            <field name="name">Operario Agroindustrial Especializado (JB)</field>
             <field name="department_id" ref="dept_brigada_abast_tii"/>
             <field name="code">BRIG-ABAS2-OP-JB</field>
         </record>
         <record id="job_op_agro_esp_abast_tii" model="hr.job">
-            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="name">Operario Agroindustrial Especializado</field>
             <field name="department_id" ref="dept_brigada_abast_tii"/>
             <field name="code">BRIG-ABAS2-OP-ESP</field>
         </record>
@@ -349,52 +384,52 @@
 
         <!-- Brigadas 1 al 5 TII -->
         <record id="job_op_agro_jb_b1_ii" model="hr.job">
-            <field name="name">Operario Agroindustrial especializado (JB)</field>
+            <field name="name">Operario Agroindustrial Especializado (JB)</field>
             <field name="department_id" ref="dept_brigada_1_cig_ii"/>
             <field name="code">BRIG-1-CIG2-OP-JB</field>
         </record>
         <record id="job_op_agro_esp_b1_ii" model="hr.job">
-            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="name">Operario Agroindustrial Especializado</field>
             <field name="department_id" ref="dept_brigada_1_cig_ii"/>
             <field name="code">BRIG-1-CIG2-OP-ESP</field>
         </record>
         <record id="job_op_agro_jb_b2_ii" model="hr.job">
-            <field name="name">Operario Agroindustrial especializado (JB)</field>
+            <field name="name">Operario Agroindustrial Especializado (JB)</field>
             <field name="department_id" ref="dept_brigada_2_cig_ii"/>
             <field name="code">BRIG-2-CIG2-OP-JB</field>
         </record>
         <record id="job_op_agro_esp_b2_ii" model="hr.job">
-            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="name">Operario Agroindustrial Especializado</field>
             <field name="department_id" ref="dept_brigada_2_cig_ii"/>
             <field name="code">BRIG-2-CIG2-OP-ESP</field>
         </record>
         <record id="job_op_agro_jb_b3_ii" model="hr.job">
-            <field name="name">Operario Agroindustrial especializado (JB)</field>
+            <field name="name">Operario Agroindustrial Especializado (JB)</field>
             <field name="department_id" ref="dept_brigada_3_cig_ii"/>
             <field name="code">BRIG-3-CIG2-OP-JB</field>
         </record>
         <record id="job_op_agro_esp_b3_ii" model="hr.job">
-            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="name">Operario Agroindustrial Especializado</field>
             <field name="department_id" ref="dept_brigada_3_cig_ii"/>
             <field name="code">BRIG-3-CIG2-OP-ESP</field>
         </record>
         <record id="job_op_agro_jb_b4_ii" model="hr.job">
-            <field name="name">Operario Agroindustrial especializado (JB)</field>
+            <field name="name">Operario Agroindustrial Especializado (JB)</field>
             <field name="department_id" ref="dept_brigada_4_cig_ii"/>
             <field name="code">BRIG-4-CIG2-OP-JB</field>
         </record>
         <record id="job_op_agro_esp_b4_ii" model="hr.job">
-            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="name">Operario Agroindustrial Especializado</field>
             <field name="department_id" ref="dept_brigada_4_cig_ii"/>
             <field name="code">BRIG-4-CIG2-OP-ESP</field>
         </record>
         <record id="job_op_agro_jb_b5_ii" model="hr.job">
-            <field name="name">Operario Agroindustrial especializado (JB)</field>
+            <field name="name">Operario Agroindustrial Especializado (JB)</field>
             <field name="department_id" ref="dept_brigada_5_cig_ii"/>
             <field name="code">BRIG-5-CIG2-OP-JB</field>
         </record>
         <record id="job_op_agro_esp_b5_ii" model="hr.job">
-            <field name="name">Operario Agroindustrial especializado</field>
+            <field name="name">Operario Agroindustrial Especializado</field>
             <field name="department_id" ref="dept_brigada_5_cig_ii"/>
             <field name="code">BRIG-5-CIG2-OP-ESP</field>
         </record>
@@ -411,15 +446,15 @@
             <field name="department_id" ref="dept_logistica"/>
             <field name="code">DPT-LOG-JEF</field>
         </record>
-        <record id="job_esp_a_abast" model="hr.job">
+        <record id="job_esp_a_abast_logistica" model="hr.job">
             <field name="name">Especialista "A" en Abastecimiento Técnico Material</field>
             <field name="department_id" ref="dept_logistica"/>
             <field name="code">DPT-LOG-ESP-A</field>
         </record>
-        <record id="job_esp_b_abast" model="hr.job">
+        <record id="job_esp_b_abast_logistica" model="hr.job">
             <field name="name">Especialista "B" en Abastecimiento Técnico Material</field>
             <field name="department_id" ref="dept_logistica"/>
-            <field name="code">DPT-LOG-ESP-ABAST</field>
+            <field name="code">DPT-LOG-ESP-B</field>
         </record>
         <record id="job_esp_b_gest_com" model="hr.job">
             <field name="name">Especialista "B" en Gestión Comercial</field>
@@ -530,9 +565,14 @@
             <field name="department_id" ref="dept_area_cocina"/>
             <field name="code">AREA-COC-ENC</field>
         </record>
+        <record id="job_dep_d_gastronomia_area_cocina" model="hr.job">
+            <field name="name">Dependiente Integral "D" de Gastronomía</field>
+            <field name="department_id" ref="dept_area_cocina"/>
+            <field name="code">AREA-COC-DEP-D</field>
+        </record>
         
         <record id="job_cocinero_int_c_jefe" model="hr.job">
-            <field name="name">Cocinero Integral "C" (Jefe Brigada)</field>
+            <field name="name">Cocinero Integral "C" (JB)</field>
             <field name="department_id" ref="dept_brigada_cocina"/>
             <field name="code">BRIG-COC-COC-JEF</field>
         </record>
@@ -541,7 +581,7 @@
             <field name="department_id" ref="dept_brigada_cocina"/>
             <field name="code">BRIG-COC-COC-C</field>
         </record>
-        <record id="job_dep_int_d_gastronomia" model="hr.job">
+        <record id="job_dep_d_gastronomia_brigada_cocina" model="hr.job">
             <field name="name">Dependiente Integral "D" de Gastronomía</field>
             <field name="department_id" ref="dept_brigada_cocina"/>
             <field name="code">BRIG-COC-DEP-D</field>
@@ -569,7 +609,7 @@
             <field name="code">AREA-SERV-JEF</field>
         </record>
         <record id="job_esp_c_integral" model="hr.job">
-            <field name="name">Especialista "C" Integral para las actividades agroindustrial y forestal.</field>
+            <field name="name">Especialista "C" Integral para las Actividades Agroindustrial y Forestal</field>
             <field name="department_id" ref="dept_area_serv_internos"/>
             <field name="code">AREA-SERV-ESP-C</field>
         </record>
@@ -577,6 +617,11 @@
             <field name="name">Auxiliar General Operativo de Servicios</field>
             <field name="department_id" ref="dept_area_serv_internos"/>
             <field name="code">AREA-SERV-AUX-OP</field>
+        </record>
+        <record id="job_aux_esp_op_serv" model="hr.job">
+            <field name="name">Auxiliar Especial Operativo de Servicios</field>
+            <field name="department_id" ref="dept_area_serv_internos"/>
+            <field name="code">AREA-SERV-ESP-OP</field>
         </record>
         <record id="job_jardinero" model="hr.job">
             <field name="name">Jardinero</field>
@@ -641,13 +686,13 @@
             <field name="department_id" ref="dept_transporte"/>
             <field name="code">DPT-TRANS-PAL-A</field>
         </record>
-        <record id="job_electricista_mant_a" model="hr.job">
-            <field name="name">Electricista de Mantenimiento "A"</field>
+        <record id="job_electricista_a_mant" model="hr.job">
+            <field name="name">Electricista "A" de Mantenimiento</field>
             <field name="department_id" ref="dept_transporte"/>
             <field name="code">DPT-TRANS-ELE-MANT</field>
         </record>
         <record id="job_chofer_a" model="hr.job">
-            <field name="name">Chófer "A"</field>
+            <field name="name">Chofer "A"</field>
             <field name="department_id" ref="dept_transporte"/>
             <field name="code">DPT-TRANS-CHOF-A</field>
         </record>
@@ -661,7 +706,7 @@
             <field name="department_id" ref="dept_transporte"/>
             <field name="code">DPT-TRANS-OP-EQ</field>
         </record>
-        <record id="job_chofer_c_trans" model="hr.job">
+        <record id="job_chofer_c" model="hr.job">
             <field name="name">Chofer "C"</field>
             <field name="department_id" ref="dept_transporte"/>
             <field name="code">DPT-TRANS-CHOF-C</field>
@@ -680,6 +725,11 @@
             <field name="name">Chofer "D"</field>
             <field name="department_id" ref="dept_transporte"/>
             <field name="code">DPT-TRANS-CHOF-D</field>
+        </record>
+        <record id="job_panolero_a_transporte" model="hr.job">
+            <field name="name">Pañolero "A"</field>
+            <field name="department_id" ref="dept_transporte"/>
+            <field name="code">DPT-TRANS-PAN-A</field>
         </record>
 
         <!-- Servicios Generales -->
@@ -704,6 +754,11 @@
             <field name="name">Especialista "A" en obras de Arquitectura Industriales</field>
             <field name="department_id" ref="dept_dir_serv_tecnicos"/>
             <field name="code">DIR-ST-ESP-A</field>
+        </record>
+        <record id="job_tec_serv_social_serv_tecnicos" model="hr.job">
+            <field name="name">Técnico en Servicio Social</field>
+            <field name="department_id" ref="dept_dir_serv_tecnicos"/>
+            <field name="code">DIR-ST-TEC-SERV-SOC</field>
         </record>
         
         <record id="job_esp_a_mant_ep_tec" model="hr.job">
@@ -767,10 +822,15 @@
             <field name="department_id" ref="dept_grupo_ingenieria"/>
             <field name="code">GRP-ING-OP-COM</field>
         </record>
-        <record id="job_panolero" model="hr.job">
+        <record id="job_panolero_ingenieria" model="hr.job">
             <field name="name">Pañolero</field>
             <field name="department_id" ref="dept_grupo_ingenieria"/>
             <field name="code">GRP-ING-PAN</field>
+        </record>
+        <record id="job_panolero_a_ingenieria" model="hr.job">
+            <field name="name">Pañolero "A"</field>
+            <field name="department_id" ref="dept_grupo_ingenieria"/>
+            <field name="code">GRP-ING-PAN-A</field>
         </record>
 
         <record id="job_esp_a_mant_ep_prev" model="hr.job">
@@ -782,6 +842,21 @@
             <field name="name">Especialista "A" en Mantenimiento Industrial</field>
             <field name="department_id" ref="dept_grupo_mant_prev"/>
             <field name="code">GRP-MPREV-ESP-A</field>
+        </record>
+        <record id="job_tec_serv_social_mant_prev" model="hr.job">
+            <field name="name">Técnico en Servicio Social</field>
+            <field name="department_id" ref="dept_grupo_mant_prev"/>
+            <field name="code">GRP-MPREV-TEC-SERV-SOC</field>
+        </record>
+        <record id="job_estudiante_mant_prev" model="hr.job">
+            <field name="name">Estudiante</field>
+            <field name="department_id" ref="dept_grupo_mant_prev"/>
+            <field name="code">GRP-MPREV-EST</field>
+        </record>
+        <record id="job_panolero_mant_prev" model="hr.job">
+            <field name="name">Pañolero</field>
+            <field name="department_id" ref="dept_grupo_mant_prev"/>
+            <field name="code">GRP-MPREV-PAN</field>
         </record>
 
         <record id="job_esp_a_mant_ep_hebra" model="hr.job">
@@ -809,6 +884,11 @@
             <field name="department_id" ref="dept_grupo_mant_hebra"/>
             <field name="code">GRP-MHEB-AYU</field>
         </record>
+        <record id="job_panolero_a_hebra_mant" model="hr.job">
+            <field name="name">Pañolero "A"</field>
+            <field name="department_id" ref="dept_grupo_mant_hebra"/>
+            <field name="code">GRP-MHEB-PAN-A</field>
+        </record>
 
         <record id="job_esp_a_mant_ep_cig_i" model="hr.job">
             <field name="name">Especialista "A" en Mantenimiento Industrial (EP)</field>
@@ -825,6 +905,11 @@
             <field name="department_id" ref="dept_grupo_mant_cig_i"/>
             <field name="code">GRP-MCIG1-ESP-B</field>
         </record>
+        <record id="job_tec_serv_social_mant_cig_i" model="hr.job">
+            <field name="name">Técnico en Servicio Social</field>
+            <field name="department_id" ref="dept_grupo_mant_cig_i"/>
+            <field name="code">GRP-MCIG1-TEC-SERV-SOC</field>
+        </record>
 
         <record id="job_esp_a_mant_ep_cig_ii" model="hr.job">
             <field name="name">Especialista "A" en Mantenimiento Industrial (EP)</field>
@@ -840,6 +925,11 @@
             <field name="name">Especialista "B" en Mantenimiento Industrial</field>
             <field name="department_id" ref="dept_grupo_mant_cig_ii"/>
             <field name="code">GRP-MCIG2-ESP-B</field>
+        </record>
+        <record id="job_esp_a_aba_mant_cig_ii" model="hr.job">
+            <field name="name">Especialista "A" en Abastecimiento Técnico Material</field>
+            <field name="department_id" ref="dept_grupo_mant_cig_ii"/>
+            <field name="code">GRP-MCIG2-ESP-A-ABA</field>
         </record>
 
         <record id="job_esp_a_autom_ep" model="hr.job">
@@ -861,6 +951,11 @@
             <field name="name">Operario de Solinera</field>
             <field name="department_id" ref="dept_grupo_mant_electronico"/>
             <field name="code">GRP-MELEC-OP</field>
+        </record>
+        <record id="job_op_carga_solar" model="hr.job">
+            <field name="name">Operador de Carga Solar</field>
+            <field name="department_id" ref="dept_grupo_mant_electronico"/>
+            <field name="code">GRP-MELEC-OP-CAR-SOL</field>
         </record>
 
         <record id="job_jefe_taller_mant" model="hr.job">
@@ -884,7 +979,7 @@
             <field name="code">TAL-MANT-CAR-A</field>
         </record>
         <record id="job_op_gral_mant" model="hr.job">
-            <field name="name">Operador general de Mantenimiento y Reparación</field>
+            <field name="name">Operador General de Mantenimiento y Reparación</field>
             <field name="department_id" ref="dept_taller_mant_general"/>
             <field name="code">TAL-MANT-OP</field>
         </record>
@@ -922,12 +1017,12 @@
         </record>
         
         <record id="job_tec_video_ep" model="hr.job">
-            <field name="name">Técnico en sistemas de video de vigilancia (EP)</field>
+            <field name="name">Técnico en Sistemas de Video Vigilancia (EP)</field>
             <field name="department_id" ref="dept_grupo_video"/>
             <field name="code">GRP-VID-TEC-EP</field>
         </record>
         <record id="job_tec_video" model="hr.job">
-            <field name="name">Técnico en sistemas de video de vigilancia</field>
+            <field name="name">Técnico en Sistemas de Video Vigilancia</field>
             <field name="department_id" ref="dept_grupo_video"/>
             <field name="code">GRP-VID-TEC</field>
         </record>
@@ -937,10 +1032,20 @@
             <field name="department_id" ref="dept_grupo_seguridad"/>
             <field name="code">GRP-SEG-JEF</field>
         </record>
+        <record id="job_jefe_turno_seg" model="hr.job">
+            <field name="name">Jefe Turno de Seguridad y Protección</field>
+            <field name="department_id" ref="dept_grupo_seguridad"/>
+            <field name="code">GRP-SEG-JEF-TURNO</field>
+        </record>
         <record id="job_analista_a_agro" model="hr.job">
             <field name="name">Analista "A" Agroindustrial</field>
             <field name="department_id" ref="dept_grupo_seguridad"/>
             <field name="code">GRP-SEG-ANA-A</field>
+        </record>
+        <record id="job_agente_grupo_seguridad" model="hr.job">
+            <field name="name">Agente de Seguridad y Protección</field>
+            <field name="department_id" ref="dept_grupo_seguridad"/>
+            <field name="code">GRP-SEG-AGE-SEG</field>
         </record>
 
         <!-- Turnos de Seguridad -->
