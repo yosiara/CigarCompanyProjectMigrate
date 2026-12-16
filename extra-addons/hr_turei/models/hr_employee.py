@@ -71,80 +71,6 @@ class HrEmployee(models.Model):
                 if sync_vals:
                     partner.write(sync_vals)
 
-    def _action_prepare_data(self):
-        """
-        Sincronización completa:
-        1. Asignar foto desde documentos
-        2. Configurar idioma y zona horaria
-        3. Vincular usuarios
-        4. Sincronizar datos con partners
-        """
-        _logger.info('========== INICIANDO SINCRONIZACIÓN DE EMPLEADOS ==========')
-        
-        employees = self.search([])
-        users = self.user_id.search([])
-        users_list = list(users)
-
-        success_count = 0
-        error_count = 0
-
-        for employee in employees:
-            try:
-                _logger.info(f"-->> Procesando empleado: {employee.name} (Código: {employee.registration_number or 'Sin código'})")
-
-                e_vals = employee.read(employee.READ_FIELDS)[0]
-                update_vals = {}
-
-                # 1. Asignar foto desde documentos
-                # image_1920 = self._get_photo_from_documents(registration_number=employee.registration_number)
-                # if image_1920 != employee.image_1920:
-                #     update_vals['image_1920'] = image_1920
-                #     _logger.info(f'---->> Foto actualizada')
-
-                # 2. Configuración regional específica para Cuba
-                if employee.lang != 'es_ES':
-                    update_vals['lang'] = 'es_ES'
-                    _logger.info(f'---->> Idioma actualizado a Spanish/Español')
-                if employee.tz != 'America/Havana':
-                    update_vals['tz'] = 'America/Havana'
-                    _logger.info(f'---->> Zona horaria actualizada a America/Havana')
-                
-                # 3. Vincular usuario si tiene email y no tiene usuario asignado
-                if employee.work_email and not employee.user_id:
-                    username = employee.work_email.split('@')[0].lower()
-                    for i, user in enumerate(users_list):
-                        if user.login == username:
-                            update_vals['user_id'] = user.id
-                            _logger.info(f'--->> Usuario vinculado: {user.login}')
-                            del users_list[i]
-                            break
-                
-                if update_vals:
-                    employee.write(update_vals)
-                    e_vals.update(update_vals)
-                
-                # 4. Sincronizar datos con el partner
-                partner = employee.work_contact_id
-                p_vals = partner.read(employee.READ_PARTNER_FIELDS)[0]
-                sync_partner = employee._sync_partner(e_vals, p_vals)
-                
-                if sync_partner:
-                    partner.write(sync_partner)
-                    _logger.info(f'---->> Contacto sincronizado')
-
-                success_count += 1
-
-            except Exception as e:
-                error_count += 1
-                _logger.error(f'ERROR procesando empleado {employee.name}: {str(e)}')
-
-        # Resumen final
-        _logger.info('========== SINCRONIZACIÓN COMPLETADA ==========')
-        _logger.info(f'Empleados procesados: {success_count}')
-        _logger.info(f'Errores: {error_count}')
-
-        return
-
     # -------------------------------------------------------------------------
     # OVERRIDE
     # -------------------------------------------------------------------------
@@ -312,3 +238,80 @@ class HrEmployee(models.Model):
         if employee:
             employee._sync_photo_from_dms()
         return employee
+
+    # -------------------------------------------------------------------------
+    # Prepare Data
+    # -------------------------------------------------------------------------
+    def _action_prepare_data(self):
+        """
+        Sincronización completa:
+        1. Asignar foto desde documentos
+        2. Configurar idioma y zona horaria
+        3. Vincular usuarios
+        4. Sincronizar datos con partners
+        """
+        _logger.info('========== INICIANDO SINCRONIZACIÓN DE EMPLEADOS ==========')
+        
+        employees = self.search([])
+        users = self.user_id.search([])
+        users_list = list(users)
+
+        success_count = 0
+        error_count = 0
+
+        for employee in employees:
+            try:
+                _logger.info(f"-->> Procesando empleado: {employee.name} (Código: {employee.registration_number or 'Sin código'})")
+
+                e_vals = employee.read(employee.READ_FIELDS)[0]
+                update_vals = {}
+
+                # 1. Asignar foto desde documentos
+                # image_1920 = self._get_photo_from_documents(registration_number=employee.registration_number)
+                # if image_1920 != employee.image_1920:
+                #     update_vals['image_1920'] = image_1920
+                #     _logger.info(f'---->> Foto actualizada')
+
+                # 2. Configuración regional específica para Cuba
+                if employee.lang != 'es_ES':
+                    update_vals['lang'] = 'es_ES'
+                    _logger.info(f'---->> Idioma actualizado a Spanish/Español')
+                if employee.tz != 'America/Havana':
+                    update_vals['tz'] = 'America/Havana'
+                    _logger.info(f'---->> Zona horaria actualizada a America/Havana')
+                
+                # 3. Vincular usuario si tiene email y no tiene usuario asignado
+                if employee.work_email and not employee.user_id:
+                    username = employee.work_email.split('@')[0].lower()
+                    for i, user in enumerate(users_list):
+                        if user.login == username:
+                            update_vals['user_id'] = user.id
+                            _logger.info(f'--->> Usuario vinculado: {user.login}')
+                            del users_list[i]
+                            break
+                
+                if update_vals:
+                    employee.write(update_vals)
+                    e_vals.update(update_vals)
+                
+                # 4. Sincronizar datos con el partner
+                partner = employee.work_contact_id
+                p_vals = partner.read(employee.READ_PARTNER_FIELDS)[0]
+                sync_partner = employee._get_partner_vals(e_vals, p_vals)
+                
+                if sync_partner:
+                    partner.write(sync_partner)
+                    _logger.info(f'---->> Contacto sincronizado')
+
+                success_count += 1
+
+            except Exception as e:
+                error_count += 1
+                _logger.error(f'ERROR procesando empleado {employee.name}: {str(e)}')
+
+        # Resumen final
+        _logger.info('========== SINCRONIZACIÓN COMPLETADA ==========')
+        _logger.info(f'Empleados procesados: {success_count}')
+        _logger.info(f'Errores: {error_count}')
+
+        return
