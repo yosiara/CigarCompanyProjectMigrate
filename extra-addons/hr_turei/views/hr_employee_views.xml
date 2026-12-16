@@ -20,6 +20,9 @@
             <xpath expr="//field[@name='resource_calendar_id']" position="after">
                 <field name="registration_number"/>
             </xpath>
+            <xpath expr="//field[@name='job_title']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
         </field>
     </record>
 

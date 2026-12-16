@@ -17,26 +17,24 @@ class ResUsersExtended(models.Model):
             rec.can_edit = can_edit
             _logger.info(f"----------->>> {can_edit}")
 
+    @api.model
     def get_username(self, login: str = False):
         if login:
-            username = (login).split('@')[0].lower() if '@' in login else login
+            username = login.split('@')[0] if '@' in login else login
         else:
             self.ensure_one()
-            username = (self.login).split('@')[0].lower() if '@' in self.login else self.login
+            username = self.login.split('@')[0] if '@' in self.login else self.login
         return username
-    
-    def _find_matching_employee(self, username: str):
-        """ Find a matching employee to link """
-        
-        # Search by username@domain
-        employee = self.env['hr.employee'].search([
+
+    @api.model
+    def _find_matching_employee(self, username):
+        return self.env['hr.employee'].search([
             ('work_email', '=ilike', f'{username}@%'),
             ('work_contact_id', '!=', False),
+            ('work_contact_id.user_ids', '=', False),
             ('user_id', '=', False),
             ('active', '=', True),
         ], limit=1)
-
-        return employee
 
     # -------------------------------------------------------------------------
     # OVERRIDE METHODS
@@ -45,14 +43,21 @@ class ResUsersExtended(models.Model):
     def create(self, vals_list):
         user_per_employee = {}
         for vals in vals_list:
-            username = self.get_username(vals['login'])
-            employee = self._find_matching_employee(username)
+            login = vals.get('login')
+            if not login:
+                continue
+            username = self.get_username(login)
 
-            if employee:
-                partner_id = employee.work_contact_id
-                sync_vals = {'partner_id': partner_id.id, **partner_id.read(employee.READ_PARTNER_FIELDS)[0]}
-                vals.update(sync_vals)
-                user_per_employee = {vals['login']: employee}
+            employee = self._find_matching_employee(username)
+            if not employee:
+                continue
+            user_per_employee[login] = employee
+
+            partner = employee.work_contact_id
+            if not partner:
+                continue
+            sync_vals = {'partner_id': partner.id, **partner.read(employee.READ_PARTNER_FIELDS)[0]}
+            vals.update(sync_vals)
 
         users = super().create(vals_list)
 
@@ -64,21 +69,21 @@ class ResUsersExtended(models.Model):
         
         return users
 
-    @api.model
-    def default_get(self, fields):
-        values = super(ResUsersExtended, self).default_get(fields)
+    # @api.model
+    # def default_get(self, fields):
+    #     values = super(ResUsersExtended, self).default_get(fields)
 
-        update_vals = {}
+    #     update_vals = {}
         
-        langs = [code for code, _ in self.env['res.lang'].get_installed()]
+    #     langs = [code for code, _ in self.env['res.lang'].get_installed()]
         
-        if 'es_ES' in langs:
-            update_vals['lang'] = 'es_ES'
+    #     if 'es_ES' in langs:
+    #         update_vals['lang'] = 'es_ES'
 
-        update_vals['tz'] = 'America/Havana'
+    #     update_vals['tz'] = 'America/Havana'
 
-        if update_vals:
-            values.update(update_vals)
+    #     if update_vals:
+    #         values.update(update_vals)
         
-        return values
+    #     return values
         

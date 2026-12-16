@@ -18,29 +18,28 @@ class HrEmployee(models.Model):
     # -------------------------------------------------------------------------
     # Contact synchronization
     # -------------------------------------------------------------------------
-    @property
-    def READ_PARTNER_FIELDS(self):
-        """ Get fields for partner """
-        return [v[1] for _, v in self.MAPPED_EMPLOYEE_PARTNER_FIELDS.items()]
+    MAPPED_EMPLOYEE_PARTNER_FIELDS = {
+        'name': ('name', 'name'),
+        'job': ('job_title', 'function'),
+        'image': ('image_1920', 'image_1920'),
+        # 'email': ('work_email', 'email'),
+        # 'mobile': ('mobile_phone', 'mobile'),
+        # 'phone': ('work_phone', 'phone'),
+        # 'lang': ('lang', 'lang'),
+        # 'tz': ('tz', 'tz'),
+    }
 
-    @property
-    def READ_FIELDS(self):
-        """ Get fields for employee """
-        return [v[0] for _, v in self.MAPPED_EMPLOYEE_PARTNER_FIELDS.items()]
-
-    @property
-    def MAPPED_EMPLOYEE_PARTNER_FIELDS(self):
-        """ Mapeo de campos no computados que sincronizarán contacto """
-        return {
-            'name': ('name', 'name'),
-            'job': ('job_title', 'function'),
-            'image': ('image_1920', 'image_1920'),
-            # 'email': ('work_email', 'email'),
-            # 'mobile': ('mobile_phone', 'mobile'),
-            # 'phone': ('work_phone', 'phone'),
-            # 'lang': ('lang', 'lang'),
-            # 'tz': ('tz', 'tz'),
-        }
+    READ_FIELDS = tuple(v[0] for v in MAPPED_EMPLOYEE_PARTNER_FIELDS.values())
+    READ_PARTNER_FIELDS = tuple(v[1] for v in MAPPED_EMPLOYEE_PARTNER_FIELDS.values())
+    
+    _PARTNER_SYNC_TRIGGER_FIELDS = (
+        'name',
+        'job_id',
+        'job_title',
+        'work_contact_id',
+        'image_1920',
+        'registration_number',
+    )
 
     def _get_partner_vals(self, e_vals: dict, p_vals: dict):
         """ Sincronizar contacto """
@@ -62,14 +61,17 @@ class HrEmployee(models.Model):
         
         return sync_vals
 
-    def _sync_partner(self, vals: dict):
-        for employee in self:
-            partner = employee.work_contact_id
-            if partner:
-                p_vals = partner.read(employee.READ_PARTNER_FIELDS)[0]
-                sync_vals = employee._get_partner_vals(vals, p_vals)
-                if sync_vals:
-                    partner.write(sync_vals)
+    def _sync_partners(self):
+        """Lee los campos mapeados del empleado y los propaga a work_contact_id"""
+        for emp in self:
+            partner = emp.work_contact_id
+            if not partner:
+                continue
+            e_vals = emp.read(emp.READ_FIELDS)[0]
+            p_vals = partner.read(emp.READ_PARTNER_FIELDS)[0]
+            changes = emp._get_partner_vals(e_vals, p_vals)
+            if changes:
+                partner.sudo().write(changes)
 
     # -------------------------------------------------------------------------
     # OVERRIDE
@@ -121,7 +123,7 @@ class HrEmployee(models.Model):
         employees = super().create(vals_list)
 
         # Contact synchronization
-        employees.sudo()._sync_partner(vals)
+        employees._sync_partners()
         
         return employees
 
@@ -152,8 +154,8 @@ class HrEmployee(models.Model):
         res = super().write(vals)
 
         # Contact synchronization
-        if any(field in vals for field in self.READ_FIELDS):
-            self.sudo()._sync_partner(vals)
+        if any(f in vals for f in self._PARTNER_SYNC_TRIGGER_FIELDS):
+            self._sync_partners()
 
         return res
 
