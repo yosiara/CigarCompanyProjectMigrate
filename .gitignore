@@ -15,3 +15,6 @@ community-addons/
 .env
 *.env
 !.env.example
+
+# Compose
+*.yml
