@@ -6,7 +6,7 @@ class RejectionMod1(models.Model):
     _inherits = {'process_control.rejection': 'rejection_id'}
     _description = 'Rejection Module 1'
 
-    rejection_id = fields.Many2one('process_control.rejection', 'Rejection *', required=True, ondelete='cascade', auto_join=True,  index=True)
+    rejection_id = fields.Many2one('process_control.rejection', 'Rejection *', required=True, ondelete='cascade', index=True)
     production_cigarette = fields.Integer('Cigarette Production *', required=True)
     rejection_cigarette = fields.Integer('Cigarette Rejection *', required=True)
 

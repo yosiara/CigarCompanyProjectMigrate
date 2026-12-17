@@ -6,7 +6,7 @@ class RejectionAMF(models.Model):
     _inherits = {'process_control.rejection': 'rejection_id'}
     _description = 'Rejection AMF'
 
-    rejection_id = fields.Many2one('process_control.rejection', 'Rejection *', required=True, ondelete='cascade', auto_join=True,  index=True)
+    rejection_id = fields.Many2one('process_control.rejection', 'Rejection *', required=True, ondelete='cascade', auto_index=True)
     production_count = fields.Float('Production Count *', required=True)
     rejection_count = fields.Integer('Rejection Count *', required=True)
     
