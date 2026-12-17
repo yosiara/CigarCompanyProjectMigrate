@@ -12,7 +12,6 @@ export class ICTEmployeeChat extends Component {
 
     setup() {
         super.setup();
-        console.log("PROPS RECIBIDAS:", this.props.record.user_id.raw_value);
         this.mailStore = useService("mail.store");
     }
 
