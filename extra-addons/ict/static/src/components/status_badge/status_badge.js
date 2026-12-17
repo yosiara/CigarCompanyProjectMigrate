@@ -1,10 +1,14 @@
 /** @odoo-module **/
 
-import { Component, useState } from "@odoo/owl";
+import { Component, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
 
 export class StatusBadgeField extends Component {
+    static template = "ict.StatusBadgeField";
+
+    props = useProps(standardFieldProps);
+
     setup() {
         super.setup();
         this.statusMap = {
@@ -40,11 +44,6 @@ export class StatusBadgeField extends Component {
         return this.statusInfo.label;
     }
 }
-
-StatusBadgeField.template = 'ict.StatusBadgeField';
-StatusBadgeField.props = {
-    ...standardFieldProps,
-};
 
 export const statusBadgeField = {
     component: StatusBadgeField

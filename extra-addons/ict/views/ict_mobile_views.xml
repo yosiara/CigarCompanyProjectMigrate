@@ -268,7 +268,7 @@
         <field name="model">ict.mobile</field>
         <field name="arch" type="xml">
             <search>
-                <group expand="1" string="Group By">
+                <group>
                     <filter string="State" name="state" domain="[]" context="{'group_by':'state'}"/>
                 </group>
             </search>

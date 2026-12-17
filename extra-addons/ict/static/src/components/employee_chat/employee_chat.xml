@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates id="template" xml:space="preserve">
     <t t-name="ict.OpenChat">
-        <a t-if="props.record.data.user_id and props.record.resId"
+        <a t-if="this.props.record and this.props.record.user_id"
             class="btn btn-sm btn-link footer-action"
             title="Open chat"
-            icon="fa-comments-o"
-            t-on-click.prevent="() => openChat(props.record.resId)"
+            t-on-click.prevent="this.openChat"
             href="#"
             role="button">
             <i class="fa fa-comments-o"/>

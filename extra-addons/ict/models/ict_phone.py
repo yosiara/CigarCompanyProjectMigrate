@@ -39,7 +39,6 @@ class ICTPhone(models.Model):
         string='Related Equipment',
         required=True,
         ondelete='restrict',
-        auto_join=True,
         index=True,
         help='Equipment-related data of the phone'
     )

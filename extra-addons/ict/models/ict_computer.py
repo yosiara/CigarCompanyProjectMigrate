@@ -13,7 +13,7 @@ class ICTComputer(models.Model):
     _inherits = {'maintenance.equipment': 'equipment_id'}
 
     equipment_id = fields.Many2one('maintenance.equipment', string='Related Equipment', required=True,
-        ondelete='restrict', auto_join=True, index=True, help='Equipment-related data of the computer')
+        ondelete='restrict', index=True, help='Equipment-related data of the computer')
 
     # Inherited Equipment Fields
     # # name = fields.Char('Equipment Name', required=True, translate=True)

@@ -27,7 +27,7 @@
                 <field name="formatted_hire_date"/>
 
                 <templates>
-                    <t t-name="kanban-box">
+                    <t t-name="card">
                         <!-- Tarjeta principal -->
                         <t t-set="dep_color" t-value="record.department_hex_color.raw_value"/>
                         <div class="o_kanban_card_employee"
@@ -51,11 +51,7 @@
                             <t t-set="job_title" t-value="record.job_title.raw_value"/>
                             <t t-set="hire_date" t-value="record.formatted_hire_date.raw_value"/>
                             <div class="text-center px-3 pt-2">
-                                <img t-if="record.image_1920.raw_value"
-                                     t-att-src="kanban_image('ict.employee', 'image_1920', record.id.raw_value)"
-                                     class="rounded-circle"
-                                     loading="lazy"
-                                     alt="Employee photo"/>
+                                <field t-if="record.image_1920.raw_value" name="image_1920" widget="image" class="rounded-circle" alt="Employee photo"/>
                                 <div t-else="" class="d-flex align-items-center justify-content-center bg-100 bg-gradient rounded-circle mx-auto">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="50" height="50" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
@@ -122,7 +118,7 @@
                                    title="Send email">
                                    <i class="fa fa-envelope-o"/>
                                 </a>
-                                <widget t-if="user" name="ict_employee_chat"/>
+                                <widget t-if="user" name="ict_employee_chat" t-att-record="record"/>
                                 <a t-if="record.mobile_phone.raw_value"
                                    t-att-href="record.whatsapp_url.raw_value"
                                    target="_blank"
@@ -270,7 +266,7 @@
                 <field name="department_name"/>
                 <field name="hire_date"/>
 
-                <group expand="1" string="Group By">
+                <group>
                     <filter string="Job" name="job_title" domain="[]" context="{'group_by':'job_title'}"/>
                     <filter string="Department" name="department_name" domain="[]" context="{'group_by':'department_name'}"/>
                     <filter string="Hire Date" name="hire_date" domain="[]" context="{'group_by':'hire_date'}"/>

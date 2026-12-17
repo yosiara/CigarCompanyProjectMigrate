@@ -127,7 +127,7 @@
                 <filter string="Available" name="available" domain="[('state','=','available')]"/>
                 <filter string="Suspended" name="suspended" domain="[('state','=','suspended')]"/>
                 <filter string="Cancelled" name="cancelled" domain="[('state','=','cancelled')]"/>
-                <group expand="1" string="Group By">
+                <group>
                     <filter string="Status" name="state" domain="[]" context="{'group_by':'state'}"/>
                 </group>
             </search>
