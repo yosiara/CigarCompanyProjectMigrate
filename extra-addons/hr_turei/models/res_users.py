@@ -15,7 +15,6 @@ class ResUsersExtended(models.Model):
         can_edit = self.env.user.has_group('base.group_erp_manager')
         for rec in self:
             rec.can_edit = can_edit
-            _logger.info(f"----------->>> {can_edit}")
 
     @api.model
     def get_username(self, login: str = False):
@@ -41,33 +40,37 @@ class ResUsersExtended(models.Model):
     # -------------------------------------------------------------------------
     @api.model_create_multi
     def create(self, vals_list):
-        user_per_employee = {}
         for vals in vals_list:
             login = vals.get('login')
             if not login:
                 continue
-            username = self.get_username(login)
 
+            username = self.get_username(login)
             employee = self._find_matching_employee(username)
             if not employee:
                 continue
-            user_per_employee[login] = employee
 
-            partner = employee.work_contact_id
-            if not partner:
-                continue
-            sync_vals = {'partner_id': partner.id, **partner.read(employee.READ_PARTNER_FIELDS)[0]}
-            vals.update(sync_vals)
+            # 1) Vincular al empleado y reutilizar su partner
+            vals['create_employee_id'] = employee.id
+            if employee.work_contact_id:
+                vals['partner_id'] = employee.work_contact_id.id
 
-        users = super().create(vals_list)
+            # 2) Campos del mapa employee -> partner (heredado en res.users)
+            for emp_field, partner_field in employee.MAPPED_EMPLOYEE_PARTNER_FIELDS.values():
+                value = employee[emp_field]
+                if value:
+                    vals[partner_field] = value
 
-        if user_per_employee:
-            for user in users:
-                employee = user_per_employee.get(user.login)
-                if employee:
-                    employee.user_id = user.id
-        
-        return users
+            # 3) Campos fuera del mapa
+            for emp_field, partner_field in (
+                ('work_email', 'email'),
+                ('work_phone', 'phone'),
+            ):
+                value = employee[emp_field]
+                if value:
+                    vals[partner_field] = value
+
+        return super().create(vals_list)
 
     # @api.model
     # def default_get(self, fields):

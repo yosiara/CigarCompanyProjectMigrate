@@ -23,10 +23,7 @@ class HrEmployee(models.Model):
         'job': ('job_title', 'function'),
         'image': ('image_1920', 'image_1920'),
         # 'email': ('work_email', 'email'),
-        # 'mobile': ('mobile_phone', 'mobile'),
         # 'phone': ('work_phone', 'phone'),
-        # 'lang': ('lang', 'lang'),
-        # 'tz': ('tz', 'tz'),
     }
 
     READ_FIELDS = tuple(v[0] for v in MAPPED_EMPLOYEE_PARTNER_FIELDS.values())
@@ -35,9 +32,7 @@ class HrEmployee(models.Model):
     _PARTNER_SYNC_TRIGGER_FIELDS = (
         'name',
         'job_id',
-        'job_title',
         'work_contact_id',
-        'image_1920',
         'registration_number',
     )
 
@@ -72,6 +67,7 @@ class HrEmployee(models.Model):
             changes = emp._get_partner_vals(e_vals, p_vals)
             if changes:
                 partner.sudo().write(changes)
+                _logger.info(f'---->> Contacto sincronizado')
 
     # -------------------------------------------------------------------------
     # OVERRIDE
@@ -247,10 +243,9 @@ class HrEmployee(models.Model):
     def _action_prepare_data(self):
         """
         Sincronización completa:
-        1. Asignar foto desde documentos
-        2. Configurar idioma y zona horaria
-        3. Vincular usuarios
-        4. Sincronizar datos con partners
+        1. Configurar idioma y zona horaria
+        2. Vincular usuarios
+        3. Sincronizar datos con partners
         """
         _logger.info('========== INICIANDO SINCRONIZACIÓN DE EMPLEADOS ==========')
         
@@ -267,12 +262,6 @@ class HrEmployee(models.Model):
 
                 e_vals = employee.read(employee.READ_FIELDS)[0]
                 update_vals = {}
-
-                # 1. Asignar foto desde documentos
-                # image_1920 = self._get_photo_from_documents(registration_number=employee.registration_number)
-                # if image_1920 != employee.image_1920:
-                #     update_vals['image_1920'] = image_1920
-                #     _logger.info(f'---->> Foto actualizada')
 
                 # 2. Configuración regional específica para Cuba
                 if employee.lang != 'es_ES':
@@ -297,13 +286,7 @@ class HrEmployee(models.Model):
                     e_vals.update(update_vals)
                 
                 # 4. Sincronizar datos con el partner
-                partner = employee.work_contact_id
-                p_vals = partner.read(employee.READ_PARTNER_FIELDS)[0]
-                sync_partner = employee._get_partner_vals(e_vals, p_vals)
-                
-                if sync_partner:
-                    partner.write(sync_partner)
-                    _logger.info(f'---->> Contacto sincronizado')
+                employee._sync_partners()
 
                 success_count += 1
 
