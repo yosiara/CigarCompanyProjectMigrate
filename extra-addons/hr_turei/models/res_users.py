@@ -56,16 +56,7 @@ class ResUsersExtended(models.Model):
                 vals['partner_id'] = employee.work_contact_id.id
 
             # 2) Campos del mapa employee -> partner (heredado en res.users)
-            for emp_field, partner_field in employee.MAPPED_EMPLOYEE_PARTNER_FIELDS.values():
-                value = employee[emp_field]
-                if value:
-                    vals[partner_field] = value
-
-            # 3) Campos fuera del mapa
-            for emp_field, partner_field in (
-                ('work_email', 'email'),
-                ('work_phone', 'phone'),
-            ):
+            for emp_field, partner_field in employee._get_mapped_fields().values():
                 value = employee[emp_field]
                 if value:
                     vals[partner_field] = value

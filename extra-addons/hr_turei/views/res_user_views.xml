@@ -15,7 +15,7 @@
                 <xpath expr="//field[@name='name']" position="attributes">
                     <attribute name="readonly">not can_edit</attribute>
                 </xpath>
-                <xpath expr="//field[@name='work_email']" position="attributes">
+                <!-- <xpath expr="//field[@name='work_email']" position="attributes">
                     <attribute name="readonly">not can_edit</attribute>
                 </xpath>
                 <xpath expr="//field[@name='work_phone']" position="attributes">
@@ -23,7 +23,7 @@
                 </xpath>
                 <xpath expr="//field[@name='mobile_phone']" position="attributes">
                     <attribute name="readonly">not can_edit</attribute>
-                </xpath>
+                </xpath> -->
             </field>
         </record>
     </data>
