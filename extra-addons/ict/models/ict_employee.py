@@ -12,28 +12,48 @@ class ICTEmployee(models.Model):
     _description = 'ICT Employee'
     _inherit = ['mail.thread', 'mail.activity.mixin']
 
+    def _default_extension_ids(self):
+        """Devuelve las extensiones del cargo o, en su defecto, del departamento"""
+        self.ensure_one()
+        if self.job_id.extension_ids:
+            extensions = self.job_id.extension_ids
+        else:
+            extensions = self.department_id.extension_ids
+        return [fields.Command.set(extensions.ids)]
+
+    def _default_line_ids(self):
+        """Devuelve las lineas del cargo"""
+        self.ensure_one()
+        if self.job_id.line_ids:
+            lines = self.job_id.line_ids
+        return [fields.Command.set(lines.ids)]
+
     # Domain
-    domain_user = fields.Char(string='Username *', required=True, tracking=True)
-    domain_id = fields.Many2one(string='Domain *', comodel_name='mail.alias.domain', required=True, default=lambda self: self.env.company.alias_domain_id.id)
-    work_email = fields.Char(string='Work Email', compute='_compute_work_email', store=True)
+    domain_user = fields.Char(string='Username', required=False, tracking=True)
+    domain_id = fields.Many2one(string='Domain', comodel_name='mail.alias.domain', required=False, default=lambda self: self.env.company.alias_domain_id.id)
+    # work_email = fields.Char(string='Work Email', compute='_compute_work_email', store=True)
     hire_date = fields.Date(string='Hire Date', default=fields.Date().today())
 
     # Computes
     computer_ids = fields.Many2many('ict.computer', 'ict_computer_employee_rel', 'employee_id', 'computer_id', 'Computers')
 
     # Phones
-    extension_ids = fields.Many2many('ict.phone.extension', 'ict_extension_employee_rel', 'employee_id', 'extension_id', 'Phone Extensions')
-    work_phone = fields.Char(string='Work Phone', compute='_compute_work_phone', store=True)
+    extension_ids = fields.Many2many('ict.phone.extension', 'ict_extension_employee_rel', 'employee_id', 'extension_id', 'Phone Extensions', 
+                                    domain="['|', ('department_id', '=', department_id), ('job_id', '=', job_id)]", default=_default_extension_ids)
+    # work_phone = fields.Char(string='Work Phone', compute='_compute_work_phone', store=True)
     phone_ids = fields.Many2many('ict.phone', 'ict_phone_employee_rel', 'employee_id', 'phone_id', 'Phones', compute='_compute_phone_ids')
     
     # Mobiles
-    line_ids = fields.Many2many('ict.mobile.line', 'ict_line_employee_rel', 'employee_id', 'line_id', 'Mobile Lines')
-    mobile_phone = fields.Char(string='Mobile Phone', compute='_compute_mobile_phone', store=True)
+    line_ids = fields.Many2many('ict.mobile.line', 'ict_line_employee_rel', 'employee_id', 'line_id', 'Mobile Lines', domain="[('job_id', '=', job_id)]", default=_default_line_ids)
+    # mobile_phone = fields.Char(string='Mobile Phone', compute='_compute_mobile_phone', store=True)
     mobile_ids = fields.Many2many('ict.mobile', 'ict_mobile_employee_rel', 'employee_id', 'mobile_id', 'Mobiles', compute='_compute_mobile_ids')
 
     # Related employee fields
     employee_id = fields.Many2one(comodel_name='hr.employee', string='Employee *', required=True, tracking=True)
     name = fields.Char(string="Name *", related='employee_id.name', store=True)
+    work_email = fields.Char(string="Work Email", related='employee_id.work_email', store=True)
+    work_phone = fields.Char(string="Work Phone", related='employee_id.work_phone', store=True)
+    mobile_phone = fields.Char(string="Mobile Phone", related='employee_id.mobile_phone', store=True)
     job_id = fields.Many2one(related='employee_id.job_id', store=True)
     department_id = fields.Many2one(related='employee_id.department_id', store=True)
     user_id = fields.Many2one(related='employee_id.user_id', store=True)
@@ -62,11 +82,11 @@ class ICTEmployee(models.Model):
         'The username already exists!'
     )
 
-    @api.constrains('work_email')
-    def _check_email(self):
-        for record in self:
-            if record.work_email and not re.match(r"[^@]+@[^@]+\.[^@]+", record.work_email):
-                raise ValidationError("Invalid email format")
+    # @api.constrains('work_email')
+    # def _check_email(self):
+    #     for record in self:
+    #         if record.work_email and not re.match(r"[^@]+@[^@]+\.[^@]+", record.work_email):
+    #             raise ValidationError("Invalid email format")
 
     @api.constrains('extension_ids', 'line_ids', 'job_id', 'department_id')
     def _check_assignment(self):
@@ -114,25 +134,25 @@ class ICTEmployee(models.Model):
         for emp in self:
             emp.mobile_ids = emp.line_ids.mapped('mobile_id')
 
-    @api.depends('extension_ids', 'extension_ids.number')
-    def _compute_work_phone(self):
-        for emp in self:
-            numbers = emp.extension_ids.mapped('number')
-            emp.work_phone = ' '.join(numbers)
-            emp.employee_id.work_phone = emp.work_phone
+    # @api.depends('extension_ids', 'extension_ids.number')
+    # def _compute_work_phone(self):
+    #     for emp in self:
+    #         numbers = emp.extension_ids.mapped('number')
+    #         emp.work_phone = ' '.join(numbers)
+    #         emp.employee_id.work_phone = emp.work_phone
 
-    @api.depends('line_ids', 'line_ids.number')
-    def _compute_mobile_phone(self):
-        for emp in self:
-            numbers = emp.line_ids.mapped('number')
-            emp.mobile_phone = ' '.join(numbers)
-            emp.employee_id.mobile_phone = emp.mobile_phone
+    # @api.depends('line_ids', 'line_ids.number')
+    # def _compute_mobile_phone(self):
+    #     for emp in self:
+    #         numbers = emp.line_ids.mapped('number')
+    #         emp.mobile_phone = ' '.join(numbers)
+    #         emp.employee_id.mobile_phone = emp.mobile_phone
 
-    @api.depends('domain_id', 'domain_user')
-    def _compute_work_email(self):
-        for emp in self:
-            emp.work_email = f'{emp.domain_user}@{emp.domain_id.name}' if emp.domain_user and emp.domain_id else False
-            emp.employee_id.work_email = emp.work_email
+    # @api.depends('domain_id', 'domain_user')
+    # def _compute_work_email(self):
+    #     for emp in self:
+    #         emp.work_email = f'{emp.domain_user}@{emp.domain_id.name}' if emp.domain_user and emp.domain_id else False
+    #         emp.employee_id.work_email = emp.work_email
 
     @api.depends('line_ids', 'line_ids.number')
     def _compute_social_urls(self):

@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 from . import equipment
+from . import hr_employee
 from . import ict_employee
 from . import ict_computer
 from . import ict_computer_component

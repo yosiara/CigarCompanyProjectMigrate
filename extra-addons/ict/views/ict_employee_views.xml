@@ -219,8 +219,8 @@
                             <field name="hire_date" placeholder="Hiring date" widget="date"/>
                         </group>
                         <group string="Contacts" class="o_ict_group">
-                            <field name="extension_ids" placeholder="Phone Extension" widget="many2many_tags" options="{'no_create': True}" domain="['|', ('department_id', '=', department_id), ('job_id', '=', job_id)]"/>
-                            <field name="line_ids" placeholder="Mobile Line" widget="many2many_tags" options="{'no_create': True}" domain="[('job_id', '=', job_id)]"/>
+                            <field name="extension_ids" placeholder="Phone Extension" widget="many2many_tags" options="{'no_create': False}"/>
+                            <field name="line_ids" placeholder="Mobile Line" widget="many2many_tags" options="{'no_create': False}"/>
                             <field name="work_email" placeholder="Work Email" widget="email"/>
                         </group>
                     </group>

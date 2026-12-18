@@ -18,29 +18,28 @@ class HrEmployee(models.Model):
     # -------------------------------------------------------------------------
     # Contact synchronization
     # -------------------------------------------------------------------------
-    MAPPED_EMPLOYEE_PARTNER_FIELDS = {
-        'name': ('name', 'name'),
-        'job': ('job_title', 'function'),
-        'image': ('image_1920', 'image_1920'),
-        # 'email': ('work_email', 'email'),
-        # 'phone': ('work_phone', 'phone'),
-    }
-
-    READ_FIELDS = tuple(v[0] for v in MAPPED_EMPLOYEE_PARTNER_FIELDS.values())
-    READ_PARTNER_FIELDS = tuple(v[1] for v in MAPPED_EMPLOYEE_PARTNER_FIELDS.values())
+    @classmethod
+    def _get_mapped_fields(cls):
+        return {
+            'name':  ('name',       'name'),
+            'job':   ('job_title',  'function'),
+            'image': ('image_1920', 'image_1920'),
+        }
     
-    _PARTNER_SYNC_TRIGGER_FIELDS = (
-        'name',
-        'job_id',
-        'work_contact_id',
-        'registration_number',
-    )
+    @classmethod
+    def _get_fields(cls):
+        return tuple(v[0] for v in cls._get_mapped_fields().values())
 
-    def _get_partner_vals(self, e_vals: dict, p_vals: dict):
-        """ Sincronizar contacto """
+    @classmethod
+    def _get_partner_fields(cls):
+        return tuple(v[1] for v in cls._get_mapped_fields().values())
+    
+    @classmethod
+    def _get_partner_vals(cls, e_vals: dict, p_vals: dict):
+        """Obtiene los campos diferentes que serán propagados al partner"""
         sync_vals = {}
 
-        for k, v in self.MAPPED_EMPLOYEE_PARTNER_FIELDS.items():
+        for k, v in cls._get_mapped_fields().items():
             e_field, p_field = v
             if e_field not in e_vals or p_field not in p_vals:
                 continue
@@ -58,16 +57,30 @@ class HrEmployee(models.Model):
 
     def _sync_partners(self):
         """Lee los campos mapeados del empleado y los propaga a work_contact_id"""
+        e_fields = self._get_fields()
+        p_fields = self._get_partner_fields()
         for emp in self:
             partner = emp.work_contact_id
             if not partner:
                 continue
-            e_vals = emp.read(emp.READ_FIELDS)[0]
-            p_vals = partner.read(emp.READ_PARTNER_FIELDS)[0]
+            e_vals = emp.read(e_fields)[0]
+            p_vals = partner.read(p_fields)[0]
             changes = emp._get_partner_vals(e_vals, p_vals)
             if changes:
                 partner.sudo().write(changes)
                 _logger.info(f'---->> Contacto sincronizado')
+
+    partner_sync_trigger = fields.Char(
+        string='Partner Sync Trigger',
+        compute='_compute_partner_sync_trigger',
+        store=True,
+    )
+
+    @api.depends(lambda self: self._get_fields())
+    def _compute_partner_sync_trigger(self):
+        self._sync_partners()
+        for employee in self:
+            employee.partner_sync_trigger = str(fields.Datetime.now())
 
     # -------------------------------------------------------------------------
     # OVERRIDE
@@ -115,13 +128,7 @@ class HrEmployee(models.Model):
                 job_counts[job_id] += 1
         for job_id, count in job_counts.items():
             self.env['hr.job'].browse(job_id)._check_vacant_position(additional=count)
-
-        employees = super().create(vals_list)
-
-        # Contact synchronization
-        employees._sync_partners()
-        
-        return employees
+        return super().create(vals_list)
 
     def write(self, vals):
         unarchiving = vals.get('active') is True
@@ -147,13 +154,7 @@ class HrEmployee(models.Model):
             for job_id, count in job_counts.items():
                 self.env['hr.job'].browse(job_id)._check_vacant_position(additional=count)
         
-        res = super().write(vals)
-
-        # Contact synchronization
-        if any(f in vals for f in self._PARTNER_SYNC_TRIGGER_FIELDS):
-            self._sync_partners()
-
-        return res
+        return super().write(vals)
 
     # -------------------------------------------------------------------------
     # Calculate image from dms
@@ -255,12 +256,13 @@ class HrEmployee(models.Model):
 
         success_count = 0
         error_count = 0
+        e_fields = self._get_fields()
 
         for employee in employees:
             try:
                 _logger.info(f"-->> Procesando empleado: {employee.name} (Código: {employee.registration_number or 'Sin código'})")
 
-                e_vals = employee.read(employee.READ_FIELDS)[0]
+                e_vals = employee.read(e_fields)[0]
                 update_vals = {}
 
                 # 2. Configuración regional específica para Cuba

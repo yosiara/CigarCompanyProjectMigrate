@@ -14,7 +14,7 @@
     """,
     'author': 'Computer Science Specialist, '
     'Yosiel R. Arango Arencibia. ',
-    'depends': ['mail', 'hr', 'maintenance', 'survey'],
+    'depends': ['mail', 'hr_turei', 'maintenance', 'survey'],
     'assets': {
         'web.assets_backend': [
             # Styles
