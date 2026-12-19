@@ -70,8 +70,8 @@
                     <group class="o_ict_phone_extension_details">
                         <group string="Assignment &amp; Location" class="o_ict_group">
                             <field name="assign_to"/>
-                            <field name="job_id" invisible="assign_to == 'department' or not assign_to"/>
-                            <field name="department_id" invisible="assign_to == 'job' or not assign_to"/>
+                            <field name="job_id" invisible="assign_to == 'department' or not assign_to" readonly="context.get('from_employee_form')"/>
+                            <field name="department_id" invisible="assign_to == 'job' or not assign_to" readonly="context.get('from_employee_form')"/>
                             <field name="employee_ids" options="{'no_create': True}" widget="many2many_tags"/>
                         </group>
                         <group string="Device &amp; Services" class="o_ict_group">

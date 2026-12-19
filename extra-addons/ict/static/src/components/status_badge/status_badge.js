@@ -12,17 +12,17 @@ export class StatusBadgeField extends Component {
     setup() {
         super.setup();
         this.statusMap = {
+            'new': { 
+                cssClass: 'status-offline',
+                label: 'Invited'
+            },
             'active': { 
                 cssClass: 'status-online',
                 label: 'Confirmed'
             },
-            'new': { 
-                cssClass: 'status-offline',
-                label: 'Never Connected'
-            },
-            'away': { 
+            'inactive': { 
                 cssClass: 'status-away',
-                label: 'Ausente'
+                label: 'Inactive'
             },
             'busy': { 
                 cssClass: 'status-busy',

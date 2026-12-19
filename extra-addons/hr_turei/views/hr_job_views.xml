@@ -38,6 +38,9 @@
                     <field name="access_group_ids" nolabel="1" colspan="2" groups="base.group_erp_manager"/>
                 </page>
             </xpath>
+            <field name="department_id" position="attributes">
+                <attribute name="readonly">context.get('from_employee_form')</attribute>
+            </field>
         </field>
     </record>
 

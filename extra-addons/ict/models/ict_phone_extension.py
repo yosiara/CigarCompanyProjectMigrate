@@ -145,6 +145,8 @@ class ICTPhoneExtension(models.Model):
     # ============================================================
     @api.onchange('assign_to')
     def _onchange_assign_to(self):
+        if self.env.context.get('from_employee_form'):
+            return
         if self.assign_to == 'job':
             self.department_id = False
         elif self.assign_to == 'department':
@@ -157,8 +159,13 @@ class ICTPhoneExtension(models.Model):
                 self.state = 'assigned'
         else:
             self.state = 'available'
+    
+    @api.onchange('department_id', 'job_id', 'assign_to')
+    def clean_employee(self):
+        if self.env.context.get('from_employee_form'):
+            return
         if self.employee_ids:
-            self.employee_ids = [(5, 0, 0)]  # Limpia empleados
+            self.employee_ids = [(5, 0, 0)]
 
     # ============================================================
     # ACTION METHODS
@@ -174,3 +181,26 @@ class ICTPhoneExtension(models.Model):
         # Si estaba asignada, desasignar
         if self.employee_ids:
             self.employee_ids = [(5, 0, 0)]
+
+    def _check_assign_to(self, vals, record=None):
+        """Evitar inconsistencia de asignación, departamento o puesto de trabajo"""
+        assign_to = vals.get('assign_to', record.assign_to if record else False)
+        department_id = vals.get('department_id', record.department_id.id if record and record.department_id else False)
+        job_id = vals.get('job_id', record.job_id.id if record and record.job_id else False)
+
+        if assign_to == 'job' and department_id:
+            vals['department_id'] = False
+        elif assign_to == 'department' and job_id:
+            vals['job_id'] = False
+        return vals
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for i, vals in enumerate(vals_list):
+            vals_list[i] = self._check_assign_to(dict(vals))
+        return super().create(vals_list)
+
+    def write(self, vals):
+        for record in self:
+            vals = self._check_assign_to(dict(vals), record=record)
+        return super().write(vals)
