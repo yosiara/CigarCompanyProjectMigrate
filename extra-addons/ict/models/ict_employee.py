@@ -16,7 +16,8 @@ class ICTEmployee(models.Model):
     domain_user = fields.Char(string='Username', required=False, tracking=True)
     domain_id = fields.Many2one(string='Domain', comodel_name='mail.alias.domain', required=False, default=lambda self: self.env.company.alias_domain_id.id)
     hire_date = fields.Date(string='Hire Date', default=fields.Date().today())
-
+    active = fields.Boolean(string='Active', default=True)
+    
     # Computes
     computer_ids = fields.Many2many('ict.computer', 'ict_computer_employee_rel', 'employee_id', 'computer_id', 'Computers')
 

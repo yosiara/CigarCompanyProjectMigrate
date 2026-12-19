@@ -10,11 +10,19 @@ class ResUsersExtended(models.Model):
         compute='_compute_can_edit',
         string='Can Edit',
     )
+                
+    name         = fields.Char(user_writeable=False)
+    email        = fields.Char(user_writeable=False)
+    phone        = fields.Char(user_writeable=False)
+    image_1920 = fields.Binary(user_writeable=False)
+    work_email   = fields.Char(user_writeable=False)
+    work_phone   = fields.Char(user_writeable=False)
+    mobile_phone = fields.Char(user_writeable=False)
 
     def _compute_can_edit(self):
-        can_edit = self.env.user.has_group('base.group_erp_manager')
+        permitted = self.env.user.has_group('base.group_erp_manager')
         for rec in self:
-            rec.can_edit = can_edit
+            rec.can_edit = permitted
 
     @api.model
     def get_username(self, login: str = False):
