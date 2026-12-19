@@ -19,7 +19,6 @@ class HrVersion(models.Model):
         for version in self:
             if not version.job_depto_id:
                 continue
-
             if version.job_depto_id != version.department_id:
                 raise ValidationError(_("Inconsistency between the employee's department and the job's department."))
 
