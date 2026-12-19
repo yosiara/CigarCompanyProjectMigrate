@@ -93,7 +93,7 @@ class ICTComputer(models.Model):
     seal = fields.Char()
     ocs_external_id = fields.Integer(index=True)
     
-    # qrcode_image = fields.Binary("QRCode", compute='get_qrimage')
+    # qrcode_image = fields.Json("QRCode", compute='get_qrimage')
 
     # To know the state in the importation...
     # 1 -> Imported.

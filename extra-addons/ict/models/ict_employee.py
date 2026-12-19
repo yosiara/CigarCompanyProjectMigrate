@@ -12,18 +12,6 @@ class ICTEmployee(models.Model):
     _description = 'ICT Employee'
     _inherit = ['mail.thread', 'mail.activity.mixin']
 
-    def _default_extension_ids(self):
-        """Devuelve las extensiones del cargo o, en su defecto, del departamento"""
-        if self.job_id.extension_ids:
-            extensions = self.job_id.extension_ids
-        else:
-            extensions = self.department_id.extension_ids
-        return [fields.Command.set(extensions.ids)]
-
-    def _default_line_ids(self):
-        """Devuelve las lineas del cargo"""
-        return [fields.Command.set(self.job_id.line_ids.ids)]
-
     # Domain
     domain_user = fields.Char(string='Username', required=False, tracking=True)
     domain_id = fields.Many2one(string='Domain', comodel_name='mail.alias.domain', required=False, default=lambda self: self.env.company.alias_domain_id.id)
@@ -33,12 +21,11 @@ class ICTEmployee(models.Model):
     computer_ids = fields.Many2many('ict.computer', 'ict_computer_employee_rel', 'employee_id', 'computer_id', 'Computers')
 
     # Phones
-    extension_ids = fields.Many2many('ict.phone.extension', 'ict_extension_employee_rel', 'employee_id', 'extension_id', 'Phone Extensions', 
-                                    domain="['|', ('department_id', '=', department_id), ('job_id', '=', job_id)]", default=_default_extension_ids)
+    extension_ids = fields.Many2many('ict.phone.extension', 'ict_extension_employee_rel', 'employee_id', 'extension_id', 'Phone Extensions', domain="['|', ('department_id', '=', department_id), ('job_id', '=', job_id)]")
     phone_ids = fields.Many2many('ict.phone', 'ict_phone_employee_rel', 'employee_id', 'phone_id', 'Phones', compute='_compute_phone_ids')
     
     # Mobiles
-    line_ids = fields.Many2many('ict.mobile.line', 'ict_line_employee_rel', 'employee_id', 'line_id', 'Mobile Lines', domain="[('job_id', '=', job_id)]", default=_default_line_ids)
+    line_ids = fields.Many2many('ict.mobile.line', 'ict_line_employee_rel', 'employee_id', 'line_id', 'Mobile Lines', domain="[('job_id', '=', job_id)]")
     mobile_ids = fields.Many2many('ict.mobile', 'ict_mobile_employee_rel', 'employee_id', 'mobile_id', 'Mobiles', compute='_compute_mobile_ids')
 
     # Related employee fields
@@ -107,6 +94,25 @@ class ICTEmployee(models.Model):
                         _("The following mobile line are not compatible with this employee's job: %s")
                         % ', '.join(invalid_lines.mapped('number'))
                     )
+
+    # ============================================================
+    # ONCHANGE METHODS
+    # ============================================================
+    @api.onchange('job_id', 'department_id')
+    def _get_extension_ids(self):
+        """Devuelve las extensiones del cargo o, en su defecto, del departamento"""
+        self.ensure_one()
+        if self.job_id.extension_ids:
+            extensions = self.job_id.extension_ids
+        else:
+            extensions = self.department_id.extension_ids
+        self.extension_ids = extensions
+
+    @api.onchange('job_id')
+    def _get_line_ids(self):
+        """Devuelve las lineas del cargo"""
+        self.ensure_one()
+        self.line_ids = self.job_id.line_ids
     
     # ============================================================
     # COMPUTE METHODS

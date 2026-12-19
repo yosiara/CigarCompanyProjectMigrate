@@ -67,7 +67,7 @@ class ICTComputerComponent(models.Model):
 
     # specific_properties_str = fields.Text('Specific Properties', compute='_compute_specific_properties')
 
-    # qrcode_image = fields.Binary("QRCode", compute='get_qrimage')
+    # qrcode_image = fields.Json("QRCode", compute='get_qrimage')
 
     # @api.onchange('manufacturer_custom', 'model_custom')
     # def _onchange_manufacturer_model(self):

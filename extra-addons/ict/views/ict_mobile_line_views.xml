@@ -77,7 +77,7 @@
                             <field name="state_date" widget="date"/>
                             <field name="job_id" options="{'no_create': True}"/>
                             <field name="mobile_id" options="{'no_create': True}"/>
-                            <field name="employee_ids" options="{'no_create': True}" widget="many2many_tags" domain="[('job_id', '=', job_id)]"/>
+                            <field name="employee_ids" options="{'no_create': True}" widget="many2many_tags"/>
                         </group>
                         <group string="Security" class="o_ict_group">
                             <field name="imsi"/>

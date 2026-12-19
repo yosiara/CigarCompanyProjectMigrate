@@ -72,8 +72,7 @@
                             <field name="assign_to"/>
                             <field name="job_id" invisible="assign_to == 'department' or not assign_to"/>
                             <field name="department_id" invisible="assign_to == 'job' or not assign_to"/>
-                            <field name="employee_domain" invisible="1"/>
-                            <field name="employee_ids" options="{'no_create': True}" widget="many2many_tags" domain="employee_domain"/>
+                            <field name="employee_ids" options="{'no_create': True}" widget="many2many_tags"/>
                         </group>
                         <group string="Device &amp; Services" class="o_ict_group">
                             <field name="show_calls_code_as_password" invisible="1"/>

@@ -16,7 +16,7 @@ class ICTMobileLine(models.Model):
     number = fields.Char(string='Number *', required=True, index=True, help='Number of the line')
     job_id = fields.Many2one(comodel_name='hr.job', string='Job *', ondelete='restrict', tracking=True, required=True)
     mobile_id = fields.Many2one(comodel_name='ict.mobile', string='Mobile', ondelete='restrict', tracking=True)
-    employee_ids = fields.Many2many('ict.employee', 'ict_line_employee_rel', 'line_id', 'employee_id', string='Employees', tracking=True)
+    employee_ids = fields.Many2many('ict.employee', 'ict_line_employee_rel', 'line_id', 'employee_id', 'Employees', tracking=True, domain="[('job_id', '=', job_id)]")
     state = fields.Selection([
         ('available', 'Available'),
         ('assigned', 'Assigned'),

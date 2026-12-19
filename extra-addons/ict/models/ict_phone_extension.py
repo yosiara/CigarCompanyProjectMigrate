@@ -48,6 +48,7 @@ class ICTPhoneExtension(models.Model):
         'employee_id',
         string='Employees',
         tracking=True,
+        domain="employee_domain",
     )
     state = fields.Selection([
         ('available', 'Available'),
@@ -64,7 +65,7 @@ class ICTPhoneExtension(models.Model):
     note = fields.Html(string='Note')
     
     # Domain helper
-    employee_domain = fields.Binary(compute='_get_employee_domain', exportable=False)
+    employee_domain = fields.Json(compute='_get_employee_domain', exportable=False)
     show_calls_code_as_password = fields.Boolean(compute='_compute_show_calls_code_as_password')
     
     # ============================================================
