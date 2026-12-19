@@ -1,9 +1,27 @@
 import logging
 from collections import defaultdict
+from odoo.exceptions import ValidationError
 
 from odoo import models, fields, api, _
 
 _logger = logging.getLogger(__name__)
+
+class HrVersion(models.Model):
+    _inherit = 'hr.version'
+
+    job_depto_id = fields.Many2one(string='Job Depto', related='job_id.department_id', store=True)
+
+    # -------------------------------------------------------------------------
+    # Constrains
+    # -------------------------------------------------------------------------
+    @api.constrains('department_id', 'job_depto_id')
+    def _check_department_job_consistency(self):
+        for version in self:
+            if not version.job_depto_id:
+                continue
+
+            if version.job_depto_id != version.department_id:
+                raise ValidationError(_("Inconsistency between the employee's department and the job's department."))
 
 class HrEmployee(models.Model):
     _inherit = 'hr.employee'
