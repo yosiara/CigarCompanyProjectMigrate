@@ -1,1 +1,5 @@
-python3-debugpy
+# requirements.txt
+paramiko<4.0.0
+pysftp
+cryptography
+debugpy
