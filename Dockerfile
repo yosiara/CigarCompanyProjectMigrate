@@ -10,6 +10,7 @@ RUN apt-get update && \
     && rm -rf /var/lib/apt/lists/*
 
 RUN pip3 install --no-cache-dir --break-system-packages \
+    packaging \
     "paramiko<4.0.0" \
     pysftp \
     cryptography
