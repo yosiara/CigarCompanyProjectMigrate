@@ -7,6 +7,13 @@ import re
 
 _logger = logging.getLogger(__name__)
 
+class ResUsersExtended(models.Model):
+    _inherit = 'res.users'
+
+    work_email   = fields.Char(readonly=True, user_writeable=False)
+    work_phone   = fields.Char(readonly=True, user_writeable=False)
+    mobile_phone = fields.Char(readonly=True, user_writeable=False)
+
 class HrJob(models.Model):
     _inherit = 'hr.job'
 

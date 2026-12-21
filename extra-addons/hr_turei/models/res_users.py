@@ -15,9 +15,6 @@ class ResUsersExtended(models.Model):
     email        = fields.Char(user_writeable=False)
     phone        = fields.Char(user_writeable=False)
     image_1920 = fields.Binary(user_writeable=False)
-    work_email   = fields.Char(user_writeable=False)
-    work_phone   = fields.Char(user_writeable=False)
-    mobile_phone = fields.Char(user_writeable=False)
 
     def _compute_can_edit(self):
         permitted = self.env.user.has_group('base.group_erp_manager')

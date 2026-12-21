@@ -2,10 +2,10 @@
 <odoo>
 
     <!-- ========================================================= -->
-    <!-- FORM: Añadir pestaña "Anexo 14" al formulario de hr.job   -->
+    <!-- HR JOB INHERIT: FORM                                      -->
     <!-- ========================================================= -->
-    <record id="view_hr_job_form_inherit_annex14" model="ir.ui.view">
-        <field name="name">hr.job.form.inherit.annex14</field>
+    <record id="view_hr_job_form_inherit" model="ir.ui.view">
+        <field name="name">hr.job.form.inherit</field>
         <field name="model">hr.job</field>
         <field name="inherit_id" ref="hr.view_hr_job_form"/>
         <field name="arch" type="xml">
@@ -45,10 +45,10 @@
     </record>
 
     <!-- ========================================================= -->
-    <!-- LIST: Añadir columnas relevantes a la lista de hr.job     -->
+    <!-- HR JOB INHERIT: LIST                                      -->
     <!-- ========================================================= -->
-    <record id="view_hr_job_list_inherit_annex14" model="ir.ui.view">
-        <field name="name">hr.job.list.inherit.annex14</field>
+    <record id="view_hr_job_list_inherit" model="ir.ui.view">
+        <field name="name">hr.job.list.inherit</field>
         <field name="model">hr.job</field>
         <field name="inherit_id" ref="hr.view_hr_job_tree"/>
         <field name="arch" type="xml">
@@ -63,10 +63,10 @@
     </record>
 
     <!-- ========================================================= -->
-    <!-- SEARCH: Filtros y agrupaciones útiles para RRHH           -->
+    <!-- HR JOB INHERIT: SEARCH                                    -->
     <!-- ========================================================= -->
-    <record id="view_hr_job_search_inherit_annex14" model="ir.ui.view">
-        <field name="name">hr.job.search.inherit.annex14</field>
+    <record id="view_hr_job_search_inherit" model="ir.ui.view">
+        <field name="name">hr.job.search.inherit</field>
         <field name="model">hr.job</field>
         <field name="inherit_id" ref="hr.view_job_filter"/>
         <field name="arch" type="xml">

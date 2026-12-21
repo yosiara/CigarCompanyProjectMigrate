@@ -1,19 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- Staffing Plan -->
     <record id="res_groups_privilege_staffing_plan" model="res.groups.privilege">
         <field name="name">Staffing Plan</field>
         <field name="category_id" ref="base.module_category_human_resources"/>
         <field name="description">Staffing control and exceptional authorizations.</field>
         <field name="sequence">20</field>
     </record>
-    
-    <!-- Este grupo no hereda de ningún otro. Se asigna manualmente a quien dirección autorice -->
     <record id="group_hr_staffing_override" model="res.groups">
         <field name="name">Staffing Plan Override</field>
         <field name="privilege_id" ref="res_groups_privilege_staffing_plan"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
         <field name="comment">
             It allows for the authorization of hires or assignments outside the approved staffing plan.
         </field>
     </record>
 
+    <data noupdate="1">
+        <!-- DMS -->
+        <record id="base.default_user_group" model="res.groups">
+            <field name="implied_ids" eval="[(4,ref('dms.group_dms_user'))]"/>
+        </record>
+    </data>
 </odoo>

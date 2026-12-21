@@ -11,10 +11,7 @@ class HrVersion(models.Model):
 
     job_depto_id = fields.Many2one(string='Job Depto', related='job_id.department_id', store=True)
 
-    # -------------------------------------------------------------------------
-    # Constrains
-    # -------------------------------------------------------------------------
-    @api.constrains('department_id', 'job_depto_id')
+    @api.constrains('department_id', 'job_id', 'job_depto_id')
     def _check_department_job_consistency(self):
         for version in self:
             if not version.job_depto_id:
@@ -31,7 +28,44 @@ class HrEmployee(models.Model):
         "UNIQUE (registration_number)",
         "The registration number must be unique!",
     )
-    
+
+    def _sync_user_job_groups(self, user, old_job, new_job):
+        """Aplica al usuario los grupos del puesto, respetando los grupos manuales."""
+        if not user:
+            return
+
+        old_groups = old_job.access_group_ids if old_job else self.env['res.groups']
+        new_groups = new_job.access_group_ids if new_job else self.env['res.groups']
+
+        to_add = new_groups - old_groups
+        to_remove = old_groups - new_groups
+
+        # Proteger grupos base para acceso al sistema)
+        protected = (
+            self.env.ref('base.group_user', raise_if_not_found=False)
+            | self.env.ref('base.group_portal', raise_if_not_found=False)
+        )
+        to_remove -= protected
+
+        cmds = [(4, g.id) for g in to_add] + [(3, g.id) for g in to_remove]
+        if cmds:
+            user.write({'group_ids': cmds})
+
+    @api.depends('department_id', 'department_id.manager_id', 'department_id.parent_id', 'department_id.parent_id.manager_id')
+    def _compute_parent_id(self):
+        for employee in self:
+            department = employee.department_id
+            if not department:
+                employee.parent_id = False
+                continue
+            # El empleado es manager → subimos al manager del depto padre
+            employee.parent_id = department.parent_id.manager_id if employee == department.manager_id else department.manager_id
+
+    @api.onchange('department_id')
+    def _onchange_depto(self):
+        if self.job_depto_id != self.department_id:
+            self.job_id = False
+
     # -------------------------------------------------------------------------
     # Contact synchronization
     # -------------------------------------------------------------------------
@@ -102,18 +136,7 @@ class HrEmployee(models.Model):
     # -------------------------------------------------------------------------
     # OVERRIDE
     # -------------------------------------------------------------------------
-    parent_id = fields.Many2one('hr.employee', 'Manager', compute='_compute_parent_id', store=True, readonly=True,
-        domain="['|', ('company_id', '=', False), ('company_id', 'in', allowed_company_ids)]")
-
-    @api.depends('department_id', 'department_id.manager_id', 'department_id.parent_id', 'department_id.parent_id.manager_id')
-    def _compute_parent_id(self):
-        for employee in self:
-            department = employee.department_id
-            if not department:
-                employee.parent_id = False
-                continue
-            # El empleado es manager → subimos al manager del depto padre
-            employee.parent_id = department.parent_id.manager_id if employee == department.manager_id else department.manager_id
+    parent_id = fields.Many2one(compute='_compute_parent_id', store=True, readonly=True)
 
     def _remove_work_contact_id(self, user, employee_company):
         """ 
@@ -150,6 +173,7 @@ class HrEmployee(models.Model):
     def write(self, vals):
         unarchiving = vals.get('active') is True
         changing_job = 'job_id' in vals and vals['job_id']
+        old_jobs = {emp.id: emp.job_id for emp in self} if 'job_id' in vals else {}
         
         # Staffing
         if unarchiving or changing_job:
@@ -171,7 +195,19 @@ class HrEmployee(models.Model):
             for job_id, count in job_counts.items():
                 self.env['hr.job'].browse(job_id)._check_vacant_position(additional=count)
         
-        return super().write(vals)
+        res = super().write(vals)
+        
+        # Sincronizar grupos según puesto
+        if 'job_id' in vals:
+            for emp in self:
+                if emp.user_id:
+                    self._sync_user_job_groups(emp.user_id, old_jobs[emp.id], emp.job_id)
+        elif 'user_id' in vals:
+            for emp in self:
+                if emp.user_id and emp.job_id:
+                    self._sync_user_job_groups(emp.user_id, self.env['hr.job'], emp.job_id)
+
+        return res
 
     # -------------------------------------------------------------------------
     # Calculate image from dms

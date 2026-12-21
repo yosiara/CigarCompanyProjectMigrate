@@ -6,7 +6,6 @@
     'Yosiel R. Arango Arencibia. ',
     'category': 'Human Resources',
     "license": "LGPL-3",
-    'sequence': 5,
     'summary': 'Human Resources Customization for the Lázaro Peña Cigar Company. Holguín, Cuba.',
     'description': """
 Hr Turei
@@ -14,7 +13,7 @@ Hr Turei
 
 Human Resources Customization for the Lázaro Peña Cigar Company. Holguín, Cuba.
     """,
-    'depends': ['base', 'hr', 'hr_recruitment', 'resource', 'dms'],
+    'depends': ['base', 'hr', 'hr_recruitment', 'hr_attendance', 'resource', 'dms'],
     'auto_install': ['hr'],
     'data': [
         # Data
@@ -24,11 +23,10 @@ Human Resources Customization for the Lázaro Peña Cigar Company. Holguín, Cub
         'data/cron_data.xml',
         'data/hr_staffing_plan_sequence_data.xml',
         # Security
-        'security/staffing_groups.xml',
+        'security/security.xml',
         'security/ir.access.csv',
         # Views
         'views/hr_employee_views.xml',
-        # 'views/res_user_views.xml',
         'views/hr_applicant_views.xml',
         'views/hr_job_views.xml',
         'views/hr_staffing_plan_views.xml',

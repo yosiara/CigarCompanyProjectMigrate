@@ -15,7 +15,7 @@ Calendar Turei
 Customizing the calendar module for the Lázaro Peña Cigar Company. Holguín, Cuba.
     """,
     'depends': ['calendar', 'hr'],
-    'auto_install': ['calendar'],
+    # 'auto_install': ['calendar'],
     'data': [
         # Security
         'security/calendar_turei_security.xml',

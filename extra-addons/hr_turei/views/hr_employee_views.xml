@@ -23,6 +23,9 @@
             <xpath expr="//field[@name='job_title']" position="attributes">
                 <attribute name="readonly">1</attribute>
             </xpath>
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
             <field name="job_id" position="attributes">
                 <attribute name="domain">[('department_id', '=', department_id)]</attribute>
                 <attribute name="context">{'default_no_of_recruitment': 0, 'default_is_favorite': False, 'default_department_id': department_id, 'from_employee_form': True}</attribute>

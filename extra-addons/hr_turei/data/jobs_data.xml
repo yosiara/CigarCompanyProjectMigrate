@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <data noupdate="1">
+    <data noupdate="0">
 
         <!-- ================= DIRECCIÓN GENERAL ================= -->
         <record id="job_dir_general" model="hr.job">
@@ -91,6 +91,11 @@
             <field name="name">Director de Capital Humano</field>
             <field name="department_id" ref="dept_dir_capital_humano"/>
             <field name="code">DIR-CAPH-DIR</field>
+            <field name="access_group_ids" eval="[
+                (4, ref('hr.group_hr_manager')),
+                (4, ref('hr_recruitment.group_hr_recruitment_manager')),
+                (4, ref('hr_attendance.group_hr_attendance_manager')),
+            ]"/>
         </record>
         <record id="job_esp_b_seg_salud" model="hr.job">
             <field name="name">Especialista "B" en Seguridad y Salud en el Trabajo</field>
@@ -101,16 +106,27 @@
             <field name="name">Especialista "B" en Gestión de Recursos Humanos</field>
             <field name="department_id" ref="dept_dir_capital_humano"/>
             <field name="code">DIR-CAPH-ESP-RRHH</field>
+            <field name="access_group_ids" eval="[
+                (4, ref('hr_recruitment.group_hr_recruitment_manager')),
+            ]"/>
         </record>
         <record id="job_esp_b_rrhh_ep" model="hr.job">
             <field name="name">Especialista "B" en Gestión de Recursos Humanos (EP)</field>
             <field name="department_id" ref="dept_grupo_capital_humano"/>
             <field name="code">GRP-CAPH-ESP-EP</field>
+            <field name="access_group_ids" eval="[
+                (4, ref('hr.group_hr_manager')),
+                (4, ref('hr_attendance.group_hr_attendance_manager')),
+            ]"/>
         </record>
         <record id="job_esp_b_rrhh_grp" model="hr.job">
             <field name="name">Especialista "B" en Gestión de Recursos Humanos</field>
             <field name="department_id" ref="dept_grupo_capital_humano"/>
             <field name="code">GRP-CAPH-ESP-B</field>
+            <field name="access_group_ids" eval="[
+                (4, ref('hr.group_hr_manager')),
+                (4, ref('hr_attendance.group_hr_attendance_manager')),
+            ]"/>
         </record>
 
         <!-- ================= DIRECCIÓN TÉCNICA Y DE DESARROLLO ================= -->
@@ -135,20 +151,30 @@
             <field name="code">GRP-CAL-ESP-B</field>
         </record>
         
-        <!-- Informática con permisos de usuario -->
+        <!-- Informática con permisos manager en todo el sistema -->
         <record id="job_esp_b_info_ep" model="hr.job">
             <field name="name">Especialista "B" en Ciencias Informáticas (EP)</field>
             <field name="department_id" ref="dept_grupo_informatica"/>
-            <field name="access_group_ids" eval="[
-                (6, 0, [ref('hr.group_hr_manager')]),
-            ]"/>
             <field name="code">GRP-INF-ESP-EP</field>
+            <field name="access_group_ids" eval="[
+                (4, ref('base.group_system')),
+                (4, ref('hr.group_hr_manager')),
+                (4, ref('hr_attendance.group_hr_attendance_manager')),
+                (4, ref('hr_recruitment.group_hr_recruitment_manager')),
+                (4, ref('dms.group_dms_manager')),
+            ]"/>
         </record>
         <record id="job_esp_b_info" model="hr.job">
             <field name="name">Especialista "B" en Ciencias Informáticas</field>
             <field name="department_id" ref="dept_grupo_informatica"/>
-            <field name="access_group_ids" eval="[(6, 0, [ref('hr.group_hr_manager')])]"/>
             <field name="code">GRP-INF-ESP-B</field>
+            <field name="access_group_ids" eval="[
+                (4, ref('base.group_system')),
+                (4, ref('hr.group_hr_manager')),
+                (4, ref('hr_attendance.group_hr_attendance_manager')),
+                (4, ref('hr_recruitment.group_hr_recruitment_manager')),
+                (4, ref('dms.group_dms_manager')),
+            ]"/>
         </record>
 
         <record id="job_esp_b_normalizacion_ep" model="hr.job">
@@ -697,7 +723,7 @@
             <field name="code">DPT-TRANS-CHOF-A</field>
         </record>
         <record id="job_chofer_omnibus_b" model="hr.job">
-            <field name="name">Chofer de Ómnibus "B"</field>
+            <field name="name">Chofer "B" de Ómnibus</field>
             <field name="department_id" ref="dept_transporte"/>
             <field name="code">DPT-TRANS-CHOF-B</field>
         </record>
