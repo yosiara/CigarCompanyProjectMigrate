@@ -2,7 +2,7 @@
 {
     'name': 'ICT',
     'version': '18.1',
-    'category': 'Inventory',
+    'category': 'Services/ICT',
     'summary': 'Information and Communication Technologies',
     'description': """
         Module to manage ICT:
