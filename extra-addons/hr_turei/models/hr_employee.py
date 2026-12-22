@@ -19,10 +19,16 @@ class HrVersion(models.Model):
             if version.job_depto_id != version.department_id:
                 raise ValidationError(_("Inconsistency between the employee's department and the job's department."))
 
+    @api.depends('job_id.name')
+    def _compute_job_title(self):
+        for version in self:
+            version.job_title = version.job_id.name
+
 class HrEmployee(models.Model):
     _inherit = 'hr.employee'
 
     registration_number = fields.Char(string='Registration Number')
+    user_can_edit = fields.Boolean(related='user_id.can_edit')
 
     _registration_number_uniq = models.Constraint(
         "UNIQUE (registration_number)",
@@ -40,7 +46,7 @@ class HrEmployee(models.Model):
         to_add = new_groups - old_groups
         to_remove = old_groups - new_groups
 
-        # Proteger grupos base para acceso al sistema)
+        # Proteger grupos base para acceso al sistema
         protected = (
             self.env.ref('base.group_user', raise_if_not_found=False)
             | self.env.ref('base.group_portal', raise_if_not_found=False)
@@ -127,11 +133,11 @@ class HrEmployee(models.Model):
         store=True,
     )
 
-    @api.depends(lambda self: self._get_fields())
+    @api.depends(lambda self: (*self._get_fields(), 'work_contact_id'))
     def _compute_partner_sync_trigger(self):
         self._sync_partners()
         for employee in self:
-            employee.partner_sync_trigger = str(fields.Datetime.now())
+            employee.partner_sync_trigger = fields.Datetime.now()
 
     # -------------------------------------------------------------------------
     # OVERRIDE

@@ -35,7 +35,6 @@ class ResUsersExtended(models.Model):
         return self.env['hr.employee'].search([
             ('work_email', '=ilike', f'{username}@%'),
             ('work_contact_id', '!=', False),
-            ('work_contact_id.user_ids', '=', False),
             ('user_id', '=', False),
             ('active', '=', True),
         ], limit=1)
