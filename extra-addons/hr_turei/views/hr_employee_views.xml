@@ -7,6 +7,7 @@
         <field name="inherit_id" ref="hr.view_employee_filter"/>
         <field name="arch" type="xml">
             <xpath expr="//search" position="inside">
+                <field name="registration_number"/>
                 <filter string="No photo" name="no_real_photo" domain="[('has_real_photo', '=', False)]"/>
             </xpath>
         </field>

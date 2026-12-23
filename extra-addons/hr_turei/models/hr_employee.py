@@ -279,13 +279,23 @@ class HrEmployee(models.Model):
     def _compute_image_from_dms(self):
         for emp in self:
             doc = emp._get_dms_photo()
-            emp.image_1920 = doc.image_1920 if doc else emp._avatar_generate_svg()
+            if doc:
+                emp.image_1920 = doc.image_1920
+            elif emp.name:
+                emp.image_1920 = emp._avatar_generate_svg()
+            else:
+                emp.image_1920 = False
 
     def _sync_photo_from_dms(self):
         """Fuerza la sincronización desde el DMS. Llamable desde cualquier sitio."""
         for emp in self:
             doc = emp._get_dms_photo()
-            emp.image_1920 = doc.image_1920 if doc else emp._avatar_generate_svg()
+            if doc:
+                emp.image_1920 = doc.image_1920
+            elif emp.name:
+                emp.image_1920 = emp._avatar_generate_svg()
+            else:
+                emp.image_1920 = False
 
     @api.model
     def _sync_photo_by_registration_number(self, registration_number):
