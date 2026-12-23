@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 16:51+0000\n"
-"PO-Revision-Date: 2026-12-11 16:51+0000\n"
+"POT-Creation-Date: 2026-12-23 20:48+0000\n"
+"PO-Revision-Date: 2026-12-23 20:48+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -58,7 +58,7 @@ msgstr "Evento del calendario"
 #. module: calendar_turei
 #: model:ir.module.module,shortdesc:base.module_calendar_turei
 msgid "Calendar Turei"
-msgstr "Calendar Turei"
+msgstr ""
 
 #. module: calendar_turei
 #: model_terms:ir.ui.view,arch_db:calendar_turei.calendar_print_individual_plan_wzd_view_form
@@ -172,12 +172,12 @@ msgstr "Alta"
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_print_individual_plan__id
 #: model:ir.model.fields,field_description:calendar_turei.field_report_calendar_turei_report_individual_plan__id
 msgid "ID"
-msgstr "ID"
+msgstr ""
 
 #. module: calendar_turei
 #: model:ir.model.fields.selection,name:calendar_turei.selection__calendar_turei_print_individual_plan__type__individual
 msgid "Individual"
-msgstr "Individual"
+msgstr ""
 
 #. module: calendar_turei
 #. odoo-python
@@ -264,7 +264,7 @@ msgstr "Nombre *"
 #. module: calendar_turei
 #: model:res.groups.privilege,placeholder:calendar_turei.res_groups_privilege_calendar_turei
 msgid "No"
-msgstr "No"
+msgstr ""
 
 #. module: calendar_turei
 #. odoo-javascript
@@ -275,7 +275,7 @@ msgstr "Sin registros"
 #. module: calendar_turei
 #: model:ir.model.fields.selection,name:calendar_turei.selection__calendar_event__priority__1
 msgid "Normal"
-msgstr "Normal"
+msgstr ""
 
 #. module: calendar_turei
 #: model:ir.actions.act_window,name:calendar_turei.action_calendar_organizational_group
@@ -305,7 +305,7 @@ msgstr "Período *"
 #. module: calendar_turei
 #: model:ir.model.fields.selection,name:calendar_turei.selection__calendar_event__task_type__plan
 msgid "Plan"
-msgstr "Plan"
+msgstr ""
 
 #. module: calendar_turei
 #: model_terms:ir.ui.view,arch_db:calendar_turei.calendar_print_individual_plan_wzd_view_form
@@ -428,3 +428,8 @@ msgstr "Mié"
 #: model:ir.ui.menu,name:calendar_turei.print_individual_plan_menu
 msgid "Work Plan"
 msgstr "Plan de trabajo"
+
+#. module: calendar_turei
+#: model_terms:ir.ui.view,arch_db:calendar_turei.view_calendar_event_form_inherit
+msgid "e.g. Biz lunch"
+msgstr "p. ej., Com. neg."

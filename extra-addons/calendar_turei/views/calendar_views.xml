@@ -13,7 +13,7 @@
             </field>
             <field name="name" position="after">
                 <label for="short_name">Short Name</label>
-                <field name="short_name"/>
+                <field name="short_name" placeholder="e.g. Biz lunch"/>
             </field>
             <field name="event_tz" position="before">
                 <field name="task_type"/>
