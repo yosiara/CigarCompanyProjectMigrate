@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 16:50+0000\n"
-"PO-Revision-Date: 2026-12-11 16:50+0000\n"
+"POT-Creation-Date: 2026-12-23 16:14+0000\n"
+"PO-Revision-Date: 2026-12-23 16:14+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -104,7 +104,7 @@ msgstr "<strong>Periodo:</strong>"
 #. module: hr_turei
 #: model_terms:ir.ui.view,arch_db:hr_turei.report_hr_staffing_plan_document
 msgid "<strong>Plan:</strong>"
-msgstr "<strong>Plan:</strong>"
+msgstr ""
 
 #. module: hr_turei
 #: model_terms:ir.ui.view,arch_db:hr_turei.report_hr_staffing_plan_document
@@ -114,17 +114,32 @@ msgstr "<strong>Elaborado por</strong>"
 #. module: hr_turei
 #: model_terms:ir.ui.view,arch_db:hr_turei.report_hr_staffing_plan_document
 msgid "<strong>REUP:</strong>"
-msgstr "<strong>REUP:</strong>"
+msgstr ""
 
 #. module: hr_turei
 #: model_terms:ir.ui.view,arch_db:hr_turei.report_hr_staffing_plan_document
 msgid "<strong>Subtotal</strong>"
-msgstr "<strong>Subtotal</strong>"
+msgstr ""
 
 #. module: hr_turei
 #: model_terms:ir.ui.view,arch_db:hr_turei.report_hr_staffing_plan_document
 msgid "<strong>Total Monthly Salary</strong>"
 msgstr "<strong>Salario Mensual Total</strong>"
+
+#. module: hr_turei
+#: model:dms.access.group,name:hr_turei.dms_access_group_human_capital
+msgid "Acceso Capital Humano"
+msgstr ""
+
+#. module: hr_turei
+#: model:ir.model.fields,field_description:hr_turei.field_hr_job__access_group_ids
+msgid "Access Group"
+msgstr "Grupo de Acceso"
+
+#. module: hr_turei
+#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_job_form_inherit
+msgid "Access Rights"
+msgstr "Derechos de acceso"
 
 #. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__message_needaction
@@ -168,12 +183,66 @@ msgid "Age"
 msgstr "Edad"
 
 #. module: hr_turei
+#: model:hr.job,name:hr_turei.job_agente_grupo_seguridad
+#: model:hr.job,name:hr_turei.job_agente_seg_i
+#: model:hr.job,name:hr_turei.job_agente_seg_ii
+#: model:hr.job,name:hr_turei.job_agente_seg_iii
+#: model:hr.job,name:hr_turei.job_agente_seg_vi
+msgid "Agente de Seguridad y Protección"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_ajustador_a
+msgid "Ajustador Reparador \"A\""
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_albanil_a
+msgid "Albañil \"A\""
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_albanil_b
+msgid "Albañil \"B\""
+msgstr ""
+
+#. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_family_member__alive
 msgid "Alive"
 msgstr "Vive"
 
 #. module: hr_turei
-#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_job_form_inherit_annex14
+#: model:hr.department,name:hr_turei.dept_almacen_insumos
+msgid "Almacén de Insumos"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_almacen_piezas
+msgid "Almacén de Piezas"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_almacen_prod_term
+msgid "Almacén de Producto Terminado"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_almacen_tercios
+msgid "Almacén de Tercios"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_almacen_viveres
+msgid "Almacén de Víveres"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_analista_a_agro
+msgid "Analista \"A\" Agroindustrial"
+msgstr ""
+
+#. module: hr_turei
+#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_job_form_inherit
 msgid "Annex 14"
 msgstr "Anexo 14"
 
@@ -202,7 +271,7 @@ msgstr "Aprobado"
 #. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_job__approved_headcount
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan_line__approved_headcount
-#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_job_form_inherit_annex14
+#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_job_form_inherit
 msgid "Approved Headcount"
 msgstr "Plantilla Aprobada"
 
@@ -240,9 +309,64 @@ msgid "Attachment Count"
 msgstr "Cantidad de Adjuntos"
 
 #. module: hr_turei
+#: model:hr.job,name:hr_turei.job_auditor_principal
+msgid "Auditor Principal"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_aux_esp_op_serv
+msgid "Auxiliar Especial Operativo de Servicios"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_aux_gral_op_serv
+msgid "Auxiliar General Operativo de Servicios"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_aux_gral_cocina
+msgid "Auxiliar General de Cocina"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_aux_gral_serv
+msgid "Auxiliar General de Servicios"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_aux_pedagogica
+msgid "Auxiliar Pedagógica"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_aux_limpieza_cocina
+#: model:hr.job,name:hr_turei.job_aux_limpieza_serv_int
+msgid "Auxiliar de Limpieza"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_ayudante_abast_ti
+#: model:hr.job,name:hr_turei.job_ayudante_abast_tii
+#: model:hr.job,name:hr_turei.job_ayudante_alm_insumos
+#: model:hr.job,name:hr_turei.job_ayudante_alm_prod_term
+#: model:hr.job,name:hr_turei.job_ayudante_alm_tercios
+#: model:hr.job,name:hr_turei.job_ayudante_alm_viveres
+#: model:hr.job,name:hr_turei.job_ayudante_cig_i
+#: model:hr.job,name:hr_turei.job_ayudante_cig_ii
+#: model:hr.job,name:hr_turei.job_ayudante_hebra_i
+#: model:hr.job,name:hr_turei.job_ayudante_hebra_ii
+#: model:hr.job,name:hr_turei.job_ayudante_hebra_mant
+#: model:hr.job,name:hr_turei.job_ayudante_produccion_cigarrillos
+#: model:hr.job,name:hr_turei.job_ayudante_serv_grales
+#: model:hr.job,name:hr_turei.job_ayudante_tabaco
+#: model:hr.job,name:hr_turei.job_ayudante_taller
+msgid "Ayudante"
+msgstr ""
+
+#. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__belongs_bpd
 msgid "BPD"
-msgstr "BPD"
+msgstr ""
 
 #. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__birthplace
@@ -255,14 +379,95 @@ msgid "Blouse/Shirt Size"
 msgstr "Talla de Blusa o Camisa"
 
 #. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_brigada_abast_ti
+msgid "Brigada Abastecimiento y Limpieza TI"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_brigada_abast_tii
+msgid "Brigada Abastecimiento y Limpieza TII"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_brigada_cocina
+msgid "Brigada Cocina Comedor"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_brigada_1_cig_i
+msgid "Brigada No. 1 de Producción de Cigarrillos TI"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_brigada_1_cig_ii
+msgid "Brigada No. 1 de Producción de Cigarrillos TII"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_brigada_2_cig_i
+msgid "Brigada No. 2 de Producción de Cigarrillos TI"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_brigada_2_cig_ii
+msgid "Brigada No. 2 de Producción de Cigarrillos TII"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_brigada_3_cig_i
+msgid "Brigada No. 3 de Producción de Cigarrillos TI"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_brigada_3_cig_ii
+msgid "Brigada No. 3 de Producción de Cigarrillos TII"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_brigada_4_cig_i
+msgid "Brigada No. 4 de Producción de Cigarrillos TI"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_brigada_4_cig_ii
+msgid "Brigada No. 4 de Producción de Cigarrillos TII"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_brigada_5_cig_i
+msgid "Brigada No. 5 de Producción de Cigarrillos TI"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_brigada_5_cig_ii
+msgid "Brigada No. 5 de Producción de Cigarrillos TII"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_brigada_tabaco
+msgid "Brigada de Planta de Tabaco Reconstituido y Farolera"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_brigada_casa_inf
+msgid "Brigada de la Casa Infantil"
+msgstr ""
+
+#. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__belongs_cdr
 msgid "CDR"
-msgstr "CDR"
+msgstr ""
 
 #. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__belongs_ctc
 msgid "CTC"
-msgstr "CTC"
+msgstr ""
+
+#. module: hr_turei
+#: model:ir.model.fields,field_description:hr_turei.field_hr_employee__user_can_edit
+#: model:ir.model.fields,field_description:hr_turei.field_res_users__can_edit
+msgid "Can Edit"
+msgstr "Puede editar"
 
 #. module: hr_turei
 #: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_staffing_plan_form
@@ -297,6 +502,16 @@ msgid "Candidate Work Experience"
 msgstr "Experiencia Laboral del Candidato"
 
 #. module: hr_turei
+#: model:hr.job,name:hr_turei.job_carpintero_a
+msgid "Carpintero Encofrador \"A\""
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_chequeador
+msgid "Chequeador de Parqueo y Taquilla"
+msgstr ""
+
+#. module: hr_turei
 #: model:ir.model.fields.selection,name:hr_turei.selection__hr_applicant_family_member__relation_type__child
 msgid "Child"
 msgstr "Hijo"
@@ -304,7 +519,37 @@ msgstr "Hijo"
 #. module: hr_turei
 #: model:ir.model.fields.selection,name:hr_turei.selection__hr_applicant__educational_level__chiv
 msgid "Chiv."
-msgstr "Chiv."
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_chofer_a
+msgid "Chofer \"A\""
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_chofer_omnibus_b
+msgid "Chofer \"B\" de Ómnibus"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_chofer_c
+msgid "Chofer \"C\""
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_chofer_d
+msgid "Chofer \"D\""
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_cocinero_int_c
+msgid "Cocinero Integral \"C\""
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_cocinero_int_c_jefe
+msgid "Cocinero Integral \"C\" (JB)"
+msgstr ""
 
 #. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_department__code
@@ -429,6 +674,21 @@ msgstr ""
 "determinado."
 
 #. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_almacenes_cocina
+msgid "Departamento de Almacenes y Cocina Comedor"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_logistica
+msgid "Departamento de Logística"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_transporte
+msgid "Departamento de Transporte"
+msgstr ""
+
+#. module: hr_turei
 #: model:ir.model,name:hr_turei.model_hr_department
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__department_id
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan_line__department_id
@@ -438,6 +698,107 @@ msgid "Department"
 msgstr "Departamento"
 
 #. module: hr_turei
+#: model:hr.job,name:hr_turei.job_dep_d_gastronomia_area_cocina
+#: model:hr.job,name:hr_turei.job_dep_d_gastronomia_brigada_cocina
+msgid "Dependiente Integral \"D\" de Gastronomía"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_dep_alm_insumos
+#: model:hr.job,name:hr_turei.job_dep_alm_piezas
+#: model:hr.job,name:hr_turei.job_dep_alm_prod_term
+#: model:hr.job,name:hr_turei.job_dep_alm_tercios
+#: model:hr.job,name:hr_turei.job_dep_alm_viveres
+msgid "Dependiente de Almacén"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_dir_general
+msgid "Dirección General"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_dir_serv_tecnicos
+msgid "Dirección Integral de Servicios Técnicos"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_dir_produccion_cigarrillos
+msgid "Dirección Producción de Cigarrillos"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_dir_tecnica_desarrollo
+msgid "Dirección Técnica y de Desarrollo"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_dir_capital_humano
+msgid "Dirección de Capital Humano"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_dir_contabilidad
+msgid "Dirección de Contabilidad y Finanzas"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_dir_logistica
+msgid "Dirección de Logística, Comercial y Servicios"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_dir_seguridad
+msgid "Dirección de Seguridad y Protección Interna"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_dir_adjunto
+msgid "Director Adjunto"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_dir_general
+msgid "Director General"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_dir_serv_tecnicos
+msgid "Director Integral de Servicios Técnicos"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_dir_tecnica
+msgid "Director Técnico y de Desarrollo"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_dir_capital_humano
+msgid "Director de Capital Humano"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_dir_contabilidad
+msgid "Director de Contabilidad y Finanzas"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_dir_logistica
+msgid "Director de Logística Comercial y Servicios"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_dir_produccion
+msgid "Director de Producción de Cigarrillos"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_dir_seguridad
+msgid "Director de Seguridad y Protección Interna"
+msgstr ""
+
+#. module: hr_turei
+#: model:ir.model.fields,field_description:hr_turei.field_dms_file__display_name
 #: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__display_name
 #: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_family_member__display_name
 #: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_management_position__display_name
@@ -447,6 +808,7 @@ msgstr "Departamento"
 #: model:ir.model.fields,field_description:hr_turei.field_hr_job__display_name
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__display_name
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan_line__display_name
+#: model:ir.model.fields,field_description:hr_turei.field_hr_version__display_name
 #: model:ir.model.fields,field_description:hr_turei.field_res_company__display_name
 #: model:ir.model.fields,field_description:hr_turei.field_res_users__display_name
 #: model:ir.model.fields,field_description:hr_turei.field_resource_resource__display_name
@@ -470,6 +832,11 @@ msgid "Draft Plans"
 msgstr "Planes en Borrador"
 
 #. module: hr_turei
+#: model:hr.job,name:hr_turei.job_educadora
+msgid "Educadora de Círculos Infantiles"
+msgstr ""
+
+#. module: hr_turei
 #: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_applicant_form_inherit_personal_data
 msgid "Education"
 msgstr "Escolaridad"
@@ -480,9 +847,43 @@ msgid "Educational Level"
 msgstr "Nivel Escolar Vencido"
 
 #. module: hr_turei
+#: model:hr.job,name:hr_turei.job_electricista_a_auto
+msgid "Electricista \"A\" Automotor"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_electricista_a_mant
+msgid "Electricista \"A\" de Mantenimiento"
+msgstr ""
+
+#. module: hr_turei
+#: model:ir.model.fields,field_description:hr_turei.field_res_users__email
+msgid "Email"
+msgstr "Correo electrónico"
+
+#. module: hr_turei
 #: model:ir.model,name:hr_turei.model_hr_employee
 msgid "Employee"
 msgstr "Empleado"
+
+#. module: hr_turei
+#: model:ir.model,name:hr_turei.model_hr_version
+msgid "Employee Record"
+msgstr "Contrato del empleado"
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_enc_act_grales
+msgid "Encargada de Actividades Generales"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_enc_alm_insumos
+#: model:hr.job,name:hr_turei.job_enc_alm_piezas
+#: model:hr.job,name:hr_turei.job_enc_alm_prod_term
+#: model:hr.job,name:hr_turei.job_enc_alm_tercios
+#: model:hr.job,name:hr_turei.job_enc_alm_viveres
+msgid "Encargado de Almacén"
+msgstr ""
 
 #. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__date_to
@@ -495,9 +896,190 @@ msgid "Enforce Staffing Plan"
 msgstr "Aplicar Plan de Dotación"
 
 #. module: hr_turei
+#: model:hr.job,name:hr_turei.job_engrasador_auto
+msgid "Engrasador Automotor"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_a_juridico
+msgid "Especialista \"A\" Jurídico"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_a_aba_mant_cig_ii
+#: model:hr.job,name:hr_turei.job_esp_a_abast_logistica
+msgid "Especialista \"A\" en Abastecimiento Técnico Material"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_a_autom
+msgid "Especialista \"A\" en Automatización"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_a_autom_ep
+msgid "Especialista \"A\" en Automatización (EP)"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_a_cuadros
+msgid "Especialista \"A\" en Cuadros"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_a_mant_cig_i
+#: model:hr.job,name:hr_turei.job_esp_a_mant_cig_ii
+#: model:hr.job,name:hr_turei.job_esp_a_mant_hebra
+#: model:hr.job,name:hr_turei.job_esp_a_mant_ing
+#: model:hr.job,name:hr_turei.job_esp_a_mant_prev
+#: model:hr.job,name:hr_turei.job_esp_a_mant_tec
+msgid "Especialista \"A\" en Mantenimiento Industrial"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_a_mant_ep_cig_i
+#: model:hr.job,name:hr_turei.job_esp_a_mant_ep_cig_ii
+#: model:hr.job,name:hr_turei.job_esp_a_mant_ep_hebra
+#: model:hr.job,name:hr_turei.job_esp_a_mant_ep_ing
+#: model:hr.job,name:hr_turei.job_esp_a_mant_ep_prev
+#: model:hr.job,name:hr_turei.job_esp_a_mant_ep_tec
+msgid "Especialista \"A\" en Mantenimiento Industrial (EP)"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_a_obras
+msgid "Especialista \"A\" en obras de Arquitectura Industriales"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_b_seg_tec_info
+msgid ""
+"Especialista \"B\" de Seguridad Técnica de la Información en Soportes "
+"Informáticos."
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_b_abast_almacenes
+#: model:hr.job,name:hr_turei.job_esp_b_abast_logistica
+msgid "Especialista \"B\" en Abastecimiento Técnico Material"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_b_ahorro
+msgid "Especialista \"B\" en Ahorro y Uso Racional de la Energía"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_b_info
+msgid "Especialista \"B\" en Ciencias Informáticas"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_b_info_ep
+msgid "Especialista \"B\" en Ciencias Informáticas (EP)"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_b_comunicacion
+msgid "Especialista \"B\" en Comunicación y Gestión Documental"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_b_gest_com
+msgid "Especialista \"B\" en Gestión Comercial"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_b_econ_cont
+#: model:hr.job,name:hr_turei.job_esp_b_econ_inv
+#: model:hr.job,name:hr_turei.job_esp_b_econ_plan
+#: model:hr.job,name:hr_turei.job_esp_ges_economica_contabilidad
+msgid "Especialista \"B\" en Gestión Económica"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_b_econ_cont_ep
+#: model:hr.job,name:hr_turei.job_esp_b_econ_inv_ep
+#: model:hr.job,name:hr_turei.job_esp_b_econ_plan_ep
+msgid "Especialista \"B\" en Gestión Económica (EP)"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_b_rrhh
+#: model:hr.job,name:hr_turei.job_esp_b_rrhh_grp
+msgid "Especialista \"B\" en Gestión de Recursos Humanos"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_b_rrhh_ep
+msgid "Especialista \"B\" en Gestión de Recursos Humanos (EP)"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_b_calidad
+msgid "Especialista \"B\" en Gestión de la Calidad"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_b_calidad_ep
+msgid "Especialista \"B\" en Gestión de la Calidad (EP)"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_b_mant_cig_i
+#: model:hr.job,name:hr_turei.job_esp_b_mant_cig_ii
+#: model:hr.job,name:hr_turei.job_esp_b_mant_hebra
+#: model:hr.job,name:hr_turei.job_esp_b_mant_ind_hebra_i
+#: model:hr.job,name:hr_turei.job_esp_b_mant_ind_hebra_ii
+msgid "Especialista \"B\" en Mantenimiento Industrial"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_b_metrologia
+msgid "Especialista \"B\" en Metrología"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_b_normalizacion
+msgid "Especialista \"B\" en Normalización"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_b_normalizacion_ep
+msgid "Especialista \"B\" en Normalización (EP)"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_b_seg_salud
+msgid "Especialista \"B\" en Seguridad y Salud en el Trabajo"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_c_integral
+msgid "Especialista \"C\" Integral para las Actividades Agroindustrial y Forestal"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_sup_mec_tec
+#: model:hr.job,name:hr_turei.job_esp_sup_mecanico
+msgid "Especialista Superior Mecánico"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_esp_climatizacion
+msgid "Especialista en Climatización y Refrigeración"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_estudiante_mant_prev
+#: model:hr.job,name:hr_turei.job_estudiante_produccion_cigarrillos
+msgid "Estudiante"
+msgstr ""
+
+#. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__belongs_fmc
 msgid "FMC"
-msgstr "FMC"
+msgstr ""
 
 #. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__family_member_ids
@@ -514,6 +1096,11 @@ msgstr "Padre"
 #: model:ir.model.fields.selection,name:hr_turei.selection__hr_applicant__gender__female
 msgid "Female"
 msgstr "Femenino"
+
+#. module: hr_turei
+#: model:ir.model,name:hr_turei.model_dms_file
+msgid "File"
+msgstr "Archivo"
 
 #. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__message_follower_ids
@@ -542,6 +1129,105 @@ msgid "Gender"
 msgstr "Sexo"
 
 #. module: hr_turei
+#: model:ir.model.fields,help:hr_turei.field_hr_job__access_group_ids
+msgid ""
+"Groups that will be automatically assigned when creating a user for this "
+"position."
+msgstr ""
+"Grupos que se asignarán automáticamente al crear un usuario para este "
+"puesto."
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_grupo_tec_industrial
+msgid "Grupo Técnico - Industrial"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_grupo_contabilidad
+msgid "Grupo de Contabilidad y Costo"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_gestion_tecnologica
+msgid "Grupo de Gestión Tecnológica"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_grupo_capital_humano
+msgid "Grupo de Gestión de Capital Humano"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_grupo_calidad
+msgid "Grupo de Gestión de la Calidad"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_grupo_informatica
+msgid "Grupo de Informática"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_grupo_ingenieria
+msgid "Grupo de Ingeniería"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_grupo_inventarios
+msgid "Grupo de Inventarios"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_grupo_mant_electronico
+msgid "Grupo de Mantenimiento Electrónico"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_grupo_mant_prev
+msgid "Grupo de Mantenimiento Preventivo"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_grupo_mant_hebra
+msgid "Grupo de Mantenimiento Producción de Hebra"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_grupo_mant_cig_i
+msgid "Grupo de Mantenimiento Unidad de Producción de Cigarrillos I"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_grupo_mant_cig_ii
+msgid "Grupo de Mantenimiento Unidad de Producción de Cigarrillos II"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_grupo_normalizacion
+msgid "Grupo de Normalización"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_grupo_planificacion
+msgid "Grupo de Planificación, Finanzas y Control"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_grupo_seguridad
+msgid "Grupo de Seguridad y Protección"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_grupo_video
+msgid "Grupo de Sistemas de Video Vigilancia"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_grupo_tecnologia
+msgid "Grupo de Tecnología e Innovaciones"
+msgstr ""
+
+#. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__has_held_management_position
 msgid "Has Held Management Position"
 msgstr "¿Ha Ocupado Cargos de Dirección?"
@@ -550,6 +1236,11 @@ msgstr "¿Ha Ocupado Cargos de Dirección?"
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__has_message
 msgid "Has Message"
 msgstr "Tiene Mensaje"
+
+#. module: hr_turei
+#: model:ir.model.fields,field_description:hr_turei.field_hr_employee__has_real_photo
+msgid "Has Real Photo"
+msgstr "Incluye fotografía real"
 
 #. module: hr_turei
 #: model:ir.model.fields,help:hr_turei.field_res_company__organism
@@ -564,7 +1255,7 @@ msgstr "Dirección Particular"
 #. module: hr_turei
 #: model:ir.module.module,shortdesc:base.module_hr_turei
 msgid "Hr Turei"
-msgstr "Hr Turei"
+msgstr ""
 
 #. module: hr_turei
 #: model:ir.module.module,summary:base.module_hr_turei
@@ -572,10 +1263,11 @@ msgid ""
 "Human Resources Customization for the Lázaro Peña Cigar Company. Holguín, "
 "Cuba."
 msgstr ""
-"Personalización de Recursos Humanos para la Empresa de Cigarros Lázaro Peña. "
-"Holguín, Cuba."
+"Personalización de Recursos Humanos para la Empresa de Cigarros Lázaro Peña."
+" Holguín, Cuba."
 
 #. module: hr_turei
+#: model:ir.model.fields,field_description:hr_turei.field_dms_file__id
 #: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__id
 #: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_family_member__id
 #: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_management_position__id
@@ -585,11 +1277,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:hr_turei.field_hr_job__id
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__id
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan_line__id
+#: model:ir.model.fields,field_description:hr_turei.field_hr_version__id
 #: model:ir.model.fields,field_description:hr_turei.field_res_company__id
 #: model:ir.model.fields,field_description:hr_turei.field_res_users__id
 #: model:ir.model.fields,field_description:hr_turei.field_resource_resource__id
 msgid "ID"
-msgstr "ID"
+msgstr ""
 
 #. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__activity_exception_icon
@@ -632,6 +1325,20 @@ msgid "Illiterate"
 msgstr "Analfabeto"
 
 #. module: hr_turei
+#: model:ir.model.fields,field_description:hr_turei.field_hr_employee__image_1920
+#: model:ir.model.fields,field_description:hr_turei.field_res_users__image_1920
+msgid "Image"
+msgstr "Imagen"
+
+#. module: hr_turei
+#. odoo-python
+#: code:addons/hr_turei/models/hr_employee.py:0
+msgid ""
+"Inconsistency between the employee's department and the job's department."
+msgstr ""
+"Inconsistencia entre el departamento del empleado y el departamento del puesto."
+
+#. module: hr_turei
 #: model_terms:ir.ui.view,arch_db:hr_turei.view_res_company_form_inherit_staffing
 msgid "Institutional Data"
 msgstr "Datos Institucionales"
@@ -640,6 +1347,96 @@ msgstr "Datos Institucionales"
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__message_is_follower
 msgid "Is Follower"
 msgstr "Es Seguidor"
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_jardinero
+msgid "Jardinero"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_jefe_brig_tabaco
+msgid "Jefe Brigada de la Planta de Tabaco Reconstituido y Farolera"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_jefe_dpto_logistica
+msgid "Jefe Departamento Logística"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_jefe_dpto_almacenes
+msgid "Jefe Departamento de Almacenes"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_jefe_transporte
+msgid "Jefe Departamento de Transporte"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_jefe_grupo_seg
+msgid "Jefe Grupo de Seguridad y Protección"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_jefe_turno_seg
+#: model:hr.job,name:hr_turei.job_jefe_turno_seg_i
+#: model:hr.job,name:hr_turei.job_jefe_turno_seg_ii
+#: model:hr.job,name:hr_turei.job_jefe_turno_seg_iii
+#: model:hr.job,name:hr_turei.job_jefe_turno_seg_vi
+msgid "Jefe Turno de Seguridad y Protección"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_jefe_cig_i
+msgid "Jefe Unidad de Producción de Cigarrillos I"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_jefe_cig_ii
+msgid "Jefe Unidad de Producción de Cigarrillos II"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_jefe_hebra_i
+msgid "Jefe Unidad de Producción de Hebra I"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_jefe_hebra_ii
+msgid "Jefe Unidad de Producción de Hebra II"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_jefe_casa_inf
+msgid "Jefe de Servicio Casa Infantil"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_jefe_cocina
+msgid "Jefe de Servicios Cocina Comedor"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_jefe_serv_grales
+msgid "Jefe de Servicios Generales"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_jefe_serv_internos
+msgid "Jefe de Servicios Internos"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_jefe_taller_mant
+msgid "Jefe de Taller de Mantenimiento General"
+msgstr ""
+
+#. module: hr_turei
+#: model:ir.model.fields,field_description:hr_turei.field_hr_employee__job_depto_id
+#: model:ir.model.fields,field_description:hr_turei.field_hr_version__job_depto_id
+msgid "Job Depto"
+msgstr "Departamento del puesto"
 
 #. module: hr_turei
 #: model:ir.model,name:hr_turei.model_hr_job
@@ -713,6 +1510,16 @@ msgid "Material Symbols icon e.g. checklist"
 msgstr "Icono de Material Symbols, ej. checklist"
 
 #. module: hr_turei
+#: model:hr.job,name:hr_turei.job_mecanico_a_auto
+msgid "Mecánico \"A\" Automotor"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_mecanico_taller_a
+msgid "Mecánico de Taller \"A\""
+msgstr ""
+
+#. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__message_has_error
 msgid "Message Delivery error"
 msgstr "Error de Entrega de Mensaje"
@@ -752,6 +1559,7 @@ msgstr "Mis Planes"
 
 #. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_family_member__name
+#: model:ir.model.fields,field_description:hr_turei.field_res_users__name
 msgid "Name"
 msgstr "Nombre"
 
@@ -788,7 +1596,7 @@ msgstr "Tipo de Próxima Actividad"
 #. module: hr_turei
 #: model:res.groups.privilege,placeholder:hr_turei.res_groups_privilege_staffing_plan
 msgid "No"
-msgstr "No"
+msgstr ""
 
 #. module: hr_turei
 #. odoo-python
@@ -867,7 +1675,7 @@ msgstr "Número de nuevos empleados que espera contratar."
 #: model:ir.model.fields,field_description:hr_turei.field_hr_job__occupational_category
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan_line__occupational_category
 #: model_terms:ir.ui.view,arch_db:hr_turei.report_hr_staffing_plan_document
-#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_job_search_inherit_annex14
+#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_job_search_inherit
 #: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_staffing_plan_line_search
 msgid "Occupational Category"
 msgstr "Categoría Ocupacional"
@@ -884,6 +1692,78 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_staffing_plan_form
 msgid "Open Recruitment"
 msgstr "Abrir Reclutamiento"
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_op_gral_mant
+msgid "Operador General de Mantenimiento y Reparación"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_op_caldera
+msgid "Operador de Caldera"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_op_carga_solar
+msgid "Operador de Carga Solar"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_op_compresor
+msgid "Operador de Compresor"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_operador_eq_ligeros
+msgid "Operador de Equipos Ligeros Rama Agropecuaria"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_operador_montacargas
+msgid "Operador de Montacargas"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_op_agro_esp_abast_ti
+#: model:hr.job,name:hr_turei.job_op_agro_esp_abast_tii
+#: model:hr.job,name:hr_turei.job_op_agro_esp_b1_i
+#: model:hr.job,name:hr_turei.job_op_agro_esp_b1_ii
+#: model:hr.job,name:hr_turei.job_op_agro_esp_b2_i
+#: model:hr.job,name:hr_turei.job_op_agro_esp_b2_ii
+#: model:hr.job,name:hr_turei.job_op_agro_esp_b3_i
+#: model:hr.job,name:hr_turei.job_op_agro_esp_b3_ii
+#: model:hr.job,name:hr_turei.job_op_agro_esp_b4_i
+#: model:hr.job,name:hr_turei.job_op_agro_esp_b4_ii
+#: model:hr.job,name:hr_turei.job_op_agro_esp_b5_i
+#: model:hr.job,name:hr_turei.job_op_agro_esp_b5_ii
+#: model:hr.job,name:hr_turei.job_op_agro_esp_hebra_i
+#: model:hr.job,name:hr_turei.job_op_agro_esp_hebra_ii
+#: model:hr.job,name:hr_turei.job_op_agro_esp_produccion_cigarrillos
+#: model:hr.job,name:hr_turei.job_op_agro_esp_tabaco
+msgid "Operario Agroindustrial Especializado"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_op_agro_esp_tabaco_jb
+#: model:hr.job,name:hr_turei.job_op_agro_jb_abast_ti
+#: model:hr.job,name:hr_turei.job_op_agro_jb_abast_tii
+#: model:hr.job,name:hr_turei.job_op_agro_jb_b1_i
+#: model:hr.job,name:hr_turei.job_op_agro_jb_b1_ii
+#: model:hr.job,name:hr_turei.job_op_agro_jb_b2_i
+#: model:hr.job,name:hr_turei.job_op_agro_jb_b2_ii
+#: model:hr.job,name:hr_turei.job_op_agro_jb_b3_i
+#: model:hr.job,name:hr_turei.job_op_agro_jb_b3_ii
+#: model:hr.job,name:hr_turei.job_op_agro_jb_b4_i
+#: model:hr.job,name:hr_turei.job_op_agro_jb_b4_ii
+#: model:hr.job,name:hr_turei.job_op_agro_jb_b5_i
+#: model:hr.job,name:hr_turei.job_op_agro_jb_b5_ii
+msgid "Operario Agroindustrial Especializado (JB)"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_op_solinera
+msgid "Operario de Solinera"
+msgstr ""
 
 #. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_res_company__organism
@@ -914,7 +1794,32 @@ msgstr "Otros Estudios"
 #. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__belongs_pcc
 msgid "PCC"
-msgstr "PCC"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_pallero_a_hebra
+#: model:hr.job,name:hr_turei.job_pallero_a_ing
+#: model:hr.job,name:hr_turei.job_pallero_a_trans
+msgid "Pallero \"A\""
+msgstr ""
+
+#. module: hr_turei
+#: model:ir.model.fields,field_description:hr_turei.field_hr_employee__partner_sync_trigger
+msgid "Partner Sync Trigger"
+msgstr "Disparador de sincronización con contacto"
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_panolero_ingenieria
+#: model:hr.job,name:hr_turei.job_panolero_mant_prev
+msgid "Pañolero"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_panolero_a_hebra_mant
+#: model:hr.job,name:hr_turei.job_panolero_a_ingenieria
+#: model:hr.job,name:hr_turei.job_panolero_a_transporte
+msgid "Pañolero \"A\""
+msgstr ""
 
 #. module: hr_turei
 #: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_applicant_form_inherit_personal_data
@@ -927,10 +1832,15 @@ msgid "Personal Information"
 msgstr "Información Personal"
 
 #. module: hr_turei
+#: model:ir.model.fields,field_description:hr_turei.field_res_users__phone
+msgid "Phone"
+msgstr "Teléfono"
+
+#. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan_line__plan_id
 #: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_staffing_plan_line_search
 msgid "Plan"
-msgstr "Plan"
+msgstr ""
 
 #. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__line_ids
@@ -943,6 +1853,11 @@ msgstr "Líneas del Plan"
 #: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_staffing_plan_line_search
 msgid "Plan Status"
 msgstr "Estado del Plan"
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_plomero_a
+msgid "Plomero Instalador \"A\""
+msgstr ""
 
 #. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_applicant_management_position__position
@@ -987,6 +1902,11 @@ msgstr "Número de REUP"
 #: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__last_resignation_reason
 msgid "Reason for Last Resignation"
 msgstr "Motivos de la Última Baja"
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_recaudador_comedor
+msgid "Recaudador de Comedores"
+msgstr ""
 
 #. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__name
@@ -1042,9 +1962,9 @@ msgid "Salary"
 msgstr "Salario"
 
 #. module: hr_turei
-#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_job_form_inherit_annex14
+#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_job_form_inherit
 msgid "Salary and Positions"
-msgstr "Salario y Plazas"
+msgstr "Salario y cargos"
 
 #. module: hr_turei
 #: model:ir.model.constraint,message:hr_turei.constraint_hr_staffing_plan_line_salary_not_negative
@@ -1055,7 +1975,7 @@ msgstr "El salario no puede ser negativo."
 #: model:ir.model.fields,field_description:hr_turei.field_hr_job__scale_group
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan_line__scale_group
 #: model_terms:ir.ui.view,arch_db:hr_turei.report_hr_staffing_plan_document
-#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_job_search_inherit_annex14
+#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_job_search_inherit
 #: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_staffing_plan_line_search
 msgid "Scale Group"
 msgstr "Grupo Escala"
@@ -1081,9 +2001,19 @@ msgid "Single"
 msgstr "Soltero"
 
 #. module: hr_turei
+#: model:hr.job,name:hr_turei.job_sistematizador_b
+msgid "Sistematizador \"B\""
+msgstr ""
+
+#. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__skirt_pants_size
 msgid "Skirt/Pants Size"
 msgstr "Talla de Saya o Pantalón"
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_soldador_b
+msgid "Soldador \"B\""
+msgstr ""
 
 #. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__specialty
@@ -1178,7 +2108,12 @@ msgstr "Enviado"
 #. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan_line__subtotal
 msgid "Subtotal"
-msgstr "Subtotal"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_taller_mant_general
+msgid "Taller de Mantenimiento General"
+msgstr ""
 
 #. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_job__no_of_recruitment
@@ -1189,6 +2124,17 @@ msgstr "Objetivo"
 #: model:ir.model.fields.selection,name:hr_turei.selection__hr_applicant__educational_level__technical_medium
 msgid "Technical Medium"
 msgstr "Técnico Medio"
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_tecnologo_a_proc
+msgid "Tecnólogo \"A\" de Procesos Industriales"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_tecnologo_a_proc_ep
+#: model:hr.job,name:hr_turei.job_tecnologo_a_proc_ep_2
+msgid "Tecnólogo \"A\" de Procesos Industriales (EP)"
+msgstr ""
 
 #. module: hr_turei
 #: model:ir.model.constraint,message:hr_turei.constraint_hr_staffing_plan_line_approved_headcount_positive
@@ -1212,6 +2158,11 @@ msgid "The plan must be approved before opening recruitment."
 msgstr "El plan debe estar aprobado antes de abrir el reclutamiento."
 
 #. module: hr_turei
+#: model:ir.model.constraint,message:hr_turei.constraint_hr_employee_registration_number_uniq
+msgid "The registration number must be unique!"
+msgstr "¡El número de registro debe ser único!"
+
+#. module: hr_turei
 #. odoo-python
 #: code:addons/hr_turei/models/hr_staffing_plan_line.py:0
 msgid "There are no vacant positions to recruit for this job."
@@ -1233,11 +2184,11 @@ msgid "To"
 msgstr "Hasta"
 
 #. module: hr_turei
-#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_job_list_inherit_annex14
+#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_job_list_inherit
 #: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_staffing_plan_form
 #: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_staffing_plan_list
 msgid "Total"
-msgstr "Total"
+msgstr ""
 
 #. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_staffing_plan__total_approved_headcount
@@ -1250,19 +2201,88 @@ msgid "Total Monthly Salary"
 msgstr "Salario Mensual Total"
 
 #. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_turno_seg_i
+msgid "Turno Seguridad y Protección I"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_turno_seg_ii
+msgid "Turno Seguridad y Protección II"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_turno_seg_iii
+msgid "Turno Seguridad y Protección III"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_turno_seg_vi
+msgid "Turno Seguridad y Protección VI"
+msgstr ""
+
+#. module: hr_turei
 #: model:ir.model.fields,help:hr_turei.field_hr_staffing_plan__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr "Tipo de la actividad de excepción en el registro."
 
 #. module: hr_turei
+#: model:hr.job,name:hr_turei.job_tec_seg_prot
+msgid "Técnico de Seguridad y Protección"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_tec_serv_social_contabilidad
+#: model:hr.job,name:hr_turei.job_tec_serv_social_mant_cig_i
+#: model:hr.job,name:hr_turei.job_tec_serv_social_mant_prev
+#: model:hr.job,name:hr_turei.job_tec_serv_social_serv_tecnicos
+#: model:hr.job,name:hr_turei.job_tec_serv_social_tecnica_desarrollo
+msgid "Técnico en Servicio Social"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_tec_video
+msgid "Técnico en Sistemas de Video Vigilancia"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_tec_video_ep
+msgid "Técnico en Sistemas de Video Vigilancia (EP)"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.job,name:hr_turei.job_tec_transporte
+msgid "Técnico en Transporte Automotor"
+msgstr ""
+
+#. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__belongs_ujc
 msgid "UJC"
-msgstr "UJC"
+msgstr ""
 
 #. module: hr_turei
 #: model:ir.model.fields,field_description:hr_turei.field_hr_applicant__belongs_ur
 msgid "UR"
-msgstr "UR"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_unidad_cigarrillos_i
+msgid "Unidad de Producción de Cigarrillos I"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_unidad_cigarrillos_ii
+msgid "Unidad de Producción de Cigarrillos II"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_unidad_hebra_i
+msgid "Unidad de Producción de Hebra I"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_unidad_hebra_ii
+msgid "Unidad de Producción de Hebra II"
+msgstr ""
 
 #. module: hr_turei
 #: model:ir.model.fields,help:hr_turei.field_res_company__reup_number
@@ -1359,7 +2379,7 @@ msgid "You cannot submit a plan without lines."
 msgstr "No se puede enviar un plan sin líneas."
 
 #. module: hr_turei
-#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_job_form_inherit_annex14
+#: model_terms:ir.ui.view,arch_db:hr_turei.view_hr_job_form_inherit
 msgid "e.g. DIR-GEN-DIR, DPT-LOG-ESP-A, GRP-INF-ESP-B."
 msgstr "p. ej. DIR-GEN-DIR, DPT-LOG-ESP-A, GRP-INF-ESP-B."
 
@@ -1367,4 +2387,19 @@ msgstr "p. ej. DIR-GEN-DIR, DPT-LOG-ESP-A, GRP-INF-ESP-B."
 #. odoo-python
 #: code:addons/hr_turei/models/hr_job.py:0
 msgid "job_id"
-msgstr "job_id"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_area_cocina
+msgid "Área de Cocina Comedor"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_area_serv_generales
+msgid "Área de Servicios Generales"
+msgstr ""
+
+#. module: hr_turei
+#: model:hr.department,name:hr_turei.dept_area_serv_internos
+msgid "Área de Servicios Internos"
+msgstr ""
