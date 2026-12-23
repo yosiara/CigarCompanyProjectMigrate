@@ -2,7 +2,7 @@
 {
     'name': 'Process Control',
     'version': '18.0',
-    'category': 'Manufacturing/Control',
+    'category': 'Supply Chain/Control',
     'summary': 'Control of the production process of the Lázaro Peña Cigar Factory. Holguín, Cuba',
     'description': """Control module for interruptions in the production process of the Lázaro Peña Cigar Factory. Holguín, Cuba.""",
     'author': 'Computer Science Specialist, '
@@ -16,8 +16,8 @@
         'data/turn.xml',
 
         #-----------------------security-------------------------------------#
-        'security/process_control_security.xml',
-        'security/ir.model.access.csv',
+        # 'security/process_control_security.xml',
+        # 'security/ir.model.access.csv',
 
         #-----------------------views-------------------------------------#
         'views/base_menu.xml',
