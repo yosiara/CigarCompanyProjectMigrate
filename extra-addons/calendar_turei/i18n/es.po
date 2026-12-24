@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 20:48+0000\n"
-"PO-Revision-Date: 2026-12-23 20:48+0000\n"
+"POT-Creation-Date: 2026-12-24 13:52+0000\n"
+"PO-Revision-Date: 2026-12-24 13:52+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -39,6 +39,16 @@ msgstr "'Plan Individual'"
 #: model_terms:ir.ui.view,arch_db:calendar_turei.report_individual_plan
 msgid "Approved by"
 msgstr "Aprobado por"
+
+#. module: calendar_turei
+#: model:ir.model.fields,field_description:calendar_turei.field_res_config_settings__fallback_approver_job
+msgid "Approver Job (Fallback)"
+msgstr "Nombre del cargo (alternativo)"
+
+#. module: calendar_turei
+#: model:ir.model.fields,field_description:calendar_turei.field_res_config_settings__fallback_approver_name
+msgid "Approver Name (Fallback)"
+msgstr "Nombre del aprobador (alternativo)"
 
 #. module: calendar_turei
 #: model_terms:ir.ui.view,arch_db:calendar_turei.report_individual_plan
@@ -79,6 +89,11 @@ msgid "Company Work Plan"
 msgstr "Plan de trabajo de la empresa"
 
 #. module: calendar_turei
+#: model:ir.model,name:calendar_turei.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: calendar_turei
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_group_member__create_uid
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_membership_type__create_uid
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_organizational_group__create_uid
@@ -106,6 +121,11 @@ msgstr ""
 "Peña. Holguín, Cuba"
 
 #. module: calendar_turei
+#: model_terms:ir.ui.view,arch_db:calendar_turei.res_config_settings_view_form_inherit_calendar_turei
+msgid "Default approver when the employee has no manager."
+msgstr "Aprobador predeterminado cuando el empleado no tiene un gerente."
+
+#. module: calendar_turei
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_event__display_name
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_group_member__display_name
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_membership_type__display_name
@@ -113,6 +133,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_period__display_name
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_print_individual_plan__display_name
 #: model:ir.model.fields,field_description:calendar_turei.field_report_calendar_turei_report_individual_plan__display_name
+#: model:ir.model.fields,field_description:calendar_turei.field_res_config_settings__display_name
 msgid "Display Name"
 msgstr "Nombre a mostrar"
 
@@ -136,6 +157,11 @@ msgstr "Fecha de fin *"
 #: model:ir.model.fields.selection,name:calendar_turei.selection__calendar_event__task_type__extra_plan
 msgid "Extra Plan"
 msgstr "Plan Extra"
+
+#. module: calendar_turei
+#: model_terms:ir.ui.view,arch_db:calendar_turei.res_config_settings_view_form_inherit_calendar_turei
+msgid "Fallback Approver"
+msgstr "Aprobador alternativo"
 
 #. module: calendar_turei
 #. odoo-python
@@ -171,6 +197,7 @@ msgstr "Alta"
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_period__id
 #: model:ir.model.fields,field_description:calendar_turei.field_calendar_turei_print_individual_plan__id
 #: model:ir.model.fields,field_description:calendar_turei.field_report_calendar_turei_report_individual_plan__id
+#: model:ir.model.fields,field_description:calendar_turei.field_res_config_settings__id
 msgid "ID"
 msgstr ""
 
