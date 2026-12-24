@@ -158,7 +158,7 @@ class PrintIndividualPlan(models.TransientModel):
         )
 
     def _get_param(self, key, default=''):
-        return self.env['ir.config_parameter'].sudo().get_param(key, default=default)
+        return self.env['ir.config_parameter'].sudo().get_str(key, default=default)
 
     # ------------------------------------------------------------------
     # Recolección de eventos

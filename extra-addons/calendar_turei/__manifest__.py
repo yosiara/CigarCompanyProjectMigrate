@@ -24,6 +24,7 @@ Customizing the calendar module for the Lázaro Peña Cigar Company. Holguín, C
         'views/calendar_views.xml',
         'views/organizational_group_views.xml',
         'views/period_views.xml',
+        'views/res_config_settings_views.xml',
         # Reports
         'reports/individual_plan_report.xml',
         # Wizard
